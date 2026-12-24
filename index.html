@@ -1,0 +1,1577 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHCN Assessment – Xanh Lá Nhạt &amp; Trắng</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315803d'/%3E%3Cpath d='M10 34h12l6-14 8 24 6-10h12' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#15803d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="PHCN Assessment" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --g-bg: #f2f9f4;
+      --g-card: #ffffff;
+      --g-soft: #e6f6ec;
+      --g-border: #c6e4d0;
+      --g-border-strong: #9fd0b1;
+      --g-primary: #15803d;
+      --g-primary-hover: #116832;
+      --g-text: #102a1d;
+      --g-text-2: #355446;
+      --g-muted: #587567;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--g-bg) !important;
+      color: var(--g-text) !important;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tap { min-height: 44px; }
+    .tab-strip { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .tab-strip::-webkit-scrollbar { display: none; }
+    .phcn-card {
+      background: var(--g-card);
+      border: 1px solid var(--g-border);
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(16, 42, 29, 0.05);
+    }
+    .phcn-btn-primary { background: var(--g-primary); color: #ffffff; border: 1px solid var(--g-primary); }
+    .phcn-btn-primary:hover { background: var(--g-primary-hover); }
+    .phcn-btn-soft { background: var(--g-soft); color: var(--g-primary); border: 1px solid var(--g-border); }
+    .phcn-btn-outline { background: #ffffff; color: var(--g-text); border: 1px solid var(--g-border); }
+    .phcn-input { background: #ffffff; color: var(--g-text); border: 1px solid var(--g-border-strong); border-radius: 10px; outline: none; }
+    .phcn-input:focus { border-color: var(--g-primary); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
+    .phcn-chip { background: #ffffff; color: var(--g-text-2); border: 1px solid var(--g-border); }
+    .phcn-chip-active { background: var(--g-primary); color: #ffffff; border: 1px solid var(--g-primary); }
+    .st-new { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .st-tested { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .st-due { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .st-discharged { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
+    @media print {
+      .no-print { display: none !important; }
+      body, .phcn-card { background: #ffffff !important; box-shadow: none !important; }
+      .print-sheet { border: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div id="app" class="min-h-full max-w-5xl mx-auto px-3 sm:px-5 pb-16">
+    <header class="no-print sticky top-0 z-30 -mx-3 sm:-mx-5 px-3 sm:px-5 py-2.5 bg-white border-b border-[var(--g-border)] flex items-center justify-between gap-2 shadow-sm">
+      <button onclick="go('home')" class="flex items-center gap-2.5 text-left min-w-0">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:var(--g-primary);color:#fff;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
+        </span>
+        <span class="min-w-0 leading-tight">
+          <span class="block font-extrabold text-sm tracking-tight truncate" style="color:var(--g-text)">PHCN ASSESSMENT</span>
+          <span class="block text-xs truncate" style="color:var(--g-muted)">Lượng giá • Nghiệm pháp • Bài tập</span>
+        </span>
+      </button>
+      <button id="due-pill" onclick="go('patients', 'due')" class="hidden text-xs px-2.5 py-1 rounded-full font-bold shrink-0 st-due"></button>
+    </header>
+
+    <nav class="no-print tab-strip flex gap-1.5 py-2.5 border-b border-[var(--g-border)] mb-4" aria-label="Điều hướng">
+      <button data-nav="home" onclick="go('home')" class="nav-tab whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold">Trang chủ</button>
+      <button data-nav="patients" onclick="go('patients')" class="nav-tab whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold">Bệnh nhân</button>
+      <button data-nav="conditions" onclick="go('conditions')" class="nav-tab whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold">Theo bệnh lý</button>
+      <button data-nav="catalog" onclick="go('catalog')" class="nav-tab whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold">Tất cả test</button>
+      <button data-nav="compare" onclick="go('compare')" class="nav-tab whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold">So sánh</button>
+    </nav>
+
+    <main id="view"></main>
+  </div>
+
+  <!-- Report Modal -->
+  <div id="report-modal" class="fixed inset-0 z-50 hidden bg-black/50 p-3 overflow-y-auto">
+    <div class="max-w-2xl mx-auto bg-white border border-[var(--g-border)] rounded-2xl overflow-hidden my-4 shadow-xl">
+      <div class="no-print px-4 py-3 border-b border-[var(--g-border)] flex items-center justify-between gap-2" style="background:var(--g-soft)">
+        <strong class="text-sm" style="color:var(--g-text)">Phiếu Kết quả Lượng giá PHCN</strong>
+        <div class="flex gap-2">
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg phcn-btn-primary text-xs font-semibold">In / Lưu PDF</button>
+          <button onclick="closeReport()" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">Đóng</button>
+        </div>
+      </div>
+      <div id="report-body" class="p-4 sm:p-6 print-sheet text-sm space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg" style="background:var(--g-text);color:#fff"></div>
+
+<script>
+const STATUS_META = {
+  new: { label: 'Mới vào', cls: 'st-new' },
+  tested: { label: 'Đã test', cls: 'st-tested' },
+  due: { label: 'Đến lúc test lại', cls: 'st-due' },
+  discharged: { label: 'Đã ra viện', cls: 'st-discharged' },
+};
+
+const PAIN_DESC = [
+  'Không đau',
+  'Đau rất nhẹ',
+  'Đau nhẹ, thi thoảng nhói',
+  'Đau gây mất tập trung, nhưng có thể thích ứng',
+  'Đau vừa, có thể quên đi khi làm việc',
+  'Đau nhiều, không thể quên cơn đau nhưng vẫn làm việc được',
+  'Đau nhiều ảnh hưởng công việc và sinh hoạt, khó tập trung',
+  'Đau nặng, ảnh hưởng giác quan, sinh hoạt, giấc ngủ',
+  'Đau dữ dội, hạn chế hoạt động, cần nỗ lực rất nhiều',
+  'Đau kinh khủng, kêu khóc, rên rỉ',
+  'Đau không thể nói chuyện, nằm liệt giường, có thể mê sảng',
+];
+
+const BRUNNSTROM_STAGES = [
+  ['1', 'Giai đoạn 1 – Mềm nhão: Không có cử động chủ động hay phản xạ.'],
+  ['2', 'Giai đoạn 2 – Khởi phát đồng vận: Bắt đầu tăng trương lực, xuất hiện cử động đồng vận nhẹ/phản xạ.'],
+  ['3', 'Giai đoạn 3 – Co cứng tối đa: Thực hiện được mẫu đồng vận cơ bản chủ động.'],
+  ['4', 'Giai đoạn 4 – Bắt đầu tách khỏi đồng vận: Trương lực giảm dần, có một số cử động chọn lọc.'],
+  ['5', 'Giai đoạn 5 – Phối hợp phức tạp hơn: Cử động độc lập ngoài mẫu đồng vận chiếm ưu thế.'],
+  ['6', 'Giai đoạn 6 – Gần bình thường: Điều hợp và tốc độ gần bình thường, hết co cứng.'],
+];
+
+const MAS_OPTS = [
+  ['0', 'Không tăng trương lực cơ.'],
+  ['1', 'Tăng nhẹ, bắt giữ & thả ra hoặc kháng tối thiểu cuối tầm.'],
+  ['1+', 'Tăng nhẹ, bắt giữ rồi kháng tối thiểu < nửa tầm còn lại.'],
+  ['2', 'Tăng rõ hầu hết tầm nhưng phần chi còn dễ di chuyển.'],
+  ['3', 'Tăng đáng kể, vận động thụ động khó khăn.'],
+  ['4', 'Cứng khớp cố định ở tư thế gập hoặc duỗi.'],
+];
+const MAS_MUSCLES = [
+  ['shoulder_add', 'Chi trên', 'Khép vai'],
+  ['elbow_flex', 'Chi trên', 'Gập khuỷu (nhị đầu)'],
+  ['wrist_flex', 'Chi trên', 'Gập cổ tay'],
+  ['finger_flex', 'Chi trên', 'Gập các ngón tay'],
+  ['hip_add', 'Chi dưới', 'Khép háng'],
+  ['knee_ext', 'Chi dưới', 'Duỗi gối (tứ đầu)'],
+  ['knee_flex', 'Chi dưới', 'Gập gối (hamstrings)'],
+  ['ankle_pf', 'Chi dưới', 'Gập lòng cổ chân'],
+];
+const MMT_OPTS = [
+  ['0', 'Không co cơ.'],
+  ['1', 'Co cơ nhẹ thấy/sờ được, không cử động.'],
+  ['2', 'Hết tầm khi loại trọng lực.'],
+  ['3', 'Hết tầm chống trọng lực, không kháng.'],
+  ['4', 'Chống trọng lực + kháng vừa phải.'],
+  ['5', 'Bình thường, kháng tối đa.'],
+];
+const MMT_MUSCLES = [
+  ['sh_flex', 'Chi trên', 'Gập vai'],
+  ['sh_abd', 'Chi trên', 'Dạng vai'],
+  ['el_flex', 'Chi trên', 'Gập khuỷu (C5–C6)'],
+  ['el_ext', 'Chi trên', 'Duỗi khuỷu (C7)'],
+  ['wr_ext', 'Chi trên', 'Duỗi cổ tay (C6)'],
+  ['fg_flex', 'Chi trên', 'Gập ngón tay (C8)'],
+  ['hip_flex', 'Chi dưới', 'Gập háng (L2)'],
+  ['hip_ext', 'Chi dưới', 'Duỗi háng'],
+  ['hip_abd', 'Chi dưới', 'Dạng háng'],
+  ['kn_ext', 'Chi dưới', 'Duỗi gối (L3)'],
+  ['kn_flex', 'Chi dưới', 'Gập gối'],
+  ['ak_df', 'Chi dưới', 'Gập lưng cổ chân (L4)'],
+  ['hl_ext', 'Chi dưới', 'Duỗi ngón cái (L5)'],
+  ['ak_pf', 'Chi dưới', 'Gập lòng cổ chân (S1)'],
+];
+
+// ROM nhóm theo TỪNG KHỚP (để chỉ hiển thị khớp chấn thương + khớp lân cận, có nút + Thêm khớp)
+const ROM_JOINTS = [
+  { id: 'hip', name: 'Khớp háng', motions: [
+    ['hp_flex', 'Gập khớp háng', '0–120°', 120],
+    ['hp_ext', 'Duỗi khớp háng', '0–30°', 30],
+    ['hp_abd', 'Dạng khớp háng', '0–40°', 40],
+    ['hp_add', 'Khép khớp háng', '0–35°', 35],
+  ]},
+  { id: 'knee', name: 'Khớp gối', motions: [
+    ['kn_flex', 'Gập khớp gối', '0–135°', 135],
+    ['kn_ext', 'Duỗi khớp gối (thiếu hụt duỗi)', '0°', 0],
+  ]},
+  { id: 'ankle', name: 'Khớp cổ chân', motions: [
+    ['ak_pf', 'Gập mặt lòng cổ chân', '0–50°', 50],
+    ['ak_df', 'Gập mặt mu cổ chân', '0–15/20°', 15],
+  ]},
+  { id: 'shoulder', name: 'Khớp vai', motions: [
+    ['sh_flex', 'Gập vai', '0–180°', 180],
+    ['sh_ext', 'Duỗi vai', '0–60°', 60],
+    ['sh_abd', 'Dạng vai', '0–180°', 180],
+    ['sh_er', 'Xoay ngoài vai', '0–90°', 90],
+    ['sh_ir', 'Xoay trong vai', '0–70°', 70],
+  ]},
+  { id: 'elbow', name: 'Khớp khuỷu & cẳng tay', motions: [
+    ['el_flex', 'Gập khuỷu', '0–150°', 150],
+    ['el_ext', 'Duỗi khuỷu', '0°', 0],
+    ['fo_pro', 'Sấp cẳng tay', '0–80°', 80],
+    ['fo_sup', 'Ngửa cẳng tay', '0–80°', 80],
+  ]},
+  { id: 'wrist', name: 'Khớp cổ tay', motions: [
+    ['wr_flex', 'Gập cổ tay', '0–80°', 80],
+    ['wr_ext', 'Duỗi cổ tay', '0–70°', 70],
+  ]},
+  { id: 'cervical', name: 'Cột sống cổ', motions: [
+    ['ck_flex', 'Gập cổ', '0–45°', 45],
+    ['ck_ext', 'Duỗi cổ', '0–45°', 45],
+    ['ck_rot', 'Xoay cổ', '0–60°', 60],
+  ]},
+  { id: 'lumbar', name: 'Cột sống thắt lưng', motions: [
+    ['lb_flex', 'Gập thắt lưng', '0–60°', 60],
+    ['lb_ext', 'Duỗi thắt lưng', '0–25°', 25],
+  ]},
+];
+
+// ================= THANG ĐO CHẤM TƯƠNG TÁC =================
+const TESTS = [
+  {
+    id: 'lysholm', abbr: 'Lysholm', nameVi: 'Thang điểm Khớp gối Lysholm', nameEn: 'Lysholm Knee Scoring Scale',
+    kind: 'sum', max: 100, min: 0, unit: 'điểm', higherBetter: true,
+    version: 'Tegner & Lysholm (1985) – 8 mục / 100 điểm',
+    purpose: 'Lượng giá triệu chứng và chức năng khớp gối ở người bệnh chấn thương dây chằng (đứt/tái tạo ACL), sụn chêm.',
+    contra: 'Không có chống chỉ định y khoa (khai thác triệu chứng và chức năng thực tế).',
+    equip: 'Phiếu câu hỏi 8 mục.',
+    steps: 'Chọn 1 đáp án đúng nhất cho từng mục. Cộng tổng 8 mục (tối đa 100 điểm).',
+    refs: 'Tegner Y, Lysholm J. Clin Orthop Relat Res. 1985;(198):43–49.',
+    items: [
+      ['1', 'Khập khiễng', 'Đánh giá dáng đi thực tế.', [
+        [5, '5 – Không có'],
+        [3, '3 – Nhẹ và thỉnh thoảng'],
+        [0, '0 – Nặng và thường xuyên'],
+      ]],
+      ['2', 'Đau', 'Mức độ đau khớp gối.', [
+        [25, '25 – Không đau'],
+        [20, '20 – Nhẹ khi hoạt động nặng'],
+        [15, '15 – Nhiều khi hoạt động nặng'],
+        [10, '10 – Nhiều khi đi bộ > 2 km'],
+        [5, '5 – Nhiều khi đi bộ < 2 km'],
+        [0, '0 – Lúc nào cũng đau'],
+      ]],
+      ['3', 'Dùng dụng cụ trợ giúp khi đi lại (nạng, gậy)', '', [
+        [5, '5 – Không dùng'],
+        [2, '2 – Dùng nạng hay gậy'],
+        [0, '0 – Không đứng / chịu lực được'],
+      ]],
+      ['4', 'Sưng gối', '', [
+        [10, '10 – Không sưng'],
+        [6, '6 – Sưng khi hoạt động nhiều'],
+        [2, '2 – Sưng khi hoạt động bình thường'],
+        [0, '0 – Lúc nào cũng sưng'],
+      ]],
+      ['5', 'Kẹt khớp', 'Cảm giác vướng hoặc kẹt khi gập/duỗi gối.', [
+        [15, '15 – Không bị kẹt khớp và không có cảm giác vướng'],
+        [10, '10 – Có cảm giác vướng nhưng không bị kẹt khớp'],
+        [6, '6 – Thỉnh thoảng bị kẹt khớp'],
+        [2, '2 – Kẹt khớp thường xuyên'],
+        [0, '0 – Lúc nào cũng kẹt'],
+      ]],
+      ['6', 'Lên xuống cầu thang', '', [
+        [10, '10 – Bình thường'],
+        [6, '6 – Hơi khó khăn'],
+        [2, '2 – Phải đi từng bước một'],
+        [0, '0 – Không thể đi cầu thang'],
+      ]],
+      ['7', 'Lỏng khớp (mất vững)', 'Cảm giác khuỵu/sụp gối.', [
+        [25, '25 – Không bị'],
+        [20, '20 – Thỉnh thoảng khi chơi thể thao hoặc hoạt động nặng'],
+        [15, '15 – Thường xuyên khi chơi thể thao hoặc hoạt động nặng'],
+        [10, '10 – Thỉnh thoảng trong sinh hoạt hằng ngày'],
+        [5, '5 – Thường xuyên trong sinh hoạt hằng ngày'],
+        [0, '0 – Mỗi bước đi đều bị'],
+      ]],
+      ['8', 'Ngồi xổm', '', [
+        [5, '5 – Dễ dàng'],
+        [4, '4 – Hơi khó khăn'],
+        [2, '2 – Không thể ngồi gập gối > 90°'],
+        [0, '0 – Không thể ngồi xổm được'],
+      ]],
+    ],
+    classify: s => s >= 95 ? ['Tốt / Xuất sắc (95–100 điểm)', 'good', 'Chức năng khớp gối rất tốt theo ngưỡng Lysholm.']
+      : s >= 84 ? ['Khá (84–94 điểm)', 'good', 'Hạn chế nhẹ triệu chứng hoặc khi hoạt động gắng sức.']
+      : s >= 65 ? ['Trung bình (65–83 điểm)', 'moderate', 'Cần tiếp tục PHCN kiểm soát sưng, đau, sức cơ và độ vững khớp.']
+      : ['Kém (< 65 điểm)', 'severe', 'Ảnh hưởng rõ đến sinh hoạt hằng ngày; cần đánh giá kỹ lâm sàng & kế hoạch điều trị.'],
+  },
+  {
+    id: 'pain', abbr: 'Đau (NRS/VAS)', nameVi: 'Lượng giá Thang điểm Đau (Khi nghỉ & Khi vận động)', nameEn: 'Pain Scale at Rest & on Activity',
+    kind: 'pain', max: 10, min: 0, unit: 'điểm', higherBetter: false,
+    version: 'NRS 0–10 mô tả tiếng Việt (Khi nghỉ & Khi vận động) + VAS 0–100 mm',
+    purpose: 'Ghi nhận cường độ đau tách biệt khi NGHỈ NGƠI và khi VẬN ĐỘNG theo đúng mẫu bảng điểm bệnh viện.',
+    contra: 'Không tự suy đoán thay cho bệnh nhân lú lẫn/mất ý thức.',
+    equip: 'Bảng mô tả 0–10 hoặc thước VAS 100 mm.',
+    steps: 'Hỏi riêng đau khi nghỉ ngơi và đau khi vận động/chịu lực; ghi chú vị trí đau.',
+    refs: 'Huskisson (1974); Jensen et al. (2003); mẫu bảng lượng giá đau bệnh viện.',
+  },
+  {
+    id: 'rom', abbr: 'ROM', nameVi: 'Tầm vận động khớp (Lọc theo khớp chấn thương)', nameEn: 'Scoped Range of Motion (Goniometry)',
+    kind: 'rom', higherBetter: null,
+    version: 'AAOS / Norkin & White (2016)',
+    purpose: 'Chỉ hiển thị khớp bị chấn thương và các khớp lân cận để thao tác nhanh. Nhấn “+ Thêm khớp” nếu cần đo bổ sung khớp khác.',
+    contra: 'Không đo PROM hết tầm nếu có chống chỉ định sau mổ/gãy xương chưa liền.',
+    equip: 'Thước đo góc chuẩn (goniometer).',
+    steps: 'Đo AROM trước, PROM sau (nếu an toàn). Bấm “+ Thêm khớp” để mở thêm khớp khi cần.',
+    refs: 'Norkin CC, White DJ. Measurement of Joint Motion (5th ed., 2016).',
+  },
+  {
+    id: 'brunnstrom', abbr: 'Brunnstrom', nameVi: 'Giai đoạn Phục hồi Vận động Brunnstrom', nameEn: 'Brunnstrom Stages of Stroke Recovery',
+    kind: 'brunnstrom', max: 6, min: 1, unit: 'giai đoạn', higherBetter: true,
+    version: 'Brunnstrom (1966) – Giai đoạn I–VI (Tay / Bàn tay / Chân)',
+    purpose: 'Đánh giá giai đoạn hồi phục vận động đặc trưng sau đột quỵ riêng cho Chi trên (vai–khuỷu), Bàn tay và Chi dưới.',
+    contra: 'Không có.',
+    equip: 'Quan sát vận động chủ động và phản xạ/đồng vận.',
+    steps: 'Chọn giai đoạn 1–6 riêng cho Chi trên, Bàn tay và Chi dưới bên liệt (không cộng dồn).',
+    refs: 'Brunnstrom S. Motor testing procedures in hemiplegia. Phys Ther. 1966;46(4):357–375.',
+  },
+  {
+    id: 'mas_cs', abbr: 'MAS-CS', nameVi: 'Thang Chức năng Vận động MAS (Motor Assessment Scale)', nameEn: 'Motor Assessment Scale – Carr & Shepherd',
+    kind: 'sum', max: 48, min: 0, unit: 'điểm', higherBetter: true,
+    version: 'Carr & Shepherd (1985) – 8 mục × 0–6 điểm = 48 điểm',
+    disambiguation: 'PHÂN BIỆT: MAS-CS là Motor Assessment Scale (chức năng vận động sau đột quỵ, tối đa 48 điểm). KHÔNG nhầm với MAS-Spas (Modified Ashworth Scale – co cứng, bậc 0–4)!',
+    purpose: 'Đánh giá chức năng vận động hằng ngày sau đột quỵ từ nằm lăn đến thao tác bàn tay.',
+    contra: 'Không ép đứng/đi khi chưa an toàn.',
+    equip: 'Giường, ghế, bục bước, cốc/thìa/bút/lược/bóng tennis.',
+    steps: 'Thử tối đa 3 lần mỗi mục, chấm mức cao nhất (0–6).',
+    refs: 'Carr JH, Shepherd RB et al. Phys Ther. 1985;65(2):175–180.',
+    items: [
+      ['1','Nằm ngửa xoay sang nằm nghiêng bên lành','',[[0,'0 – Không làm được'],[1,'1 – Tự kéo thân bằng tay lành'],[2,'2 – Đưa chân liệt qua; tay lành giúp thân'],[3,'3 – Đưa tay liệt qua thân'],[4,'4 – Chủ động xoay chân liệt, thân đi theo'],[5,'5 – Xoay vai & chân cần giám sát nhẹ'],[6,'6 – Trơn tru ≤ 3 giây không kéo tay']]],
+      ['2','Nằm ngửa ngồi dậy ở mép giường','',[[0,'0 – Không làm được'],[1,'1 – Nghiêng được, chưa tự ngồi dậy'],[2,'2 – Ngồi dậy có giúp nhẹ bên yếu'],[3,'3 – Hỗ trợ tối thiểu đưa chân qua mép'],[4,'4 – Tự ngồi từ nằm nghiêng (> 10s)'],[5,'5 – Tự ngồi từ nằm ngửa (< 10s)'],[6,'6 – Trơn tru từ nằm ngửa ≤ 3s']]],
+      ['3','Thăng bằng ngồi','',[[0,'0 – Cần nâng đỡ'],[1,'1 – Hỗ trợ chạm tay'],[2,'2 – Tự ngồi 10 giây'],[3,'3 – Tự ngồi 5 phút (lệch lực)'],[4,'4 – Dồn lực đều, quay đầu nhìn sau'],[5,'5 – Nghiêng vươn chạm sàn rồi trở lại'],[6,'6 – Nghiêng/vươn xa không dùng tay']]],
+      ['4','Ngồi sang đứng','',[[0,'0 – Không đứng được dù giúp ít'],[1,'1 – Đứng với 1 người trợ giúp'],[2,'2 – Tự đứng dồn lực không đều'],[3,'3 – Đứng dồn lực đều, hạ ngồi chưa kiểm soát'],[4,'4 – Đứng dồn đều, giữ hông–gối thẳng 5s'],[5,'5 – Đứng–ngồi liên tục kiểm soát tốt'],[6,'6 – Lặp 3 lần trong 10 giây đều 2 bên']]],
+      ['5','Đi lại','',[[0,'0 – Không bước được'],[1,'1 – Đứng chân liệt bước chân lành có đỡ'],[2,'2 – Đi có 1 người đỡ'],[3,'3 – Đi 3 m với dụng cụ trợ giúp'],[4,'4 – Đi 5 m không dụng cụ ≤ 15s'],[5,'5 – Đi 10 m, nhặt vật, xoay đầu'],[6,'6 – Lên xuống 4 bậc 3 lần trong 35s']]],
+      ['6','Chức năng chi trên (vai–khuỷu)','',[[0,'0 – Không cử động'],[1,'1 – Nằm ngửa: nhô vai nhẹ'],[2,'2 – Giữ vai 90° có đỡ bàn tay'],[3,'3 – Tự gập–duỗi khuỷu ở vai 90°'],[4,'4 – Ngồi: nâng tay ≥ 90° giữ 2s'],[5,'5 – Nâng tay chạm đỉnh đầu rồi hạ kiểm soát'],[6,'6 – Đứng: dang 90°, chống tường xoay thân']]],
+      ['7','Vận động bàn tay','',[[0,'0 – Không cử động'],[1,'1 – Duỗi cổ tay nhẹ trên bàn'],[2,'2 – Nghiêng trụ/quay cổ tay'],[3,'3 – Cầm cốc nâng nhẹ khỏi bàn'],[4,'4 – Vươn cầm cốc kéo về người'],[5,'5 – Cầm bóng tennis chuyển bên'],[6,'6 – Đối chiếu từng ngón ≥ 14 lần/10s']]],
+      ['8','Hoạt động nâng cao bàn tay','',[[0,'0 – Không làm được'],[1,'1 – Đặt nắp bút/thìa vào hộp'],[2,'2 – Nhặt viên bi/đồng xu thả vào hộp'],[3,'3 – Vẽ đường ngang liên tục'],[4,'4 – Chấm nhanh ≥ 2 chấm/s trong 5s'],[5,'5 – Đưa thìa nước lên miệng'],[6,'6 – Cầm lược chải tóc sau đầu bằng tay liệt']]],
+    ],
+    classify: s => s >= 38 ? ['Chức năng vận động cao (≥38/48)','good','Lưu ý đọc thêm từng tiểu mục (vai, bàn tay, đi lại).']
+      : s >= 20 ? ['Chức năng vận động trung bình (20–37/48)','moderate','Ưu tiên tập các mục điểm thấp nhất.']
+      : ['Suy giảm vận động nặng (0–19/48)','severe','Ưu tiên lăn trở, kiểm soát thân và ngồi vững.'],
+  },
+  {
+    id: 'bbs', abbr: 'BBS', nameVi: 'Thang điểm Thăng bằng Berg', nameEn: 'Berg Balance Scale',
+    kind: 'sum', max: 56, min: 0, unit: 'điểm', higherBetter: true,
+    version: 'Berg et al. (1992) – 14 mục',
+    purpose: 'Đánh giá thăng bằng tĩnh/động qua 14 tác vụ.',
+    contra: 'Hoãn nếu mất ổn định huyết động, chóng mặt cấp.',
+    equip: 'Ghế, thước đo cm, đồng hồ, bục bước, dép.',
+    steps: 'Chấm 0–4 mỗi mục theo mức thấp nhất nếu thử nhiều lần.',
+    refs: 'Berg KO et al., Can J Public Health 1992.',
+    items: [
+      ['1','Ngồi sang đứng','',[[4,'4 – Tự đứng không dùng tay'],[3,'3 – Dùng tay'],[2,'2 – Vài lần thử'],[1,'1 – Hỗ trợ tối thiểu'],[0,'0 – Hỗ trợ vừa–tối đa']]],
+      ['2','Đứng không hỗ trợ (2 phút)','',[[4,'4 – An toàn 2 phút'],[3,'3 – 2 phút giám sát'],[2,'2 – 30 giây'],[1,'1 – Vài lần thử 30s'],[0,'0 – Không được 30s']]],
+      ['3','Ngồi không tựa (2 phút)','',[[4,'4 – An toàn 2 phút'],[3,'3 – 2 phút giám sát'],[2,'2 – 30s'],[1,'1 – 10s'],[0,'0 – Không được 10s']]],
+      ['4','Đứng sang ngồi','',[[4,'4 – An toàn'],[3,'3 – Dùng tay kiểm soát'],[2,'2 – Tựa chân vào ghế'],[1,'1 – Không kiểm soát tốc độ'],[0,'0 – Cần hỗ trợ']]],
+      ['5','Di chuyển ghế–ghế','',[[4,'4 – An toàn, tay tối thiểu'],[3,'3 – Cần dùng tay'],[2,'2 – Nhắc lời/giám sát'],[1,'1 – 1 người đỡ'],[0,'0 – 2 người đỡ']]],
+      ['6','Đứng nhắm mắt (10s)','',[[4,'4 – An toàn 10s'],[3,'3 – 10s giám sát'],[2,'2 – 3s'],[1,'1 – Đứng vững nhưng không nhắm 3s'],[0,'0 – Cần giúp']]],
+      ['7','Đứng 2 chân khép sát (1 phút)','',[[4,'4 – Tự khép 1 phút'],[3,'3 – 1 phút giám sát'],[2,'2 – <30s'],[1,'1 – Giúp khép, 15s'],[0,'0 – Giúp khép, <15s']]],
+      ['8','Vươn tay ra trước','',[[4,'4 – >25 cm'],[3,'3 – >12,5 cm'],[2,'2 – >5 cm'],[1,'1 – Giám sát'],[0,'0 – Mất thăng bằng']]],
+      ['9','Nhặt vật từ sàn','',[[4,'4 – Dễ dàng'],[3,'3 – Giám sát'],[2,'2 – Cách 2–5 cm'],[1,'1 – Không nhặt được, cần giám sát'],[0,'0 – Không thử được']]],
+      ['10','Quay nhìn ra sau','',[[4,'4 – Tốt 2 bên'],[3,'3 – Tốt 1 bên'],[2,'2 – Xoay ngang'],[1,'1 – Giám sát'],[0,'0 – Cần trợ giúp']]],
+      ['11','Xoay tròn 360°','',[[4,'4 – ≤4s mỗi chiều'],[3,'3 – ≤4s một chiều'],[2,'2 – An toàn >4s'],[1,'1 – Giám sát'],[0,'0 – Cần trợ giúp']]],
+      ['12','Đặt chân luân phiên lên bục','',[[4,'4 – 8 bước ≤20s'],[3,'3 – 8 bước >20s'],[2,'2 – 4 bước giám sát'],[1,'1 – >2 bước hỗ trợ nhẹ'],[0,'0 – Không thử được']]],
+      ['13','Đứng tandem (30s)','',[[4,'4 – Tandem 30s'],[3,'3 – Bước trước 30s'],[2,'2 – Bước nhỏ 30s'],[1,'1 – Giúp bước 15s'],[0,'0 – Mất thăng bằng']]],
+      ['14','Đứng 1 chân','',[[4,'4 – >10s'],[3,'3 – 5–10s'],[2,'2 – ≥3s'],[1,'1 – Cố nhấc <3s'],[0,'0 – Không thử được']]],
+    ],
+    classify: s => s >= 41 ? ['Nguy cơ té ngã thấp (41–56)','good',''] : s >= 21 ? ['Nguy cơ té ngã trung bình (21–40)','moderate',''] : ['Nguy cơ té ngã cao (0–20)','severe',''],
+  },
+  {
+    id: 'bi', abbr: 'BI', nameVi: 'Chỉ số Barthel (ADL cơ bản)', nameEn: 'Barthel Index (Mahoney & Barthel 1965)',
+    kind: 'sum', max: 100, min: 0, unit: 'điểm', higherBetter: true,
+    version: 'Mahoney & Barthel (1965) – 100 điểm gốc',
+    purpose: 'Đo mức độc lập 10 hoạt động sinh hoạt cơ bản.', contra: 'Không có.', equip: 'Phiếu chấm.', steps: 'Ghi điều bệnh nhân THỰC SỰ LÀM.', refs: 'Mahoney & Barthel (1965).',
+    items: [
+      ['1','Ăn uống','',[[10,'10 – Độc lập'],[5,'5 – Cần giúp chuẩn bị'],[0,'0 – Phụ thuộc']]],
+      ['2','Tắm rửa','',[[5,'5 – Độc lập'],[0,'0 – Phụ thuộc']]],
+      ['3','Chăm sóc cá nhân','',[[5,'5 – Độc lập'],[0,'0 – Cần giúp']]],
+      ['4','Mặc quần áo','',[[10,'10 – Độc lập'],[5,'5 – Tự làm ≥1/2'],[0,'0 – Phụ thuộc']]],
+      ['5','Kiểm soát đại tiện','',[[10,'10 – Hoàn toàn'],[5,'5 – Thỉnh thoảng són'],[0,'0 – Không kiểm soát']]],
+      ['6','Kiểm soát tiểu tiện','',[[10,'10 – Hoàn toàn'],[5,'5 – Thỉnh thoảng són'],[0,'0 – Không kiểm soát']]],
+      ['7','Sử dụng nhà vệ sinh','',[[10,'10 – Độc lập'],[5,'5 – Trợ giúp 1 phần'],[0,'0 – Phụ thuộc']]],
+      ['8','Di chuyển giường–ghế','',[[15,'15 – Độc lập'],[10,'10 – Hỗ trợ tối thiểu'],[5,'5 – Hỗ trợ nhiều'],[0,'0 – Không làm được']]],
+      ['9','Đi lại mặt phẳng (~50m)','',[[15,'15 – Tự đi ≥45–50m'],[10,'10 – Có 1 người đỡ'],[5,'5 – Độc lập xe lăn'],[0,'0 – Phụ thuộc']]],
+      ['10','Cầu thang','',[[10,'10 – Độc lập'],[5,'5 – Cần trợ giúp'],[0,'0 – Không thể']]],
+    ],
+    classify: s => s === 100 ? ['Độc lập ADL cơ bản (100)','good',''] : s >= 91 ? ['Phụ thuộc nhẹ','mild',''] : s >= 61 ? ['Phụ thuộc trung bình','moderate',''] : ['Phụ thuộc nặng/hoàn toàn','severe',''],
+  },
+  {
+    id: 'mas', abbr: 'MAS-Spas', nameVi: 'Thang Ashworth sửa đổi (Co cứng)', nameEn: 'Modified Ashworth Scale',
+    kind: 'mas', higherBetter: false,
+    version: 'Bohannon & Smith (1987) – 0, 1, 1+, 2, 3, 4',
+    disambiguation: 'MAS-Spas (Modified Ashworth) đo TRƯƠNG LỰC CƠ / CO CỨNG (không cộng tổng). Khác MAS-CS (vận động 48 điểm) và MMT (sức cơ).',
+    purpose: 'Đo tăng trương lực cơ từng nhóm cơ riêng biệt.', contra: 'Không kéo mạnh khi gãy xương/trật khớp cấp.', equip: 'Giường phẳng.', steps: 'Vận động thụ động ~1 giây.', refs: 'Bohannon & Smith (1987).',
+  },
+  {
+    id: 'mmt', abbr: 'MMT/MRC', nameVi: 'Đánh giá Sức cơ (MRC 0–5)', nameEn: 'Manual Muscle Testing',
+    kind: 'mmt', higherBetter: true,
+    version: 'MRC 0–5 (1976)',
+    disambiguation: 'MMT đo sức mạnh co cơ chủ động (0–5), khác MAS-Spas (co cứng) và MAS-CS (vận động).',
+    purpose: 'Đánh giá sức cơ từng nhóm cơ.', contra: 'Không kháng tối đa qua xương/gân mới liền.', equip: 'Giường khám.', steps: 'Thử bên lành trước.', refs: 'MRC (1976).',
+  },
+  {
+    id: 'tug', abbr: 'TUG', nameVi: 'Đứng dậy và Đi 3 mét', nameEn: 'Timed Up and Go',
+    kind: 'tug', unit: 'giây', higherBetter: false,
+    version: 'Podsiadlo & Richardson (1991)',
+    purpose: 'Đánh giá nhanh di chuyển chức năng & nguy cơ té ngã.', contra: 'Không thử nếu không đứng/đi an toàn.', equip: 'Ghế tay vịn, vạch 3 m, đồng hồ.', steps: 'Bấm từ “Bắt đầu” đến khi ngồi tựa ghế.', refs: 'Podsiadlo (1991); Shumway-Cook (2000).',
+  },
+  {
+    id: 'mwt10', abbr: '10MWT', nameVi: 'Test Đi bộ 10 mét', nameEn: '10 Meter Walk Test',
+    kind: 'mwt10', unit: 'm/s', higherBetter: true,
+    version: 'Bohannon (1997) / Perry (1995)',
+    purpose: 'Đo tốc độ đi bộ thoải mái và tối đa (m/s).', contra: 'Không thử nếu không đi được 10 m an toàn.', equip: 'Hành lang 10 m, đồng hồ.', steps: 'Đo 6 m giữa.', refs: 'Perry (1995).',
+  },
+  {
+    id: 'mwt6', abbr: '6MWT', nameVi: 'Test Đi bộ 6 phút', nameEn: '6 Minute Walk Test',
+    kind: 'mwt6', unit: 'm', higherBetter: true,
+    version: 'ATS (2002)',
+    purpose: 'Đo sức bền chức năng trong 6 phút.', contra: 'NMCT/đau ngực không ổn định 1 tháng; mạch >120; HA >180/100.', equip: 'Hành lang 30 m, SpO₂, đồng hồ 6:00.', steps: 'Ghi vòng × dài + mét lẻ + sinh hiệu.', refs: 'ATS (2002).',
+  },
+  {
+    id: 'fac', abbr: 'FAC', nameVi: 'Phân loại Đi lại Chức năng', nameEn: 'Functional Ambulation Categories',
+    kind: 'sum', max: 5, min: 0, unit: 'mức', higherBetter: true,
+    version: 'Holden et al. (1984)', purpose: 'Phân loại mức hỗ trợ người khi đi.', contra: 'Không thử cầu thang khi chưa vững.', equip: 'Hành lang.', steps: 'Chọn 1 mức.', refs: 'Holden (1984).',
+    items: [['Mức','Mức đi lại chức năng','',[[0,'0 – Không đi / ≥2 người'],[1,'1 – Hỗ trợ liên tục 1 người'],[2,'2 – Hỗ trợ gián đoạn'],[3,'3 – Giám sát / nhắc lời'],[4,'4 – Độc lập mặt phẳng'],[5,'5 – Độc lập mọi địa hình']]]],
+    classify: s => s >= 4 ? ['Độc lập ít nhất mặt phẳng','good',''] : s === 3 ? ['Cần giám sát','mild',''] : ['Phụ thuộc hỗ trợ','moderate',''],
+  },
+  {
+    id: 'odi', abbr: 'ODI', nameVi: 'Chỉ số Thắt lưng Oswestry', nameEn: 'Oswestry Disability Index v2.1a',
+    kind: 'odi', max: 100, min: 0, unit: '%', higherBetter: false,
+    version: 'Fairbank & Pynsent (2000)', purpose: 'Đo mất chức năng đau thắt lưng (0–100%).', contra: 'Không thay sàng lọc cờ đỏ.', equip: 'Phiếu 10 mục.', steps: 'Tổng/(5×số câu)×100%.', refs: 'Fairbank (2000).',
+    items: [
+      ['1','Cường độ đau','',[[0,'0 – Không đau'],[1,'1 – Rất nhẹ'],[2,'2 – Trung bình'],[3,'3 – Khá nặng'],[4,'4 – Rất nặng'],[5,'5 – Tệ nhất']]],
+      ['2','Chăm sóc cá nhân','',[[0,'0 – Bình thường'],[1,'1 – Thêm đau'],[2,'2 – Làm chậm'],[3,'3 – Giúp ít'],[4,'4 – Giúp mỗi ngày'],[5,'5 – Nằm giường']]],
+      ['3','Nâng vật nặng','',[[0,'0 – Không đau'],[1,'1 – Thêm đau'],[2,'2 – Từ bàn được'],[3,'3 – Nhẹ–vừa'],[4,'4 – Rất nhẹ'],[5,'5 – Không nâng được']]],
+      ['4','Đi bộ','',[[0,'0 – Không hạn chế'],[1,'1 – <1,6 km'],[2,'2 – <400 m'],[3,'3 – <100 m'],[4,'4 – Gậy/nạng'],[5,'5 – Nằm giường']]],
+      ['5','Ngồi','',[[0,'0 – Mọi ghế'],[1,'1 – Ghế quen'],[2,'2 – <1 giờ'],[3,'3 – <30 phút'],[4,'4 – <10 phút'],[5,'5 – Không ngồi được']]],
+      ['6','Đứng','',[[0,'0 – Lâu không đau'],[1,'1 – Thêm đau'],[2,'2 – <1 giờ'],[3,'3 – <30 phút'],[4,'4 – <10 phút'],[5,'5 – Không đứng được']]],
+      ['7','Ngủ','',[[0,'0 – Tốt'],[1,'1 – Thỉnh thoảng'],[2,'2 – <6 giờ'],[3,'3 – <4 giờ'],[4,'4 – <2 giờ'],[5,'5 – Không ngủ']]],
+      ['8','Tình dục (tùy chọn)','',[[0,'0 – Bình thường'],[1,'1 – Hơi đau'],[2,'2 – Rất đau'],[3,'3 – Hạn chế nặng'],[4,'4 – Gần không'],[5,'5 – Ngăn cản']], true],
+      ['9','Đời sống xã hội','',[[0,'0 – Bình thường'],[1,'1 – Tăng đau'],[2,'2 – Hạn chế nặng'],[3,'3 – Ít ra ngoài'],[4,'4 – Quanh nhà'],[5,'5 – Không còn']]],
+      ['10','Đi lại phương tiện','',[[0,'0 – Không đau'],[1,'1 – Thêm đau'],[2,'2 – >2 giờ'],[3,'3 – <1 giờ'],[4,'4 – <30 phút'],[5,'5 – Chỉ đi khám']]],
+    ],
+    classify: s => s <= 20 ? ['Mất chức năng tối thiểu','good',''] : s <= 40 ? ['Trung bình','mild',''] : s <= 60 ? ['Nặng','moderate',''] : ['Rất nặng','severe',''],
+  },
+  {
+    id: 'mmrc', abbr: 'mMRC', nameVi: 'Thang khó thở mMRC', nameEn: 'mMRC Dyspnea Scale',
+    kind: 'sum', max: 4, min: 0, unit: 'độ', higherBetter: false,
+    version: 'ATS / GOLD', purpose: 'Phân độ khó thở mạn.', contra: 'Không thay Borg khi gắng sức.', equip: 'Bảng hỏi.', steps: 'Chọn 0–4.', refs: 'GOLD (2024).',
+    items: [['Độ','Mức khó thở','',[[0,'0 – Chỉ khi gắng sức mạnh'],[1,'1 – Đi nhanh/dốc nhẹ'],[2,'2 – Đi chậm hơn cùng tuổi'],[3,'3 – Dừng sau ~100 m'],[4,'4 – Khó thở khi mặc áo']]]],
+    classify: s => s <= 1 ? ['Ít triệu chứng (0–1)','good',''] : ['Nhiều triệu chứng (≥2)','moderate',''],
+  },
+  {
+    id: 'borg', abbr: 'Borg CR10', nameVi: 'Thang khó thở / gắng sức Borg CR10', nameEn: 'Modified Borg CR10',
+    kind: 'sum', max: 10, min: 0, unit: 'điểm', higherBetter: false,
+    version: 'Borg (1998)', purpose: 'Đo cảm nhận gắng sức/khó thở.', contra: 'Không thay SpO₂/HA.', equip: 'Bảng Borg.', steps: 'Chọn 0–10.', refs: 'Borg (1998).',
+    items: [['CR10','Cảm nhận gắng sức','',[[0,'0 – Không'],[1,'1 – Rất nhẹ'],[2,'2 – Nhẹ'],[3,'3 – Trung bình'],[4,'4 – Hơi nặng'],[5,'5 – Nặng'],[7,'7 – Rất nặng'],[9,'9 – Gần tối đa'],[10,'10 – Tối đa']]]],
+  },
+  {
+    id: 'gmfcs', abbr: 'GMFCS', nameVi: 'Phân loại Vận động Thô Bại não', nameEn: 'GMFCS E&R',
+    kind: 'sum', max: 5, min: 1, unit: 'mức', higherBetter: false,
+    version: 'Palisano et al. (2007)', purpose: 'Phân loại 5 mức ở trẻ bại não.', contra: 'Chỉ dùng cho bại não.', equip: 'Khung tuổi CanChild.', steps: 'Chọn I–V.', refs: 'Palisano (2008).',
+    items: [['Mức','Mức vận động thô','',[[1,'I – Đi không hạn chế'],[2,'II – Đi có hạn chế'],[3,'III – Đi với dụng cụ cầm tay'],[4,'IV – Tự di chuyển hạn chế/xe điện'],[5,'V – Xe lăn đẩy hoàn toàn']]]],
+  },
+  {
+    id: 'macs', abbr: 'MACS', nameVi: 'Phân loại Thao tác Bàn tay Bại não', nameEn: 'MACS',
+    kind: 'sum', max: 5, min: 1, unit: 'mức', higherBetter: false,
+    version: 'Eliasson et al. (2006)', purpose: 'Dùng cả 2 tay xử lý đồ vật (4–18 tuổi).', contra: '<4 tuổi dùng Mini-MACS.', equip: 'Hướng dẫn MACS.', steps: 'Chọn I–V.', refs: 'Eliasson (2006).',
+    items: [['Mức','Mức thao tác 2 tay','',[[1,'I – Dễ dàng'],[2,'II – Giảm nhẹ chất lượng'],[3,'III – Cần chuẩn bị/thích nghi'],[4,'IV – Chỉ đồ dễ'],[5,'V – Không xử lý được']]]],
+  },
+];
+
+// ================= GÓI THEO BỆNH LÝ (GỒM DEFAULT ROM JOINTS!) =================
+const CONDITIONS = [
+  {
+    id: 'knee', name: 'Đứt/Tái tạo ACL & Chấn thương khớp gối', short: 'Khớp gối / ACL',
+    defaultRomJoints: ['hip', 'knee', 'ankle'], // Đúng phiếu ảnh: Háng + Gối + Cổ chân!
+    testIds: ['lysholm', 'pain', 'rom', 'mmt', 'tug', 'mwt10'],
+    clinicalTests: [
+      { id: 'lachman', name: 'Lachman Test (ACL)', how: 'Gối gập 20–30°, giữ đùi kéo mâm chày ra trước.', pos: 'Mâm chày trượt trước quá mức / mất điểm dừng cứng.' },
+      { id: 'drawer_a', name: 'Ngăn kéo trước / sau (ACL / PCL)', how: 'Nằm ngửa gối gập 90°, kéo ra trước hoặc đẩy ra sau.', pos: 'Dịch chuyển bất thường so với bên lành.' },
+      { id: 'pivot', name: 'Pivot Shift Test (mất vững xoay ACL)', how: 'Duỗi gối có lực valgus + xoay trong, từ từ gập gối.', pos: 'Mâm chày ngoài bật trật–trả lại quanh 20–40°.' },
+      { id: 'mcmurray', name: 'McMurray Test (sụn chêm)', how: 'Gập tối đa, xoay trong/ngoài rồi duỗi dần kèm valgus/varus.', pos: 'Đau, lục cục hoặc kẹt ở khe khớp.' },
+      { id: 'thessaly', name: 'Thessaly Test (sụn chêm – chịu lực)', how: 'Đứng 1 chân gập gối 20°, nhẹ nhàng xoay thân qua lại.', pos: 'Đau nhói/kẹt khe khớp (chỉ thử khi chịu lực tốt).' },
+      { id: 'valgus', name: 'Valgus / Varus Stress Test (MCL / LCL)', how: 'Gối 0° và 30°, ép lực trong/ngoài.', pos: 'Đau hoặc mở khe khớp bất thường.' },
+      { id: 'clarke', name: 'Clarke / Patellar Grind (bánh chè)', how: 'Ấn nhẹ cực trên bánh chè rồi cho gồng cơ tứ đầu.', pos: 'Đau mặt sau bánh chè (loại trừ viêm khớp bánh chè–đùi).' },
+      { id: 'bulge', name: 'Brush / Bulge Test & Dấu bập bềnh bánh chè', how: 'Vuốt dịch mặt trong lên rồi vuốt mặt ngoài xuống.', pos: 'Xuất hiện sóng dịch / bánh chè chạm xương đùi bập bềnh.' },
+      { id: 'ext_lag', name: 'Đo chênh lệch duỗi thẳng (Extension Lag)', how: 'So sánh duỗi chủ động (AROM) vs thụ động (PROM) 2 gối.', pos: 'AROM kém hơn PROM → yếu cơ tứ đầu hoặc kẹt khớp.' },
+    ],
+    exercises: [
+      { name: 'Kiểm soát sưng & duỗi thẳng gối (Gđ 0–2 tuần)', stage: 'Bảo vệ & sưng', detail: 'Kê cao chân, chườm lạnh 15–20 phút sau tập, gập cổ chân bơm máu (ankle pumps); kê gót thấp giữ duỗi gối 0° (tránh kê gối dưới khoeo lâu).' },
+      { name: 'Gồng cơ tứ đầu đẳng trường (Quad Sets)', stage: 'Tuần 1+', detail: 'Duỗi thẳng gối, siết đùi ép kheo sát mặt giường giữ 5–10 giây; 10–15 lần × 3–4 lượt/ngày.' },
+      { name: 'Trượt gót tăng gập gối (Heel Slides)', stage: 'Tăng ROM', detail: 'Trượt gót chậm về phía mông trong ngưỡng chịu đựng (mục tiêu theo chỉ định bác sĩ phẫu thuật); 10–12 lần × 3 hiệp.' },
+      { name: 'Nâng thẳng chân 4 hướng (SLR)', stage: 'Sức cơ tứ đầu/háng', detail: 'Khóa thẳng gối (không gập rơi), nâng ~30–45° giữ 3 giây rồi hạ chậm; gập, dạng, khép, duỗi háng.' },
+      { name: 'Di chuyển xương bánh chè nhẹ', stage: 'Phòng dính khớp', detail: 'Trượt nhẹ bánh chè lên–xuống–trong–ngoài 1–2 phút khi gối thả lỏng.' },
+      { name: 'Tập chịu lực & chuỗi đóng nông (Mini Squat / Step-up)', stage: 'Gđ phục hồi giữa', detail: 'Chỉ bắt đầu khi duỗi hết tầm, hết sưng nóng và bác sĩ cho chịu lực; dựa tường hạ 30–45°, gối thẳng trục mũi chân.' },
+      { name: 'Đạp xe tĩnh & thăng bằng 1 chân', stage: 'Sức bền & bản thể', detail: 'Đạp xe yên cao không kháng rồi tăng nhẹ; đứng 1 chân trên sàn phẳng → thảm mềm khi gối vững không sưng.' },
+      { name: 'Lưu ý chống chỉ định sớm sau mổ ACL', stage: 'An toàn bắt buộc', detail: 'KHÔNG tập duỗi gối chuỗi mở góc 0–30° kháng tạ nặng sớm khi chưa được bác sĩ phẫu thuật cho phép; dừng ngay nếu đau nhói/sưng tăng sau tập.' },
+    ],
+  },
+  {
+    id: 'stroke', name: 'Đột quỵ / Liệt nửa người', short: 'Đột quỵ',
+    defaultRomJoints: ['shoulder', 'elbow', 'wrist', 'hip', 'knee', 'ankle'],
+    testIds: ['mas_cs', 'mas', 'brunnstrom', 'bbs', 'bi', 'tug', 'mwt10', 'fac', 'mmt', 'pain', 'rom'],
+    clinicalTests: [
+      { id: 'barre', name: 'Nghiệm pháp Barre (tay / chân)', how: 'Giơ 2 tay 90° nhắm mắt hoặc nâng 2 chân 90°.', pos: 'Bên liệt rơi sớm hơn bên lành.' },
+      { id: 'ftn', name: 'Ngón tay – Mũi (điều hợp)', how: 'Chạm ngón trỏ mũi rồi chạm ngón người khám.', pos: 'Rối tầm / run chủ đích.' },
+      { id: 'hts', name: 'Gót chân – Ống chân', how: 'Đặt gót lên gối kia rồi trượt dọc xương chày.', pos: 'Dao động lệch hướng / run.' },
+      { id: 'romberg', name: 'Nghiệm pháp Romberg', how: 'Đứng khép chân mở mắt 30s rồi nhắm mắt 30s.', pos: 'Lảo đảo rõ/ngã khi nhắm mắt.' },
+      { id: 'neglect', name: 'Sàng lọc bỏ quên nửa người', how: 'Kích thích thị giác/xúc giác đồng thời 2 bên; chia đôi đoạn thẳng.', pos: 'Bỏ sót kích thích bên liệt.' },
+      { id: 'sensory', name: 'Khám cảm giác nông – sâu', how: 'Chạm nhẹ, đau tù và cảm giác vị trí khớp.', pos: 'Giảm/mất cảm giác bên liệt.' },
+      { id: 'vii', name: 'Khám liệt dây VII trung ương', how: 'Nhe răng/cười, nhướng mày, nhắm chặt mắt.', pos: 'Mờ rãnh mũi má / lệch miệng bên liệt (nửa mặt trên còn).' },
+      { id: 'sublux', name: 'Sờ bán trật khớp vai bên liệt', how: 'Sờ khe dưới mỏm cùng vai khi tay buông dọc thân.', pos: 'Khe hở rộng ≥ 1 khoát ngón tay (bảo vệ khớp vai!).' },
+    ],
+    exercises: [
+      { name: 'Lăn trở & ngồi dậy mép giường', stage: 'Sớm tại giường', detail: 'Tập lăn chủ động/trợ giúp sang 2 bên, khóa tay lành giảm dần hỗ trợ.' },
+      { name: 'Tập cầu (Bridging)', stage: 'Kiểm soát chậu–thân', detail: 'Nằm ngửa co 2 gối, nâng mông giữ 3–5 giây; 8–12 lần × 2–3 hiệp.' },
+      { name: 'Dồn trọng lượng & thăng bằng ngồi', stage: 'Ngồi vững', detail: 'Nghiêng thân dồn đều sang bên liệt, vươn tay với đồ vật các hướng.' },
+      { name: 'Đứng lên – ngồi xuống (Sit-to-Stand)', stage: 'Chuyển thế', detail: 'Chân liệt lùi nhẹ sau, đổ thân trước, đứng lên đều lực 2 chân.' },
+      { name: 'Tập chi trên hướng tác vụ & bảo vệ bán trật vai', stage: 'Chức năng tay', detail: 'Đặt tư thế nâng đỡ khuỷu–vai khi ngồi/đứng; vươn–cầm–thả cốc nhẹ, lật trang.' },
+      { name: 'Tập dáng đi & vượt bậc thấp', stage: 'Đi lại', detail: 'Chuyển bước thanh song song → gậy 3 chân/1 chân → đi tự do có kiểm soát.' },
+      { name: 'Phòng ngừa co cứng & kéo giãn nhẹ nhàng', stage: 'Hằng ngày', detail: 'Kéo giãn chậm giữ 30–60 giây các cơ gập khuỷu, gập cổ tay–ngón, gập lòng cổ chân.' },
+    ],
+  },
+  {
+    id: 'lbp', name: 'Đau thắt lưng / Thoát vị đĩa đệm', short: 'Đau thắt lưng',
+    defaultRomJoints: ['lumbar', 'hip'],
+    testIds: ['pain', 'odi', 'rom', 'mmt'],
+    clinicalTests: [
+      { id: 'slr', name: 'Lasègue / Straight Leg Raise (SLR)', how: 'Nằm ngửa nâng thẳng chân thụ động giữ gối duỗi.', pos: 'Đau lan dưới gối góc 30–70°.' },
+      { id: 'xslr', name: 'Crossed SLR (Lasègue chéo)', how: 'Nâng thẳng chân bên KHÔNG đau.', pos: 'Gây đau lan xuống chân bên đau.' },
+      { id: 'slump', name: 'Slump Test', how: 'Ngồi gù lưng, gập cổ, duỗi gối, gập lưng cổ chân.', pos: 'Tái tạo đau lan dọc chân, giảm khi ngửa cổ.' },
+      { id: 'kemp', name: 'Kemp Test', how: 'Đứng nghiêng–xoay về bên đau kèm duỗi nhẹ.', pos: 'Đau khớp liên mấu / hẹp lỗ liên hợp.' },
+      { id: 'faber', name: 'FABER / Patrick', how: 'Mắt cá ngoài đặt lên gối đối diện, ấn nhẹ gối.', pos: 'Đau bẹn (háng) / đau mông (khớp cùng chậu).' },
+      { id: 'schober', name: 'Nghiệm pháp Schober', how: 'Đánh dấu S1 và trên 10 cm, đo lại khi cúi.', pos: 'Tăng < 5 cm.' },
+      { id: 'femoral', name: 'Femoral Nerve Stretch (L2–L4)', how: 'Nằm sấp, gập gối và duỗi nhẹ khớp háng.', pos: 'Đau lan mặt trước đùi.' },
+    ],
+    exercises: [
+      { name: 'Nghiêng chậu sau (Pelvic Tilt)', stage: 'Giảm đau / lõi', detail: 'Ép nhẹ thắt lưng sát giường giữ 5 giây; 10 lần × 2–3 hiệp.' },
+      { name: 'Kéo gối về ngực', stage: 'Kéo giãn nhẹ', detail: 'Ôm nhẹ 1–2 gối giữ 20–30 giây nếu không tăng đau lan chân.' },
+      { name: 'Duỗi lưng nhẹ kiểu McKenzie', stage: 'Đúng chỉ định', detail: 'Chỉ tập khi giúp đau rút về trung tâm lưng.' },
+      { name: 'Bird-Dog & Dead Bug nhẹ', stage: 'Ổn định cột sống', detail: 'Giữ lưng trung tính khi duỗi tay–chân đối bên 5 giây; 8–10 lần/bên.' },
+      { name: 'Tập cầu (Glute Bridge)', stage: 'Mông – lõi', detail: 'Nâng mông thẳng hàng giữ 5 giây; 10 lần × 2 hiệp.' },
+      { name: 'Tư thế sinh hoạt đúng & đi bộ ngắn', stage: 'Dự phòng tái phát', detail: 'Tránh ngồi lâu > 45 phút; gập háng–gối khi nâng vật.' },
+    ],
+  },
+  {
+    id: 'neck', name: 'Đau cổ – vai gáy / Thoái hóa CS cổ', short: 'Cổ – vai gáy',
+    defaultRomJoints: ['cervical', 'shoulder'],
+    testIds: ['pain', 'rom', 'mmt'],
+    clinicalTests: [
+      { id: 'spurling', name: 'Spurling Test', how: 'Xoay–nghiêng cổ bên đau, ấn dọc trục nhẹ.', pos: 'Tái tạo đau/tê lan cánh tay.' },
+      { id: 'distract', name: 'Cervical Distraction Test', how: 'Kéo nâng đầu nhẹ theo trục dọc.', pos: 'Giảm đau/tê lan tay.' },
+      { id: 'ultt', name: 'ULTT-A (căng thần kinh giữa)', how: 'Hạ vai, dạng, ngửa cẳng tay, duỗi cổ tay/ngón rồi duỗi khuỷu.', pos: 'Tái tạo tê dọc thần kinh giữa.' },
+      { id: 'hoffmann', name: 'Dấu hiệu Hoffmann', how: 'Búng nhẹ móng ngón giữa.', pos: 'Gập phản xạ ngón cái/trỏ (cần khám ép tủy).' },
+    ],
+    exercises: [
+      { name: 'Thu cằm (Chin Tuck)', stage: 'Cơ bản', detail: 'Kéo cằm lùi thẳng sau giữ 5 giây; 10 lần × 3 lượt/ngày.' },
+      { name: 'Kéo giãn cơ thang trên & cơ nâng vai', stage: 'Thư giãn', detail: 'Nghiêng nhẹ đầu sang bên lành 20–30 giây.' },
+      { name: 'Co cơ đẳng trường cổ nhẹ', stage: 'Ổn định', detail: 'Kháng tay nhẹ 4 hướng giữ 5 giây.' },
+      { name: 'Khép xương bả vai', stage: 'Tư thế', detail: 'Ép 2 xương bả vai ra sau và xuống dưới 5 giây; 10–12 lần.' },
+    ],
+  },
+  {
+    id: 'shoulder', name: 'Viêm quanh khớp vai / Rách chóp xoay', short: 'Khớp vai',
+    defaultRomJoints: ['shoulder', 'elbow', 'cervical'],
+    testIds: ['pain', 'rom', 'mmt'],
+    clinicalTests: [
+      { id: 'neer', name: 'Neer Impingement Sign', how: 'Giữ bả vai, nâng thụ động tay xoay trong.', pos: 'Đau khoang dưới mỏm cùng.' },
+      { id: 'hawkins', name: 'Hawkins-Kennedy Test', how: 'Gập vai 90°, khuỷu 90°, xoay trong thụ động.', pos: 'Đau chóp xoay.' },
+      { id: 'jobe', name: 'Empty Can (Jobe) Test', how: 'Dạng 90° mặt phẳng bả vai 30°, ngón cái xuống, kháng nhẹ.', pos: 'Đau/yếu cơ trên gai.' },
+      { id: 'droparm', name: 'Drop Arm Test', how: 'Dạng thụ động 90°, hạ chậm.', pos: 'Tay rơi không kiểm soát.' },
+      { id: 'speed', name: 'Speed Test (nhị đầu)', how: 'Khuỷu duỗi, ngửa tay, kháng gập vai 60–90°.', pos: 'Đau rãnh nhị đầu.' },
+      { id: 'apley', name: 'Apley Scratch Test', how: 'Với 1 tay qua vai, 1 tay từ dưới lên sau lưng.', pos: 'Mất đối xứng rõ.' },
+      { id: 'apprehension', name: 'Apprehension Test (mất vững trước)', how: 'Dạng vai 90°, xoay ngoài thụ động chậm.', pos: 'Cảm giác sợ trật/đau bật ra trước.' },
+    ],
+    exercises: [
+      { name: 'Con lắc Codman', stage: 'Sớm / giảm đau', detail: 'Thả lỏng hoàn toàn tay đau, đu đưa tròn nhỏ 1–2 phút.' },
+      { name: 'Bò tường (Wall Walk)', stage: 'Tăng ROM', detail: 'Leo ngón tay dần lên tường tới ngưỡng chịu đựng giữ 5 giây.' },
+      { name: 'Tập gậy trợ giúp (Wand AAROM)', stage: 'Tăng ROM', detail: 'Dùng tay lành đẩy gậy hỗ trợ gập/dạng/xoay ngoài.' },
+      { name: 'Kéo giãn bao khớp sau (Cross-body)', stage: 'Độ mềm dẻo', detail: 'Ép nhẹ khuỷu đau ngang ngực giữ 20–30 giây.' },
+      { name: 'Xoay ngoài/trong dây thun nhẹ', stage: 'Khi bớt đau cấp', detail: 'Kẹp khăn sát sườn, xoay chậm 10–12 lần × 2 hiệp.' },
+      { name: 'Chèo kéo nhẹ (Scapular Rows)', stage: 'Ổn định bả vai', detail: 'Kéo dây thun nhẹ ép 2 bả vai ra sau.' },
+    ],
+  },
+  {
+    id: 'sci', name: 'Tổn thương tủy sống (SCI)', short: 'Tủy sống',
+    defaultRomJoints: ['hip', 'knee', 'ankle'],
+    testIds: ['mmt', 'mas', 'bi', 'rom', 'pain'],
+    clinicalTests: [
+      { id: 'asia', name: 'Khám khoanh cơ–da (ASIA / ISNCSCI)', how: '10 cặp cơ chính & cảm giác theo khoanh da.', pos: 'Xác định mức tổn thương.' },
+      { id: 'reflex', name: 'Phản xạ gân xương & Babinski', how: 'Gõ gân và vạch lòng bàn chân.', pos: 'Tăng phản xạ, clonus, Babinski (+).' },
+    ],
+    exercises: [
+      { name: 'Kéo giãn ngừa co rút', stage: 'Hằng ngày', detail: 'Cổ chân, hamstrings, gập háng, khép vai.' },
+      { name: 'Giảm áp tì đè xe lăn', stage: 'Bắt buộc', detail: 'Đẩy nâng mông hoặc nghiêng 30–60 giây mỗi 15–30 phút.' },
+      { name: 'Tập mạnh cơ trên mức tổn thương', stage: 'Bù trừ', detail: 'Vai, tam đầu, lưng trên.' },
+    ],
+  },
+  {
+    id: 'cp', name: 'Bại não / PHCN Nhi khoa', short: 'Nhi / Bại não',
+    defaultRomJoints: ['hip', 'knee', 'ankle'],
+    testIds: ['gmfcs', 'macs', 'mas', 'rom'],
+    clinicalTests: [
+      { id: 'thomas', name: 'Test Thomas', how: 'Ép 1 gối sát ngực giữ phẳng thắt lưng.', pos: 'Đùi đối diện nhấc lên.' },
+      { id: 'popliteal', name: 'Góc khoeo (Popliteal Angle)', how: 'Gập háng 90°, duỗi gối đo góc thiếu.', pos: 'Co ngắn hamstrings.' },
+      { id: 'silf', name: 'Test Silfverskiöld', how: 'So sánh gập lưng cổ chân khi gối duỗi vs gập.', pos: 'Cải thiện khi gập gối → co cứng bụng chân.' },
+      { id: 'galeazzi', name: 'Dấu hiệu Galeazzi', how: 'Gập 2 gối so sánh độ cao.', pos: 'Lệch cao 2 gối.' },
+    ],
+    exercises: [
+      { name: 'Kéo giãn chậm giữ lâu', stage: 'Ngừa co rút', detail: 'Giữ nhẹ 30–60 giây, kết hợp nẹp/tư thế đúng.' },
+      { name: 'Tạo thuận vận động thô qua trò chơi', stage: 'Theo GMFCS', detail: 'Lăn, ngồi, bò, đứng dồn trọng lượng.' },
+      { name: 'Kích thích phối hợp hai tay', stage: 'Theo MACS', detail: 'Khối gỗ, bóng, xếp vòng.' },
+    ],
+  },
+  {
+    id: 'copd', name: 'COPD / Hô hấp – Tim phổi', short: 'COPD / Tim phổi',
+    defaultRomJoints: ['shoulder'],
+    testIds: ['mwt6', 'mmrc', 'borg'],
+    clinicalTests: [
+      { id: 'breath', name: 'Quan sát kiểu thở & cơ hô hấp phụ', how: 'Đếm tần số thở, co kéo liên sườn/hố trên đòn.', pos: 'Gắng sức thở tăng.' },
+      { id: 'spo2', name: 'SpO₂, mạch, phù chi dưới', how: 'Đo nghỉ & sau vận động nhẹ.', pos: 'SpO₂ giảm ≥ 4% cần báo bác sĩ.' },
+    ],
+    exercises: [
+      { name: 'Thở chúm môi', stage: 'Kiểm soát khó thở', detail: 'Hít mũi 2s, chúm môi thở ra chậm 4–6s.' },
+      { name: 'Thở cơ hoành', stage: 'Thông khí đáy phổi', detail: 'Hít bụng phồng, thở xẹp chậm.' },
+      { name: 'Đi bộ phân nhịp theo Borg 3–4', stage: 'Sức bền', detail: 'Phối hợp thở chúm môi, nghỉ khi mệt.' },
+    ],
+  },
+];
+
+// ================= PHÂN NHÓM LỚN → BỆNH CỤ THỂ + GỢI Ý NHANH =================
+const CONDITION_GROUPS = [
+  { id: 'trauma_msk', name: 'Chấn thương / Cơ xương khớp', condIds: ['knee', 'shoulder'] },
+  { id: 'neuro', name: 'Thần kinh / Đột quỵ', condIds: ['stroke', 'sci'] },
+  { id: 'spine', name: 'Cột sống', condIds: ['lbp', 'neck'] },
+  { id: 'pediatrics', name: 'Nhi khoa', condIds: ['cp'] },
+  { id: 'cardiopulmonary', name: 'Hô hấp – Tim phổi', condIds: ['copd'] },
+];
+
+const DX_SUGGESTIONS = {
+  knee: ['Đứt ACL gối phải', 'Đứt ACL gối trái', 'Sau tái tạo ACL tuần 2', 'Sau tái tạo ACL tuần 6', 'Rách sụn chêm trong', 'Rách sụn chêm ngoài', 'Thoái hóa khớp gối độ 2–3', 'Chấn thương MCL / PCL'],
+  shoulder: ['Viêm quanh khớp vai phải', 'Viêm quanh khớp vai trái', 'Rách chóp xoay bán phần', 'Đông cứng khớp vai', 'Hội chứng chèn ép dưới mỏm cùng'],
+  stroke: ['Nhồi máu não – liệt nửa người trái', 'Nhồi máu não – liệt nửa người phải', 'Xuất huyết não – yếu ½ người trái', 'Xuất huyết não – yếu ½ người phải', 'Đột quỵ giai đoạn bán cấp', 'Đột quỵ giai đoạn mạn'],
+  sci: ['Chấn thương tủy cổ (tứ chi)', 'Chấn thương tủy ngực (hai chân)', 'Tổn thương tủy không hoàn toàn', 'Ép tủy sau thoát vị / chấn thương'],
+  lbp: ['Đau thắt lưng cấp', 'Đau thắt lưng mạn', 'Thoát vị đĩa đệm L4–L5', 'Thoát vị đĩa đệm L5–S1', 'Đau thần kinh tọa trái', 'Đau thần kinh tọa phải'],
+  neck: ['Đau cổ – vai gáy cơ năng', 'Thoái hóa cột sống cổ', 'Thoát vị đĩa đệm C5–C6', 'Hội chứng cổ–cánh tay'],
+  cp: ['Bại não thể co cứng hai chân', 'Bại não thể liệt nửa người', 'Bại não thể co cứng tứ chi', 'Chậm phát triển vận động thô'],
+  copd: ['COPD ổn định', 'Sau đợt cấp COPD', 'Suy giảm sức bền tim phổi', 'Hậu phẫu lồng ngực'],
+};
+
+const PAIN_LOC_SUGGESTIONS = {
+  knee: ['Mặt trước gối', 'Khe khớp trong', 'Khe khớp ngoài', 'Vùng khoeo', 'Xung quanh xương bánh chè', 'Đau khi lên xuống cầu thang'],
+  shoulder: ['Mặt trước vai', 'Dưới mỏm cùng vai', 'Lan xuống cánh tay', 'Đau khi giơ tay qua đầu', 'Đau tăng ban đêm'],
+  lbp: ['Vùng thắt lưng L4–L5', 'Vùng thắt lưng L5–S1', 'Lan mông / đùi sau trái', 'Lan mông / đùi sau phải', 'Đau lệch một bên thắt lưng'],
+  neck: ['Vùng gáy – cổ', 'Vai – bả vai phải', 'Vai – bả vai trái', 'Tê lan cánh tay / bàn tay'],
+  stroke: ['Vai bên liệt', 'Cổ tay / bàn tay liệt', 'Khớp háng / gối bên liệt'],
+  default: ['Tại khớp tổn thương', 'Lan xuống chi dưới', 'Lan xuống chi trên', 'Đau sâu vùng cơ'],
+};
+
+const NOTE_SUGGESTIONS = [
+  'Bệnh nhân hợp tác tốt',
+  'Còn sưng nhẹ vùng khớp',
+  'Tăng đau nhẹ khi cuối tầm',
+  'Cần hỗ trợ / giám sát an toàn',
+  'Sử dụng nạng / gậy',
+  'Tạm nghỉ giữa test do mệt / đau',
+  'Cần theo dõi & tái khám sớm',
+];
+
+const ICF_SUGGESTIONS = {
+  body: ['Giảm tầm vận động khớp (ROM)', 'Giảm sức cơ (MMT)', 'Đau khi vận động', 'Còn sưng nề nhẹ', 'Tăng trương lực cơ (MAS-Spas)', 'Giảm thăng bằng đứng', 'Giảm cảm giác nông – sâu', 'MMSE: __/30'],
+  activity: ['Tự đi lại trong nhà được', 'Đi lại cần gậy / nạng hỗ trợ', 'Khó lên xuống cầu thang', 'Phụ thuộc một phần ADL', 'Giảm khả năng cầm nắm', 'Mục tiêu BN: đi lại vững, độc lập sinh hoạt'],
+  participation: ['Tự trò chuyện giao tiếp tốt', 'Tích cực tham gia tập PHCN', 'Hạn chế quay lại công việc cũ', 'Hạn chế hoạt động thể thao / cộng đồng'],
+  env: ['Thuận lợi: Có BHYT', 'Thuận lợi: Gia đình chăm sóc nhiệt tình', 'Thuận lợi: Nền nhà phẳng, đủ ánh sáng', 'Rào cản: Nhà có bậc thềm', 'Rào cản: Nhà vệ sinh không có tay vịn'],
+  personal: ['Thuận lợi: Hợp tác, hiểu rõ bệnh', 'Thuận lợi: Quyết tâm tập phục hồi', 'Khó khăn: Tuổi cao', 'Khó khăn: Bệnh nền (THA, ĐTĐ, RL lipid)'],
+};
+
+function getGroupIdOfCondition(cid) {
+  const g = CONDITION_GROUPS.find(x => x.condIds.includes(cid));
+  return g ? g.id : 'trauma_msk';
+}
+
+// ================= STATE =================
+const STORE_KEY = 'phcn_green_v3';
+let state = loadState();
+let page = 'home';
+let ptFilter = 'all';
+let condId = 'knee';
+let condTab = 'tests';
+let activeTestId = null;
+let testTab = 'run';
+let selectedPtId = '';
+let responses = {};
+let activeRomJointIds = [];
+let showRomAddMenu = false;
+let notes = '';
+let evaluator = state.evaluator || '';
+let query = '';
+let editingPtId = null;
+let pfDraft = null;
+let swTimer = null, swMs = 0, swStart = 0;
+let cdTimer = null, cdMs = 360000, cdEnd = 0;
+
+function todayStr() { const d = new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+function addDaysStr(n) { const d = new Date(); d.setDate(d.getDate()+n); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+function loadState() {
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) return JSON.parse(raw); } catch {}
+  // Migrate from v2 if present
+  try { const v2 = localStorage.getItem('phcn_green_v2'); if (v2) { const d = JSON.parse(v2); return { icf: {}, ...d }; } } catch {}
+  return { patients: [], records: [], examChecks: {}, icf: {}, evaluator: '' };
+}
+function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
+function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.add('hidden'), 2600); }
+function esc(s) { return String(s??'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function norm(s) { return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'); }
+function fmtTime(ms) { const s=ms/1000,m=Math.floor(s/60),r=Math.floor(s%60),t=Math.floor((ms%1000)/100); return m>0?`${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}.${t}`:`${String(r).padStart(2,'0')}.${t}`; }
+function stopTimers() { clearInterval(swTimer); swTimer=null; clearInterval(cdTimer); cdTimer=null; }
+function getEffectiveStatus(p) {
+  if (p.status==='discharged') return 'discharged';
+  if (p.retestDate && p.retestDate <= todayStr()) return 'due';
+  if (p.status==='due') return 'due';
+  return state.records.some(r=>r.patientId===p.id) || p.status==='tested' ? 'tested' : 'new';
+}
+function getDuePatients() { return state.patients.filter(p => getEffectiveStatus(p) === 'due'); }
+function getCondition(id) { return CONDITIONS.find(c => c.id === id) || CONDITIONS[0]; }
+function getTest(id) { return TESTS.find(t => t.id === id); }
+
+function go(p, extra) {
+  stopTimers();
+  page = p;
+  if (p === 'patients' && extra) ptFilter = extra;
+  if (p === 'conditions' && extra) { condId = extra; condTab = 'tests'; }
+  if (p === 'test') {
+    activeTestId = extra;
+    testTab = 'run';
+    showRomAddMenu = false;
+    const t = getTest(extra);
+    if (t?.kind === 'rom') {
+      const pt = state.patients.find(x => x.id === selectedPtId);
+      const c = getCondition(pt?.conditionId || condId);
+      activeRomJointIds = [...c.defaultRomJoints];
+    }
+    responses = t?.kind==='mwt10' ? {dist:6} : t?.kind==='mwt6' ? {lapLen:30,laps:0,rests:0} : {};
+    notes = ''; swMs = 0; cdMs = 360000;
+  }
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function sevStyle(sev) {
+  if (sev==='good') return 'background:#dcfce7;color:#15803d;border-color:#86efac';
+  if (sev==='moderate') return 'background:#fef3c7;color:#b45309;border-color:#fcd34d';
+  if (sev==='severe') return 'background:#fee2e2;color:#b91c1c;border-color:#fca5a5';
+  return 'background:#e6f6ec;color:#102a1d;border-color:#c6e4d0';
+}
+
+function compute(t, resp) {
+  if (t.kind === 'sum') {
+    let sum=0, ans=0, miss=[], rows=[];
+    t.items.forEach(it => {
+      const v = resp[it[0]];
+      if (v===undefined || v==='') { miss.push(it[0]+'. '+it[1]); return; }
+      ans++; sum += Number(v);
+      const opt = it[3].find(o => String(o[0])===String(v));
+      rows.push([it[0]+'. '+it[1], opt ? opt[1] : String(v)]);
+    });
+    if (!ans) return { complete:false, score:null, display:'—', cls:'Chưa nhập dữ liệu', sev:'info', interp:'Hệ thống không tự điền điểm.', ans, total:t.items.length, rows };
+    if (miss.length) return { complete:false, score:null, display:`Tạm: ${sum} / ${t.max}`, cls:`Thiếu ${miss.length} mục`, sev:'moderate', interp:'Hoàn tất đủ các mục để xem phân loại chính thức.', ans, total:t.items.length, rows };
+    const [cls, sev, interp] = t.classify ? t.classify(sum) : ['Đã ghi nhận','info','Đọc theo mô tả gốc.'];
+    return { complete:true, score:sum, display:`${sum} / ${t.max}`, cls, sev, interp, ans, total:t.items.length, rows };
+  }
+  if (t.kind === 'odi') {
+    let sum=0, ans=0, rows=[];
+    t.items.forEach(it => {
+      const v = resp[it[0]];
+      if (v===undefined || v==='' || v==='skip') return;
+      ans++; sum += Number(v);
+      const opt = it[3].find(o => String(o[0])===String(v));
+      rows.push([it[0]+'. '+it[1], opt ? opt[1] : String(v)]);
+    });
+    if (!ans) return { complete:false, score:null, display:'—', cls:'Chưa nhập dữ liệu', sev:'info', interp:'Chọn ít nhất 1 mục (mục 8 có thể bỏ qua).', ans, total:10, rows };
+    const pct = Math.round((sum/(5*ans))*1000)/10;
+    const [cls, sev, interp] = t.classify(pct);
+    return { complete:true, score:pct, display:`${pct}%`, cls, sev, interp:`${interp} (${sum}/(5×${ans})×100%)`, ans, total:10, rows };
+  }
+  if (t.kind === 'pain') {
+    const hasR = resp.rest !== undefined && resp.rest !== '';
+    const hasM = resp.move !== undefined && resp.move !== '';
+    const hasV = resp.vas !== undefined && resp.vas !== '';
+    if (!hasR && !hasM && !hasV) return { complete:false, score:null, display:'—', cls:'Chưa chọn điểm đau', sev:'info', interp:'Chọn đau khi nghỉ ngơi và/hoặc khi vận động.', ans:0, total:2, rows:[] };
+    const rows = [];
+    if (hasR) rows.push(['Khi nghỉ ngơi', `${resp.rest}/10 – ${PAIN_DESC[Number(resp.rest)]}`]);
+    if (hasM) rows.push(['Khi vận động', `${resp.move}/10 – ${PAIN_DESC[Number(resp.move)]}`]);
+    if (hasV) rows.push(['VAS (0–100 mm)', `${resp.vas} mm`]);
+    if (resp.loc) rows.push(['Vị trí đau', resp.loc]);
+    const main = hasM ? Number(resp.move) : hasR ? Number(resp.rest) : Number(resp.vas)/10;
+    const [cls, sev] = main===0 ? ['Không đau','good'] : main<=3 ? ['Đau nhẹ (1–3)','info'] : main<=6.9 ? ['Đau vừa–nhiều (4–6)','moderate'] : ['Đau nặng–dữ dội (7–10)','severe'];
+    const display = (hasR && hasM) ? `Nghỉ ${resp.rest} | VĐ ${resp.move}` : hasM ? `VĐ ${resp.move}/10` : hasR ? `Nghỉ ${resp.rest}/10` : `VAS ${resp.vas} mm`;
+    return { complete:true, score:Math.round(main*10)/10, display, cls, sev, interp: hasM ? 'Biểu đồ so sánh theo điểm đau khi vận động.' : 'Theo dõi đồng thời đau nghỉ & đau vận động.', ans:(hasR?1:0)+(hasM?1:0), total:2, rows };
+  }
+  if (t.kind === 'rom') {
+    let rows = [], cnt = 0;
+    ROM_JOINTS.filter(j => activeRomJointIds.includes(j.id)).forEach(j => {
+      j.motions.forEach(([id, label, rangeStr]) => {
+        ['L','R'].forEach(s => {
+          const a = resp[id+'_'+s+'_a'], p = resp[id+'_'+s+'_p'];
+          if ((a!==undefined && a!=='') || (p!==undefined && p!=='')) {
+            cnt++;
+            rows.push([`${label} (${s==='L'?'Trái':'Phải'})`, `AROM ${a||'—'}° | PROM ${p||'—'}° (Chuẩn ${rangeStr})`]);
+          }
+        });
+      });
+    });
+    if (!cnt) return { complete:false, score:null, display:'—', cls:'Chưa nhập góc', sev:'info', interp:'Nhập góc khớp chấn thương & khớp lân cận. Bấm “+ Thêm khớp” nếu cần.', ans:0, total:0, rows };
+    return { complete:true, score:null, display:`${cnt} thông số`, cls:'Đã ghi nhận theo từng khớp', sev:'good', interp:'So sánh trực tiếp với bên lành.', ans:cnt, total:cnt, rows };
+  }
+  if (t.kind === 'brunnstrom') {
+    const rows = []; let cnt = 0;
+    [['arm','Chi trên (vai–khuỷu)'],['hand','Bàn tay'],['leg','Chi dưới']].forEach(([k, lbl]) => {
+      if (resp[k]) { cnt++; rows.push([lbl, `Giai đoạn ${resp[k]}`]); }
+    });
+    if (!cnt) return { complete:false, score:null, display:'—', cls:'Chưa chọn giai đoạn', sev:'info', interp:'Chọn giai đoạn 1–6 riêng cho từng vùng.', ans:0, total:3, rows };
+    return { complete:true, score:null, display:`T:${resp.arm||'—'} BT:${resp.hand||'—'} C:${resp.leg||'—'}`, cls:'Đã ghi nhận Brunnstrom (I–VI)', sev:'info', interp:'Theo dõi tiến triển từng vùng riêng biệt (không cộng tổng).', ans:cnt, total:3, rows };
+  }
+  if (t.kind === 'mas' || t.kind === 'mmt') {
+    const list = t.kind==='mas' ? MAS_MUSCLES : MMT_MUSCLES;
+    let rows = [], cnt = 0;
+    list.forEach(([id, reg, lbl]) => {
+      const l = resp[id+'_L'], r = resp[id+'_R'];
+      if (l || r) { if (l) cnt++; if (r) cnt++; rows.push([`${reg} – ${lbl}`, `Trái: ${l||'—'} | Phải: ${r||'—'}`]); }
+    });
+    if (!cnt) return { complete:false, score:null, display:'—', cls:'Chưa chọn nhóm cơ', sev:'info', interp:'Không cộng dồn thành tổng điểm chung.', ans:0, total:list.length*2, rows };
+    return { complete:true, score:null, display:`${cnt} vị trí`, cls: t.kind==='mas'?'Modified Ashworth (0–4, không cộng tổng)':'MRC (0–5, từng cơ riêng)', sev:'info', interp: t.kind==='mas'?'Phân biệt rõ với MAS-CS (vận động 48 điểm).':'Phân biệt rõ sức cơ MMT với co cứng MAS-Spas.', ans:cnt, total:list.length*2, rows };
+  }
+  if (t.kind === 'tug') {
+    const vals = [resp.t1, resp.t2].filter(v=>v!==undefined&&v!==''&&Number(v)>0).map(Number);
+    if (!vals.length) return { complete:false, score:null, display:'—', cls:'Chưa nhập giây', sev:'info', interp:'Bấm đồng hồ hoặc nhập giây.', ans:0, total:1, rows:[] };
+    const avg = Math.round((vals.reduce((a,b)=>a+b,0)/vals.length)*10)/10;
+    const [cls, sev] = avg<10?['<10s – Độc lập tự do','good']:avg<13.5?['10–13,4s – Theo dõi ≥12s','info']:avg<=30?['13,5–30s – Tăng nguy cơ ngã','moderate']:['>30s – Nguy cơ ngã cao','severe'];
+    return { complete:true, score:avg, display:`${avg} s`, cls, sev, interp:'Podsiadlo (1991) / Shumway-Cook (2000).', ans:vals.length, total:1, rows:[['Trung bình',avg+' s'],['Dụng cụ',resp.aid||'Không dùng']] };
+  }
+  if (t.kind === 'mwt10') {
+    const d = Number(resp.dist||6);
+    const c = [resp.c1,resp.c2,resp.c3].filter(v=>v>0).map(Number);
+    const f = [resp.f1,resp.f2,resp.f3].filter(v=>v>0).map(Number);
+    if (!c.length && !f.length) return { complete:false, score:null, display:'—', cls:'Chưa nhập thời gian', sev:'info', interp:'Nhập tối thiểu 1 lần.', ans:0, total:1, rows:[] };
+    const cs = c.length ? d/(c.reduce((a,b)=>a+b,0)/c.length) : null;
+    const fs = f.length ? d/(f.reduce((a,b)=>a+b,0)/f.length) : null;
+    const p = Math.round(((cs??fs)*100))/100;
+    const [cls, sev] = p<0.4?['<0,4 m/s – Trong nhà','severe']:p<=0.8?['0,4–0,8 m/s – Hạn chế cộng đồng','moderate']:['>0,8 m/s – Cộng đồng','good'];
+    const rows = []; if(cs) rows.push(['Thoải mái',cs.toFixed(2)+' m/s']); if(fs) rows.push(['Tối đa',fs.toFixed(2)+' m/s']);
+    return { complete:true, score:p, display:`${p.toFixed(2)} m/s`, cls, sev, interp:'Perry et al. (1995).', ans:c.length+f.length, total:3, rows };
+  }
+  if (t.kind === 'mwt6') {
+    const len = Number(resp.lapLen||30);
+    const total = Number(resp.direct||0)>0 ? Number(resp.direct) : Number(resp.laps||0)*len + Number(resp.partial||0);
+    if (!total) return { complete:false, score:null, display:'—', cls:'Chưa có quãng đường', sev:'info', interp:'Bấm đồng hồ, đếm vòng hoặc nhập mét.', ans:0, total:1, rows:[] };
+    const drop = (resp.spo2Pre && resp.spo2Post) ? Number(resp.spo2Pre)-Number(resp.spo2Post) : 0;
+    return { complete:true, score:Math.round(total), display:`${Math.round(total)} m`, cls: drop>=4?`Cảnh báo SpO₂ tụt ${drop}%`:'Theo dõi trước–sau (ATS 2002)', sev: drop>=4?'severe':'info', interp:'ATS Statement (2002).', ans:1, total:1, rows:[['Tổng 6MWD',total+' m'],['SpO₂',`${resp.spo2Pre||'—'} → ${resp.spo2Post||'—'}`]] };
+  }
+  return { complete:false, score:null, display:'—', cls:'', sev:'info', interp:'', ans:0, total:0, rows:[] };
+}
+
+function renderTestCard(t) {
+  return `<button onclick="go('test','${t.id}')" class="phcn-card p-3.5 text-left flex flex-col gap-2 w-full">
+    <div class="flex items-center justify-between gap-2">
+      <span class="mono text-xs font-bold px-2 py-0.5 rounded-md" style="background:var(--g-soft);color:var(--g-primary)">${esc(t.abbr)}</span>
+      <span class="text-xs font-semibold" style="color:var(--g-primary)">Thực hiện →</span>
+    </div>
+    <div>
+      <div class="font-bold text-sm leading-snug" style="color:var(--g-text)">${esc(t.nameVi)}</div>
+      <div class="text-xs mt-0.5" style="color:var(--g-muted)">${esc(t.nameEn)}</div>
+    </div>
+  </button>`;
+}
+
+function render() {
+  document.querySelectorAll('.nav-tab').forEach(b => {
+    const active = b.dataset.nav === page || (b.dataset.nav === 'catalog' && page === 'test');
+    b.style.background = active ? 'var(--g-primary)' : 'transparent';
+    b.style.color = active ? '#ffffff' : 'var(--g-text-2)';
+  });
+  const due = getDuePatients();
+  const pill = document.getElementById('due-pill');
+  if (due.length) { pill.textContent = `⏰ ${due.length} cần test lại`; pill.classList.remove('hidden'); }
+  else pill.classList.add('hidden');
+
+  const v = document.getElementById('view');
+  if (page === 'home') v.innerHTML = viewHome();
+  else if (page === 'patients') v.innerHTML = viewPatients();
+  else if (page === 'conditions') v.innerHTML = viewConditions();
+  else if (page === 'catalog') v.innerHTML = viewCatalog();
+  else if (page === 'test') v.innerHTML = viewTest();
+  else if (page === 'compare') v.innerHTML = viewCompare();
+}
+
+function viewHome() {
+  const due = getDuePatients();
+  const counts = { new:0, tested:0, due:0, discharged:0 };
+  state.patients.forEach(p => { counts[getEffectiveStatus(p)]++; });
+  return `<div class="space-y-4">
+    <section class="rounded-2xl p-5 sm:p-6 space-y-2.5 shadow-sm" style="background:linear-gradient(135deg,#15803d 0%,#16a34a 100%);color:#ffffff;">
+      <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">Hệ thống Test &amp; Lượng giá PHCN</h1>
+      <p class="text-xs sm:text-sm opacity-95">Tích hợp Lysholm (100đ), thang đau nghỉ/vận động, ROM theo khớp chấn thương (+Thêm khớp), MAS-CS (48đ), Brunnstrom, khung ICF và nhắc lịch test lại.</p>
+      <div class="flex flex-wrap gap-2 pt-1.5">
+        <button onclick="go('patients')" class="tap px-4 rounded-xl text-xs font-bold" style="background:#ffffff;color:#15803d;">+ Quản lý bệnh nhân</button>
+        <button onclick="go('conditions')" class="tap px-4 rounded-xl text-xs font-bold" style="background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.4);">Xem theo bệnh lý</button>
+      </div>
+    </section>
+
+    ${due.length ? `<section class="rounded-2xl p-4 space-y-2.5 border" style="background:#fffbeb;border-color:#fcd34d;">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-extrabold text-sm" style="color:#92400e;">⏰ Nhắc lịch: ${due.length} bệnh nhân đến lúc test lại</h2>
+        <button onclick="go('patients','due')" class="text-xs font-bold underline" style="color:#b45309;">Xem hết</button>
+      </div>
+      <div class="space-y-2">
+        ${due.slice(0,4).map(p => `<div class="flex items-center justify-between gap-2 bg-white border border-amber-200 rounded-xl p-2.5">
+          <div class="min-w-0">
+            <div class="font-bold text-sm truncate">${esc(p.name)}</div>
+            <div class="text-xs" style="color:#b45309;">Hẹn: ${esc(p.retestDate||'Hôm nay')} • ${esc(getCondition(p.conditionId).short)}</div>
+          </div>
+          <button onclick="selectedPtId='${p.id}'; go('test','${getCondition(p.conditionId).testIds[0]}')" class="px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 phcn-btn-primary">Test ngay</button>
+        </div>`).join('')}
+      </div>
+    </section>` : ''}
+
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      ${['new','tested','due','discharged'].map(st => `
+        <button onclick="go('patients','${st}')" class="phcn-card p-3 text-left space-y-1">
+          <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_META[st].cls}">${STATUS_META[st].label}</span>
+          <div class="mono text-2xl font-extrabold">${counts[st]}</div>
+        </button>`).join('')}
+    </section>
+
+    <section class="space-y-2.5">
+      <h2 class="font-bold text-base">Chọn nhanh theo bệnh lý</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        ${CONDITIONS.map(c => `<button onclick="go('conditions','${c.id}')" class="phcn-card p-3 text-left space-y-1.5">
+          <div class="font-bold text-sm leading-snug">${c.short}</div>
+          <div class="text-xs font-semibold" style="color:var(--g-primary)">${c.testIds.length} test • ${c.clinicalTests.length} NP • ${c.exercises.length} BT</div>
+        </button>`).join('')}
+      </div>
+    </section>
+  </div>`;
+}
+
+function viewPatients() {
+  const counts = { all:state.patients.length, new:0, tested:0, due:0, discharged:0 };
+  state.patients.forEach(p => { counts[getEffectiveStatus(p)]++; });
+  const list = state.patients.filter(p => ptFilter==='all' || getEffectiveStatus(p)===ptFilter);
+  const editPt = editingPtId ? state.patients.find(p => p.id===editingPtId) : null;
+  if (!pfDraft) {
+    const cid = editPt?.conditionId || 'knee';
+    pfDraft = {
+      name: editPt?.name || '',
+      age: editPt?.age ?? '',
+      gender: editPt?.gender || 'male',
+      groupId: getGroupIdOfCondition(cid),
+      conditionId: cid,
+      status: editPt?.status || 'new',
+      dx: editPt?.dx || '',
+      retestDate: editPt?.retestDate || '',
+    };
+  }
+  const activeGroup = CONDITION_GROUPS.find(g => g.id === pfDraft.groupId) || CONDITION_GROUPS[0];
+  const groupConditions = activeGroup.condIds.map(getCondition);
+  if (!activeGroup.condIds.includes(pfDraft.conditionId)) {
+    pfDraft.conditionId = activeGroup.condIds[0];
+  }
+  const dxChips = DX_SUGGESTIONS[pfDraft.conditionId] || [];
+
+  return `<div class="space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h1 class="text-lg font-extrabold">Quản lý Bệnh nhân</h1>
+      <button onclick="loadDemo()" class="px-3 py-2 rounded-xl phcn-btn-soft text-xs font-bold">Nạp dữ liệu mẫu giả lập</button>
+    </div>
+
+    <div class="phcn-card p-4 space-y-2.5 text-xs">
+      <div class="flex items-center justify-between">
+        <div class="font-bold text-sm">${editPt ? 'Cập nhật bệnh nhân' : 'Thêm bệnh nhân mới'}</div>
+        ${editPt ? `<button onclick="editingPtId=null; pfDraft=null; render();" class="text-xs underline" style="color:var(--g-muted)">Hủy</button>` : ''}
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <label class="block font-semibold">Họ tên / Định danh *<input id="pf-name" value="${esc(pfDraft.name)}" oninput="pfDraft.name=this.value" placeholder="VD: Nguyễn Văn A" class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block font-semibold">Tuổi<input id="pf-age" type="number" min="0" max="120" value="${esc(pfDraft.age)}" oninput="pfDraft.age=this.value" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal" /></label>
+          <label class="block font-semibold">Giới tính<select id="pf-gender" onchange="pfDraft.gender=this.value" class="phcn-input w-full tap px-2 mt-1 text-sm font-normal">
+            <option value="male" ${pfDraft.gender==='male'?'selected':''}>Nam</option>
+            <option value="female" ${pfDraft.gender==='female'?'selected':''}>Nữ</option>
+            <option value="other" ${pfDraft.gender==='other'?'selected':''}>Khác</option>
+          </select></label>
+        </div>
+        <label class="block font-semibold">1. Loại bệnh / Chuyên khoa<select id="pf-group" onchange="onFormGroupChange(this.value)" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
+          ${CONDITION_GROUPS.map(g => `<option value="${g.id}" ${pfDraft.groupId===g.id?'selected':''}>${g.name}</option>`).join('')}
+        </select></label>
+        <label class="block font-semibold">2. Bệnh cụ thể<select id="pf-cond" onchange="pfDraft.conditionId=this.value; render();" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
+          ${groupConditions.map(c => `<option value="${c.id}" ${pfDraft.conditionId===c.id?'selected':''}>${c.name}</option>`).join('')}
+        </select></label>
+        <label class="block font-semibold">Trạng thái<select id="pf-status" onchange="pfDraft.status=this.value" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
+          <option value="new" ${pfDraft.status==='new'?'selected':''}>Mới vào</option>
+          <option value="tested" ${pfDraft.status==='tested'?'selected':''}>Đã test</option>
+          <option value="due" ${pfDraft.status==='due'?'selected':''}>Đến lúc test lại</option>
+          <option value="discharged" ${pfDraft.status==='discharged'?'selected':''}>Đã ra viện</option>
+        </select></label>
+        <div class="space-y-1">
+          <label class="block font-semibold">Ngày hẹn test lại / tái khám</label>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <input id="pf-retest" type="date" value="${esc(pfDraft.retestDate)}" oninput="pfDraft.retestDate=this.value" class="phcn-input tap px-2.5 text-sm font-normal flex-1 min-w-[130px]" />
+            <button type="button" onclick="pfDraft.retestDate=addDaysStr(7); render();" class="px-2 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+7</button>
+            <button type="button" onclick="pfDraft.retestDate=addDaysStr(14); render();" class="px-2 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+14</button>
+            <button type="button" onclick="pfDraft.retestDate=addDaysStr(30); render();" class="px-2 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+30</button>
+          </div>
+        </div>
+        <div class="sm:col-span-2 space-y-1.5">
+          <label class="block font-semibold">Chẩn đoán chi tiết<input id="pf-dx" value="${esc(pfDraft.dx)}" oninput="pfDraft.dx=this.value" placeholder="Chọn gợi ý bên dưới hoặc tự nhập..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
+          <div class="flex flex-wrap gap-1.5">
+            ${dxChips.map(s => `<button type="button" onclick="appendDxSuggestion('${esc(s).replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-xs phcn-btn-soft font-semibold">+ ${esc(s)}</button>`).join('')}
+          </div>
+        </div>
+      </div>
+      <button onclick="savePatient()" class="w-full tap rounded-xl phcn-btn-primary text-sm font-bold">${editPt ? 'Lưu cập nhật' : 'Lưu bệnh nhân'}</button>
+    </div>
+
+    <div class="tab-strip flex gap-1.5 pb-1">
+      ${[['all','Tất cả'],['new','Mới vào'],['tested','Đã test'],['due','Đến lúc test lại'],['discharged','Đã ra viện']].map(([k,lbl]) =>
+        `<button onclick="ptFilter='${k}'; render();" class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold ${ptFilter===k?'phcn-chip-active':'phcn-chip'}">${lbl} (${counts[k]})</button>`
+      ).join('')}
+    </div>
+
+    <div class="space-y-3">
+      ${list.length ? list.map(p => {
+        const eff = getEffectiveStatus(p);
+        const cond = getCondition(p.conditionId);
+        const grp = CONDITION_GROUPS.find(g => g.id === getGroupIdOfCondition(cond.id));
+        const recs = state.records.filter(r => r.patientId === p.id);
+        return `<div class="phcn-card p-3.5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_META[eff].cls}">${STATUS_META[eff].label}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background:var(--g-soft);color:var(--g-primary)">${esc(grp?.name||'')} • ${esc(cond.short)}</span>
+              </div>
+              <div class="font-extrabold text-base mt-1">${esc(p.name)}${p.age?` <span class="text-xs font-normal" style="color:var(--g-muted)">(${p.age}t)</span>`:''}</div>
+              <div class="text-xs" style="color:var(--g-text-2)">${esc(p.dx||cond.name)}</div>
+              ${p.retestDate && eff!=='discharged' ? `<div class="text-xs font-semibold mt-0.5" style="color:${eff==='due'?'#b45309':'var(--g-muted)'}">Hẹn test lại: ${esc(p.retestDate)}</div>` : ''}
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button onclick="editingPtId='${p.id}'; pfDraft=null; render(); window.scrollTo({top:0,behavior:'smooth'});" class="px-2 py-1 rounded-lg phcn-btn-outline text-xs font-semibold">Sửa</button>
+              <button onclick="delPatient('${p.id}')" class="px-2 py-1 rounded-lg text-xs font-semibold" style="background:#fee2e2;color:#b91c1c;">Xóa</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='tests'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-primary text-xs font-bold">Test phù hợp (${cond.testIds.length})</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='exams'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-soft text-xs font-bold">Nghiệm pháp</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='exercises'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-bold">Bài tập</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='icf'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-bold">Khung ICF</button>
+            ${eff!=='discharged'
+              ? `<button onclick="setPtStatus('${p.id}','discharged')" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs">Cho ra viện</button>`
+              : `<button onclick="setPtStatus('${p.id}','tested')" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs">Tái khám lại</button>`}
+          </div>
+
+          ${recs.length ? `<div class="pt-2 border-t border-[var(--g-border)] space-y-1.5">
+            <div class="text-xs font-semibold" style="color:var(--g-muted)">Lịch sử lượng giá (${recs.length})</div>
+            ${recs.slice(0,6).map(r => `<div class="flex items-center justify-between gap-2 text-xs p-2 rounded-lg" style="background:var(--g-bg);">
+              <div class="min-w-0"><strong>${esc(r.abbr)}: ${esc(r.res.display)}</strong> <span style="color:var(--g-muted)">• ${new Date(r.at).toLocaleDateString('vi-VN')}</span></div>
+              <button onclick='openPreviewReport(${JSON.stringify(r).replace(/'/g,"&#39;")})' class="px-2.5 py-1 rounded phcn-btn-soft font-bold shrink-0">PDF</button>
+            </div>`).join('')}
+          </div>` : ''}
+        </div>`;
+      }).join('') : `<div class="phcn-card p-6 text-center text-xs" style="color:var(--g-muted)">Chưa có bệnh nhân trong nhóm này.</div>`}
+    </div>
+  </div>`;
+}
+
+function viewConditions() {
+  const c = getCondition(condId);
+  const pt = state.patients.find(p => p.id === selectedPtId) || null;
+  const tests = c.testIds.map(getTest).filter(Boolean);
+  const ptChecks = (pt && state.examChecks[pt.id]) || {};
+  const icf = (pt && state.icf && state.icf[pt.id]) || {};
+
+  return `<div class="space-y-4">
+    <div class="tab-strip flex gap-1.5 pb-1">
+      ${CONDITIONS.map(x => `<button onclick="condId='${x.id}'; render();" class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold ${condId===x.id?'phcn-chip-active':'phcn-chip'}">${x.short}</button>`).join('')}
+    </div>
+
+    <div class="phcn-card p-4 space-y-2" style="background:var(--g-soft)">
+      <div class="font-extrabold text-base">${c.name}</div>
+      ${pt ? `<div class="text-xs font-semibold" style="color:var(--g-primary)">Đang gắn BN: ${esc(pt.name)} <button onclick="selectedPtId=''; render();" class="underline ml-1" style="color:var(--g-muted)">(bỏ gắn)</button></div>` : ''}
+      <div class="flex flex-wrap gap-1.5 pt-1">
+        <button onclick="condTab='tests'; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='tests'?'phcn-btn-primary':'phcn-btn-outline'}">Test (${tests.length})</button>
+        <button onclick="condTab='exams'; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='exams'?'phcn-btn-primary':'phcn-btn-outline'}">Nghiệm pháp (${c.clinicalTests.length})</button>
+        <button onclick="condTab='exercises'; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='exercises'?'phcn-btn-primary':'phcn-btn-outline'}">Bài tập (${c.exercises.length})</button>
+        <button onclick="condTab='icf'; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='icf'?'phcn-btn-primary':'phcn-btn-outline'}">Khung ICF</button>
+      </div>
+    </div>
+
+    ${condTab==='tests' ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${tests.map(renderTestCard).join('')}</div>` : ''}
+
+    ${condTab==='exams' ? `<div class="space-y-2.5">
+      ${!pt ? `<div class="p-3 rounded-xl text-xs border" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">Chọn bệnh nhân từ mục <strong>Bệnh nhân → Nghiệm pháp</strong> để lưu kết quả Âm tính / Dương tính vào hồ sơ.</div>` : ''}
+      ${c.clinicalTests.map(ex => {
+        const cur = ptChecks[ex.id] || '';
+        return `<div class="phcn-card p-3.5 space-y-2">
+          <div class="font-bold text-sm">${esc(ex.name)}</div>
+          <div class="text-xs" style="color:var(--g-text-2)"><strong>Cách làm:</strong> ${esc(ex.how)}</div>
+          <div class="text-xs" style="color:var(--g-primary)"><strong>Dương tính khi:</strong> ${esc(ex.pos)}</div>
+          ${pt ? `<div class="flex gap-1.5 pt-1">
+            ${[['neg','Âm tính (-)'],['pos','Dương tính (+)'],['eq','Nghi ngờ (?)']].map(([k,lbl]) =>
+              `<button onclick="setExam('${pt.id}','${ex.id}','${k}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${cur===k?(k==='pos'?'st-due':k==='neg'?'st-tested':'st-new'):'phcn-btn-outline'}">${lbl}</button>`
+            ).join('')}
+          </div>` : ''}
+        </div>`;
+      }).join('')}
+    </div>` : ''}
+
+    ${condTab==='exercises' ? `<div class="space-y-2.5">
+      <div class="p-3 rounded-xl text-xs border" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">Bài tập tham khảo chung theo bệnh lý; cần cá thể hóa theo chỉ định của bác sĩ/KTV và dừng nếu đau nhói, tê lan, chóng mặt hoặc khó thở tăng.</div>
+      ${c.exercises.map((e, i) => `<div class="phcn-card p-3.5 space-y-1.5">
+        <div class="flex items-start justify-between gap-2">
+          <div class="font-bold text-sm">${i+1}. ${esc(e.name)}</div>
+          <span class="text-xs px-2 py-0.5 rounded-full font-semibold shrink-0" style="background:var(--g-soft);color:var(--g-primary)">${esc(e.stage)}</span>
+        </div>
+        <div class="text-xs leading-relaxed" style="color:var(--g-text-2)">${esc(e.detail)}</div>
+      </div>`).join('')}
+    </div>` : ''}
+
+    ${condTab==='icf' ? `<div class="phcn-card p-4 space-y-3 text-xs">
+      <div class="font-bold text-sm">Tóm tắt Lượng giá theo Khung ICF (WHO)</div>
+      ${!pt ? `<div class="p-2.5 rounded-lg border" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → Khung ICF</strong> để lưu biểu mẫu riêng cho từng người bệnh.</div>` : `
+      ${[['body','Cấu trúc & Chức năng cơ thể (Khiếm khuyết, ROM, cơ lực, MAS, MMSE__/30 nếu có)',3],['activity','Hoạt động (Thực hiện được / Giới hạn – ADL, đi lại, cầm nắm, mong muốn BN)',3],['participation','Sự tham gia (Tham gia được / Hạn chế – giao tiếp, công việc, gia đình)',2],['env','Yếu tố môi trường (Thuận lợi / Rào cản)',3],['personal','Yếu tố cá nhân (Thuận lợi / Khó khăn)',3]].map(([k,lbl,rows]) => `
+        <div class="space-y-1.5">
+          <label class="block font-semibold">${lbl}
+            <textarea rows="${rows}" oninput="setIcf('${pt.id}','${k}',this.value)" class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(icf[k]||'')}</textarea></label>
+          <div class="flex flex-wrap gap-1">
+            ${(ICF_SUGGESTIONS[k]||[]).map(s => `<button type="button" onclick="appendIcfSuggestion('${pt.id}','${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+          </div>
+        </div>
+      `).join('')}
+      <div class="text-xs" style="color:var(--g-primary)">✓ Tự động lưu ngay khi gõ hoặc chạm gợi ý.</div>`}
+    </div>` : ''}
+  </div>`;
+}
+
+function viewCatalog() {
+  const q = norm(query);
+  const list = TESTS.filter(t => !q || norm(t.abbr+' '+t.nameVi+' '+t.nameEn).includes(q));
+  return `<div class="space-y-3">
+    <h1 class="text-lg font-extrabold">Tất cả Test chấm tương tác (${list.length})</h1>
+    <input id="cat-s" type="search" value="${esc(query)}" oninput="query=this.value; render(); document.getElementById('cat-s').focus();" placeholder="Tìm Lysholm, Đau, ROM, Brunnstrom, MAS-CS, BBS..." class="phcn-input w-full tap px-3 text-sm" />
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${list.map(renderTestCard).join('')}</div>
+  </div>`;
+}
+
+function viewTest() {
+  const t = getTest(activeTestId);
+  if (!t) return '';
+  const res = compute(t, responses);
+  const sumHtml = `<div class="phcn-card p-4 space-y-2.5">
+    <div class="flex justify-between text-xs font-bold" style="color:var(--g-muted)"><span>KẾT QUẢ</span><span class="mono">${res.ans}${res.total?'/'+res.total:''}</span></div>
+    <div class="mono text-3xl font-extrabold" style="color:var(--g-primary)">${esc(res.display)}</div>
+    <div class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg border" style="${sevStyle(res.sev)}">${esc(res.cls)}</div>
+    <p class="text-xs" style="color:var(--g-text-2)">${esc(res.interp)}</p>
+    <div class="pt-2 border-t border-[var(--g-border)] space-y-2 text-xs">
+      <select onchange="selectedPtId=this.value; if('${t.kind}'==='rom'){const p=state.patients.find(x=>x.id===this.value); activeRomJointIds=[...getCondition(p?.conditionId||condId).defaultRomJoints];} render();" class="phcn-input w-full tap px-2.5">
+        <option value="">-- Chọn bệnh nhân để lưu --</option>
+        ${state.patients.map(p => `<option value="${p.id}" ${p.id===selectedPtId?'selected':''}>${esc(p.name)} (${esc(getCondition(p.conditionId).short)})</option>`).join('')}
+      </select>
+      <label class="block font-semibold">Hẹn test lại sau lần này:
+        <input id="save-retest" type="date" value="${esc(addDaysStr(14))}" class="phcn-input w-full tap px-2.5 mt-1 font-normal" />
+      </label>
+      <input placeholder="Người đánh giá (KTV)..." value="${esc(evaluator)}" oninput="evaluator=this.value; state.evaluator=this.value; saveState();" class="phcn-input w-full tap px-2.5" />
+      <textarea placeholder="Ghi chú lâm sàng..." oninput="notes=this.value" rows="2" class="phcn-input w-full p-2.5">${esc(notes)}</textarea>
+      <div class="flex flex-wrap gap-1">
+        ${NOTE_SUGGESTIONS.map(s => `<button type="button" onclick="appendNoteSuggestion('${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="saveRecord()" class="tap rounded-xl phcn-btn-primary font-bold">Lưu kết quả</button>
+        <button onclick="openPreviewReport()" class="tap rounded-xl phcn-btn-soft font-bold">Phiếu PDF / In</button>
+      </div>
+      <button onclick="responses={}; notes=''; resetSw(); resetCd(); render();" class="w-full py-2 rounded-xl phcn-btn-outline text-xs">Làm lại</button>
+    </div>
+  </div>`;
+
+  let body = '';
+  if (testTab === 'doc') {
+    body = `<div class="phcn-card p-4 space-y-2.5 text-xs sm:text-sm leading-relaxed">
+      ${t.disambiguation ? `<div class="p-3 rounded-lg border text-xs font-bold" style="${sevStyle('severe')}">${esc(t.disambiguation)}</div>` : ''}
+      <div><strong>1. Tên thang đo:</strong> ${esc(t.nameVi)} (${esc(t.nameEn)})</div>
+      <div><strong>2. Phiên bản:</strong> ${esc(t.version)}</div>
+      <div><strong>3. Mục đích:</strong> ${esc(t.purpose)}</div>
+      <div><strong>4. Chống chỉ định:</strong> ${esc(t.contra)}</div>
+      <div><strong>5. Dụng cụ:</strong> ${esc(t.equip)}</div>
+      <div><strong>6. Quy trình:</strong> ${esc(t.steps)}</div>
+      <div><strong>7. Tài liệu tham khảo:</strong> ${esc(t.refs)}</div>
+    </div>`;
+  } else if (t.kind === 'rom') {
+    const shownJoints = ROM_JOINTS.filter(j => activeRomJointIds.includes(j.id));
+    const hiddenJoints = ROM_JOINTS.filter(j => !activeRomJointIds.includes(j.id));
+    body = `<div class="space-y-3">
+      <div class="phcn-card p-3 flex flex-wrap items-center justify-between gap-2" style="background:var(--g-soft)">
+        <div class="text-xs" style="color:var(--g-text-2)">Đang hiển thị <strong>khớp chấn thương &amp; khớp lân cận</strong> (${shownJoints.map(j=>j.name).join(', ')}).</div>
+        <button onclick="showRomAddMenu=!showRomAddMenu; render();" class="px-3 py-1.5 rounded-lg phcn-btn-primary text-xs font-bold shrink-0">+ Thêm khớp</button>
+      </div>
+      ${showRomAddMenu ? `<div class="phcn-card p-3 space-y-2">
+        <div class="text-xs font-bold">Chọn khớp muốn bổ sung:</div>
+        <div class="flex flex-wrap gap-1.5">
+          ${hiddenJoints.length ? hiddenJoints.map(j => `<button onclick="activeRomJointIds.push('${j.id}'); render();" class="px-3 py-1.5 rounded-full text-xs font-bold phcn-btn-soft">+ ${j.name}</button>`).join('') : '<span class="text-xs" style="color:var(--g-muted)">Đã hiển thị hết các khớp.</span>'}
+        </div>
+      </div>` : ''}
+      ${shownJoints.map(j => `<div class="phcn-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="font-extrabold text-sm" style="color:var(--g-primary)">${j.name}</div>
+          ${shownJoints.length > 1 ? `<button onclick="activeRomJointIds=activeRomJointIds.filter(x=>x!=='${j.id}'); render();" class="text-xs" style="color:var(--g-muted)">Ẩn</button>` : ''}
+        </div>
+        ${j.motions.map(([id, label, rangeStr]) => `<div class="p-2.5 rounded-xl space-y-2" style="background:var(--g-bg)">
+          <div class="flex justify-between text-xs font-bold"><span>${esc(label)}</span><span class="mono" style="color:var(--g-muted)">${rangeStr}</span></div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label>Trái AROM (°)<input type="number" value="${esc(responses[id+'_L_a']??'')}" oninput="responses['${id}_L_a']=this.value; updateSumOnly();" class="phcn-input w-full h-10 mt-1 px-2" /></label>
+            <label>Trái PROM (°)<input type="number" value="${esc(responses[id+'_L_p']??'')}" oninput="responses['${id}_L_p']=this.value; updateSumOnly();" class="phcn-input w-full h-10 mt-1 px-2" /></label>
+            <label>Phải AROM (°)<input type="number" value="${esc(responses[id+'_R_a']??'')}" oninput="responses['${id}_R_a']=this.value; updateSumOnly();" class="phcn-input w-full h-10 mt-1 px-2" /></label>
+            <label>Phải PROM (°)<input type="number" value="${esc(responses[id+'_R_p']??'')}" oninput="responses['${id}_R_p']=this.value; updateSumOnly();" class="phcn-input w-full h-10 mt-1 px-2" /></label>
+          </div>
+        </div>`).join('')}
+      </div>`).join('')}
+    </div>`;
+  } else if (t.kind === 'pain') {
+    body = `<div class="space-y-3">
+      <div class="phcn-card p-3.5 space-y-2 text-xs">
+        <label class="block font-bold">Vị trí đau (tùy chọn)<input value="${esc(responses.loc||'')}" oninput="responses.loc=this.value" placeholder="Chọn gợi ý hoặc tự nhập..." class="phcn-input w-full tap px-3 mt-1 font-normal" /></label>
+        <div class="flex flex-wrap gap-1.5">
+          ${(() => {
+            const p = state.patients.find(x => x.id === selectedPtId);
+            const cid = p?.conditionId || condId;
+            const list = PAIN_LOC_SUGGESTIONS[cid] || PAIN_LOC_SUGGESTIONS.default;
+            return list.map(s => `<button type="button" onclick="appendPainLoc('${esc(s).replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-xs phcn-btn-soft font-semibold">+ ${esc(s)}</button>`).join('');
+          })()}
+        </div>
+      </div>
+      ${[['rest','Khi nghỉ ngơi (0–10)'],['move','Khi vận động / chịu lực (0–10)']].map(([key, title]) => `
+        <div class="phcn-card p-3.5 space-y-2">
+          <div class="flex justify-between items-center"><span class="font-extrabold text-sm">${title}</span><span class="mono text-xs font-bold" style="color:var(--g-primary)">${responses[key]!==undefined&&responses[key]!==''?responses[key]+'/10':'—'}</span></div>
+          <div class="grid grid-cols-6 sm:grid-cols-11 gap-1.5">
+            ${Array.from({length:11},(_,n)=>`<button onclick="responses['${key}']=${n}; render();" class="mono tap rounded-lg font-bold text-sm ${String(responses[key])===String(n)?'phcn-btn-primary':'phcn-btn-outline'}">${n}</button>`).join('')}
+          </div>
+          ${responses[key]!==undefined&&responses[key]!=='' ? `<div class="p-2.5 rounded-lg text-xs font-semibold" style="background:var(--g-soft);color:var(--g-text)">Mức ${responses[key]}: ${PAIN_DESC[Number(responses[key])]}</div>` : ''}
+        </div>
+      `).join('')}
+      <div class="phcn-card p-3.5 space-y-1.5">
+        <div class="flex justify-between font-bold text-sm"><span>VAS bổ sung (0–100 mm)</span><span class="mono" style="color:var(--g-primary)">${responses.vas!==undefined&&responses.vas!==''?responses.vas+' mm':'—'}</span></div>
+        <input type="range" min="0" max="100" value="${responses.vas||0}" oninput="responses.vas=Number(this.value); render();" class="w-full" style="accent-color:var(--g-primary)" />
+      </div>
+    </div>`;
+  } else if (t.kind === 'brunnstrom') {
+    body = `<div class="space-y-3">
+      <div class="phcn-card p-3 text-xs space-y-1">${BRUNNSTROM_STAGES.map(([n,desc])=>`<div><span class="mono font-bold mr-1.5" style="color:var(--g-primary)">GĐ ${n}</span>${esc(desc)}</div>`).join('')}</div>
+      ${[['arm','Chi trên (vai – khuỷu)'],['hand','Bàn tay'],['leg','Chi dưới']].map(([k,lbl]) => `
+        <div class="phcn-card p-3.5 space-y-2">
+          <div class="font-bold text-sm">${lbl}</div>
+          <div class="grid grid-cols-6 gap-1.5">
+            ${['1','2','3','4','5','6'].map(n=>`<button onclick="responses['${k}']='${n}'; render();" class="mono tap rounded-lg font-bold text-sm ${responses[k]===n?'phcn-btn-primary':'phcn-btn-outline'}">${n}</button>`).join('')}
+          </div>
+        </div>`).join('')}
+    </div>`;
+  } else if (t.kind === 'sum' || t.kind === 'odi') {
+    body = `<div class="space-y-3">
+      ${t.disambiguation ? `<div class="p-3 rounded-xl border text-xs font-bold" style="${sevStyle('severe')}">${esc(t.disambiguation)}</div>` : ''}
+      ${t.items.map(it => {
+        const cur = responses[it[0]];
+        return `<div class="phcn-card p-3.5 space-y-2">
+          <div class="flex justify-between gap-2 items-start">
+            <div class="font-bold text-sm"><span class="mono mr-1.5" style="color:var(--g-primary)">${esc(it[0])}.</span>${esc(it[1])}</div>
+            ${it[4] ? `<button onclick="responses['${it[0]}']=responses['${it[0]}']==='skip'?'':'skip'; render();" class="text-xs px-2 py-1 rounded phcn-btn-outline shrink-0">${cur==='skip'?'Đã bỏ qua':'Bỏ qua'}</button>` : ''}
+          </div>
+          ${it[2] ? `<div class="text-xs" style="color:var(--g-muted)">${esc(it[2])}</div>` : ''}
+          <div class="space-y-1.5">
+            ${it[3].map(o => {
+              const sel = cur !== undefined && cur !== '' && cur !== 'skip' && String(cur) === String(o[0]);
+              return `<button onclick="responses['${it[0]}']=${o[0]}; render();" class="w-full text-left tap px-3 py-2 rounded-xl border text-xs sm:text-sm ${sel?'phcn-btn-primary font-semibold':'phcn-btn-outline'}">${esc(o[1])}</button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  } else if (t.kind === 'mas' || t.kind === 'mmt') {
+    const opts = t.kind==='mas' ? MAS_OPTS : MMT_OPTS;
+    const muscles = t.kind==='mas' ? MAS_MUSCLES : MMT_MUSCLES;
+    body = `<div class="space-y-3">
+      ${t.disambiguation ? `<div class="p-3 rounded-xl border text-xs font-bold" style="${sevStyle('severe')}">${esc(t.disambiguation)}</div>` : ''}
+      <div class="phcn-card p-3 text-xs space-y-1">${opts.map(o=>`<div><span class="mono font-bold mr-1.5" style="color:var(--g-primary)">${o[0]}</span>${esc(o[1])}</div>`).join('')}</div>
+      ${muscles.map(([id, reg, label]) => `<div class="phcn-card p-3 space-y-2">
+        <div class="font-bold text-sm">${esc(label)} <span class="text-xs font-normal" style="color:var(--g-muted)">(${reg})</span></div>
+        ${['L','R'].map(s => `<div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-xs font-semibold w-9" style="color:var(--g-muted)">${s==='L'?'Trái':'Phải'}:</span>
+          ${opts.map(o => {
+            const k=id+'_'+s, sel=responses[k]===o[0];
+            return `<button onclick="responses['${k}']=responses['${k}']==='${o[0]}'?'':'${o[0]}'; render();" class="mono min-w-[38px] h-9 px-2 rounded-lg text-xs font-bold ${sel?'phcn-btn-primary':'phcn-btn-outline'}">${o[0]}</button>`;
+          }).join('')}
+        </div>`).join('')}
+      </div>`).join('')}
+    </div>`;
+  } else if (t.kind === 'tug') {
+    body = `<div class="phcn-card p-4 space-y-3">
+      <div class="p-4 rounded-xl text-center space-y-2" style="background:var(--g-soft)">
+        <div id="sw-readout" class="mono text-4xl font-extrabold" style="color:var(--g-primary)">${fmtTime(swMs)} s</div>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button onclick="toggleSw()" class="tap px-4 rounded-xl phcn-btn-primary text-xs font-bold">${swTimer?'Dừng':'Bắt đầu'}</button>
+          <button onclick="resetSw()" class="tap px-3 rounded-xl phcn-btn-outline text-xs">Đặt lại</button>
+          <button onclick="responses.t1=(swMs/1000).toFixed(1); render();" class="tap px-3 rounded-xl phcn-btn-soft text-xs font-bold">Ghi Lần 1</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+        <label>Lần 1 (s)<input type="number" step="0.1" value="${esc(responses.t1??'')}" oninput="responses.t1=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>
+        <label>Lần 2 (s)<input type="number" step="0.1" value="${esc(responses.t2??'')}" oninput="responses.t2=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>
+        <label>Dụng cụ<select onchange="responses.aid=this.value" class="phcn-input w-full tap px-2 mt-1">${['Không dùng','Gậy 1 chân','Gậy 3–4 chân','Khung tập đi'].map(x=>`<option>${x}</option>`).join('')}</select></label>
+      </div>
+    </div>`;
+  } else if (t.kind === 'mwt10') {
+    body = `<div class="phcn-card p-4 space-y-3">
+      <div class="p-4 rounded-xl text-center space-y-2" style="background:var(--g-soft)">
+        <div id="sw-readout" class="mono text-4xl font-extrabold" style="color:var(--g-primary)">${fmtTime(swMs)} s</div>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button onclick="toggleSw()" class="tap px-4 rounded-xl phcn-btn-primary text-xs font-bold">${swTimer?'Dừng':'Bắt đầu'}</button>
+          <button onclick="resetSw()" class="tap px-3 rounded-xl phcn-btn-outline text-xs">Đặt lại</button>
+          <button onclick="save10m('c')" class="tap px-3 rounded-xl phcn-btn-soft text-xs font-bold">Lưu Thoải mái</button>
+          <button onclick="save10m('f')" class="tap px-3 rounded-xl phcn-btn-soft text-xs font-bold">Lưu Tối đa</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-xs">
+        ${['c1','c2','c3'].map((k,i)=>`<label>Thoải mái ${i+1}<input type="number" step="0.01" value="${esc(responses[k]??'')}" oninput="responses.${k}=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>`).join('')}
+        ${['f1','f2','f3'].map((k,i)=>`<label>Tối đa ${i+1}<input type="number" step="0.01" value="${esc(responses[k]??'')}" oninput="responses.${k}=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>`).join('')}
+      </div>
+    </div>`;
+  } else if (t.kind === 'mwt6') {
+    body = `<div class="phcn-card p-4 space-y-3">
+      <div class="p-4 rounded-xl text-center space-y-2" style="background:var(--g-soft)">
+        <div id="cd-readout" class="mono text-4xl font-extrabold" style="color:var(--g-primary)">${fmtTime(cdMs)}</div>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button onclick="toggleCd()" class="tap px-4 rounded-xl phcn-btn-primary text-xs font-bold">${cdTimer?'Tạm dừng':'Bắt đầu 6:00'}</button>
+          <button onclick="responses.laps=Number(responses.laps||0)+1; render();" class="tap px-3 rounded-xl phcn-btn-soft text-xs font-bold">+1 vòng (${responses.laps||0})</button>
+          <button onclick="resetCd()" class="tap px-3 rounded-xl phcn-btn-outline text-xs">Đặt lại</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+        <label>Dài 1 vòng (m)<input type="number" value="${esc(responses.lapLen??30)}" oninput="responses.lapLen=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>
+        <label>Số vòng<input type="number" value="${esc(responses.laps??0)}" oninput="responses.laps=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>
+        <label>Mét lẻ<input type="number" value="${esc(responses.partial??'')}" oninput="responses.partial=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>
+        <label>Tổng mét<input type="number" value="${esc(responses.direct??'')}" oninput="responses.direct=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <label>SpO₂ trước (%)<input type="number" value="${esc(responses.spo2Pre??'')}" oninput="responses.spo2Pre=this.value; updateSumOnly();" class="phcn-input w-full h-10 px-2 mt-1" /></label>
+        <label>SpO₂ sau (%)<input type="number" value="${esc(responses.spo2Post??'')}" oninput="responses.spo2Post=this.value; updateSumOnly();" class="phcn-input w-full h-10 px-2 mt-1" /></label>
+      </div>
+    </div>`;
+  }
+
+  return `<div class="space-y-3">
+    <button onclick="go('conditions','${condId}')" class="text-xs font-bold" style="color:var(--g-primary)">← Quay lại ${esc(getCondition(condId).short)}</button>
+    <div>
+      <span class="mono text-xs font-bold px-2 py-0.5 rounded-md" style="background:var(--g-soft);color:var(--g-primary)">${esc(t.abbr)}</span>
+      <h1 class="text-lg sm:text-xl font-extrabold mt-1">${esc(t.nameVi)}</h1>
+      <p class="text-xs" style="color:var(--g-muted)">${esc(t.version)}</p>
+    </div>
+    <div class="flex gap-2 border-b border-[var(--g-border)]">
+      <button onclick="testTab='run'; render();" class="px-3 py-2 text-xs sm:text-sm font-bold border-b-2" style="${testTab==='run'?'border-color:var(--g-primary);color:var(--g-primary)':'border-color:transparent;color:var(--g-muted)'}">Thực hiện test</button>
+      <button onclick="testTab='doc'; render();" class="px-3 py-2 text-xs sm:text-sm font-bold border-b-2" style="${testTab==='doc'?'border-color:var(--g-primary);color:var(--g-primary)':'border-color:transparent;color:var(--g-muted)'}">Hướng dẫn &amp; Nguồn</button>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+      <div class="lg:col-span-2 min-w-0">${body}</div>
+      <div class="lg:sticky lg:top-16 min-w-0" id="sum-panel">${sumHtml}</div>
+    </div>
+  </div>`;
+}
+
+function viewCompare() {
+  if (!state.patients.length) return `<div class="phcn-card p-6 text-center space-y-3">
+    <div class="font-bold">Chưa có dữ liệu so sánh</div>
+    <button onclick="loadDemo(); go('compare');" class="tap px-4 rounded-xl phcn-btn-primary text-xs font-bold">Nạp dữ liệu mẫu &amp; Xem biểu đồ</button>
+  </div>`;
+  const pid = state.patients.some(p => p.id===selectedPtId) ? selectedPtId : state.patients[0].id;
+  const recs = state.records.filter(r => r.patientId===pid && r.res.score!==null).sort((a,b)=>new Date(a.at)-new Date(b.at));
+  const testsAvail = [...new Set(recs.map(r => r.testId))];
+  const tid = testsAvail[0];
+  const series = recs.filter(r => r.testId===tid);
+  const tDef = getTest(tid);
+
+  return `<div class="space-y-4">
+    <h1 class="text-lg font-extrabold">So sánh &amp; Biểu đồ Tiến triển</h1>
+    <select onchange="selectedPtId=this.value; render();" class="phcn-input w-full tap px-3 text-sm">
+      ${state.patients.map(p=>`<option value="${p.id}" ${p.id===pid?'selected':''}>${esc(p.name)} (${esc(getCondition(p.conditionId).short)})</option>`).join('')}
+    </select>
+    ${!series.length ? `<div class="phcn-card p-5 text-center text-xs" style="color:var(--g-muted)">Chưa có kết quả định lượng cho bệnh nhân này.</div>` : (() => {
+      const first = series[0], last = series[series.length-1];
+      const delta = Math.round((last.res.score-first.res.score)*100)/100;
+      const W=520,H=190,P=34,ys=series.map(s=>s.res.score);
+      const minY=tDef?.min??Math.min(...ys), maxY=tDef?.max??Math.max(...ys,minY+1);
+      const pts=series.map((s,i)=>({x:series.length===1?W/2:P+i*(W-P*2)/(series.length-1),y:H-P-((s.res.score-minY)/Math.max(1,maxY-minY))*(H-P*2),s}));
+      const path=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+      return `<div class="grid grid-cols-3 gap-2 text-center">
+        <div class="phcn-card p-3"><div class="text-xs" style="color:var(--g-muted)">Trước</div><div class="mono font-extrabold text-base mt-0.5">${esc(first.res.display)}</div></div>
+        <div class="phcn-card p-3"><div class="text-xs" style="color:var(--g-muted)">Sau</div><div class="mono font-extrabold text-base mt-0.5">${esc(last.res.display)}</div></div>
+        <div class="phcn-card p-3"><div class="text-xs" style="color:var(--g-muted)">Thay đổi (Δ)</div><div class="mono font-extrabold text-base mt-0.5" style="color:var(--g-primary)">${delta>0?'+':''}${delta}</div></div>
+      </div>
+      <div class="phcn-card p-3.5">
+        <div class="font-bold text-sm mb-2">${esc(tDef?.nameVi||tid)}</div>
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
+          <line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="#c6e4d0" stroke-width="1.5"/>
+          <line x1="${P}" y1="${P}" x2="${P}" y2="${H-P}" stroke="#c6e4d0" stroke-width="1.5"/>
+          <text x="${P-6}" y="${P+4}" text-anchor="end" fill="#587567" font-size="12">${maxY}</text>
+          <text x="${P-6}" y="${H-P+4}" text-anchor="end" fill="#587567" font-size="12">${minY}</text>
+          <path d="${path}" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          ${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#15803d" stroke="#fff" stroke-width="2"/>
+            <text x="${p.x}" y="${p.y-10}" text-anchor="middle" fill="#102a1d" font-size="12" font-weight="700">${p.s.res.score}</text>
+            <text x="${p.x}" y="${H-10}" text-anchor="middle" fill="#587567" font-size="11">${new Date(p.s.at).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})}</text>`).join('')}
+        </svg>
+      </div>`;
+    })()}
+  </div>`;
+}
+
+// ================= ACTIONS =================
+function onFormGroupChange(gid) {
+  const g = CONDITION_GROUPS.find(x => x.id === gid) || CONDITION_GROUPS[0];
+  if (pfDraft) {
+    pfDraft.groupId = gid;
+    pfDraft.conditionId = g.condIds[0];
+  }
+  render();
+}
+function appendDxSuggestion(text) {
+  if (!pfDraft) return;
+  const cur = (pfDraft.dx || '').trim();
+  if (!cur) pfDraft.dx = text;
+  else if (!cur.includes(text)) pfDraft.dx = cur + ', ' + text;
+  render();
+}
+function appendNoteSuggestion(text) {
+  const cur = (notes || '').trim();
+  if (!cur) notes = text;
+  else if (!cur.includes(text)) notes = cur + '; ' + text;
+  render();
+}
+function appendPainLoc(text) {
+  const cur = (responses.loc || '').trim();
+  if (!cur) responses.loc = text;
+  else if (!cur.includes(text)) responses.loc = cur + ', ' + text;
+  render();
+}
+function appendIcfSuggestion(pid, field, text) {
+  state.icf = state.icf || {};
+  state.icf[pid] = state.icf[pid] || {};
+  const cur = (state.icf[pid][field] || '').trim();
+  if (!cur) state.icf[pid][field] = '- ' + text;
+  else if (!cur.includes(text)) state.icf[pid][field] = cur + '\n- ' + text;
+  saveState();
+  render();
+}
+function savePatient() {
+  const name = (pfDraft?.name ?? document.getElementById('pf-name').value).trim();
+  if (!name) return toast('Vui lòng nhập Họ tên.');
+  const obj = {
+    id: editingPtId || ('pt_'+Date.now()),
+    name,
+    age: Number(pfDraft?.age ?? document.getElementById('pf-age').value)||undefined,
+    gender: pfDraft?.gender ?? document.getElementById('pf-gender').value,
+    conditionId: pfDraft?.conditionId ?? document.getElementById('pf-cond').value,
+    status: pfDraft?.status ?? document.getElementById('pf-status').value,
+    dx: (pfDraft?.dx ?? document.getElementById('pf-dx').value).trim(),
+    retestDate: (pfDraft?.retestDate ?? document.getElementById('pf-retest').value) || '',
+  };
+  if (editingPtId) { state.patients = state.patients.map(p => p.id===editingPtId ? obj : p); editingPtId=null; toast('Đã cập nhật!'); }
+  else { state.patients.unshift(obj); toast('Đã thêm bệnh nhân!'); }
+  pfDraft = null;
+  selectedPtId = obj.id;
+  saveState(); render();
+}
+function delPatient(id) {
+  if (!confirm('Xóa hồ sơ bệnh nhân này?')) return;
+  state.patients = state.patients.filter(p => p.id!==id);
+  state.records = state.records.filter(r => r.patientId!==id);
+  saveState(); render();
+}
+function setPtStatus(id, st) {
+  state.patients = state.patients.map(p => p.id===id ? { ...p, status:st, retestDate:st==='discharged'?'':p.retestDate } : p);
+  saveState(); toast('Đã cập nhật trạng thái.'); render();
+}
+function setExam(pid, eid, val) {
+  state.examChecks[pid] = state.examChecks[pid] || {};
+  state.examChecks[pid][eid] = state.examChecks[pid][eid]===val ? '' : val;
+  saveState(); render();
+}
+function setIcf(pid, field, val) {
+  state.icf = state.icf || {};
+  state.icf[pid] = state.icf[pid] || {};
+  state.icf[pid][field] = val;
+  saveState();
+}
+function saveRecord() {
+  const t = getTest(activeTestId);
+  const res = compute(t, responses);
+  if (!res.ans) return toast('Chưa nhập điểm.');
+  if (!selectedPtId) return toast('Chọn bệnh nhân trước khi lưu.');
+  const retest = document.getElementById('save-retest')?.value || '';
+  state.records.unshift({ id:'r_'+Date.now(), patientId:selectedPtId, testId:t.id, abbr:t.abbr, testName:t.nameVi, version:t.version, at:new Date().toISOString(), evaluator, notes, res });
+  state.patients = state.patients.map(p => p.id===selectedPtId ? { ...p, status:'tested', retestDate:retest } : p);
+  saveState(); toast('Đã lưu kết quả & hẹn ngày test lại!');
+}
+function openPreviewReport(recObj) {
+  let rec = recObj;
+  if (!rec) {
+    const t = getTest(activeTestId), res = compute(t, responses);
+    if (!res.ans) return toast('Chưa nhập mục nào.');
+    rec = { patientId:selectedPtId, abbr:t.abbr, testName:t.nameVi, version:t.version, at:new Date().toISOString(), evaluator, notes, res };
+  }
+  const pt = state.patients.find(p => p.id===rec.patientId);
+  document.getElementById('report-body').innerHTML = `
+    <div class="pb-3 flex justify-between gap-2 flex-wrap" style="border-bottom:2px solid var(--g-primary)">
+      <div><div class="text-xs font-bold" style="color:var(--g-primary)">PHCN ASSESSMENT</div>
+      <div class="text-lg font-extrabold">PHIẾU KẾT QUẢ LƯỢNG GIÁ</div>
+      <div class="text-xs font-semibold">${esc(rec.testName)} (${esc(rec.abbr)})</div></div>
+      <div class="text-xs" style="color:var(--g-muted)">${new Date(rec.at).toLocaleString('vi-VN')}<br/>KTV: ${esc(rec.evaluator||'—')}</div>
+    </div>
+    <div class="grid grid-cols-2 gap-1.5 text-xs p-3 rounded-xl" style="background:var(--g-bg);border:1px solid var(--g-border)">
+      <div><strong>Họ tên:</strong> ${esc(pt?.name||'—')}</div>
+      <div><strong>Tuổi:</strong> ${pt?.age?pt.age+' tuổi':'—'}</div>
+      <div class="col-span-2"><strong>Chẩn đoán:</strong> ${esc(pt?.dx||getCondition(pt?.conditionId).name||'—')}</div>
+    </div>
+    <div class="p-3.5 rounded-xl flex flex-wrap justify-between gap-2 items-center" style="background:var(--g-soft);border:1px solid var(--g-primary)">
+      <div><div class="text-xs" style="color:var(--g-muted)">KẾT QUẢ</div><div class="mono text-2xl font-extrabold" style="color:var(--g-primary)">${esc(rec.res.display)}</div></div>
+      <div class="text-xs max-w-xs"><strong>${esc(rec.res.cls)}</strong><br/>${esc(rec.res.interp)}</div>
+    </div>
+    <table class="w-full text-xs border-collapse">
+      <thead><tr style="border-bottom:1px solid var(--g-border)"><th class="text-left py-1.5">Mục</th><th class="text-left py-1.5">Kết quả</th></tr></thead>
+      <tbody>${rec.res.rows.map(r=>`<tr style="border-bottom:1px solid var(--g-soft)"><td class="py-1.5 pr-2">${esc(r[0])}</td><td class="py-1.5">${esc(r[1])}</td></tr>`).join('')}</tbody>
+    </table>
+    <div class="text-xs p-2.5 rounded-lg border" style="border-color:var(--g-border)"><strong>Ghi chú:</strong> ${esc(rec.notes||'Không có.')}</div>
+  `;
+  document.getElementById('report-modal').classList.remove('hidden');
+}
+function closeReport() { document.getElementById('report-modal').classList.add('hidden'); }
+function updateSumOnly() { const t=getTest(activeTestId); if(!t) return; const el=document.querySelector('#sum-panel .mono.text-3xl'); if(el) el.textContent=compute(t,responses).display; }
+function toggleSw() { if(swTimer){clearInterval(swTimer);swTimer=null;render();}else{swStart=Date.now()-swMs;swTimer=setInterval(()=>{swMs=Date.now()-swStart;const r=document.getElementById('sw-readout');if(r)r.textContent=fmtTime(swMs)+' s';},50);render();} }
+function resetSw() { clearInterval(swTimer); swTimer=null; swMs=0; render(); }
+function save10m(k) { const v=(swMs/1000).toFixed(2); if(!responses[k+'1'])responses[k+'1']=v; else if(!responses[k+'2'])responses[k+'2']=v; else responses[k+'3']=v; render(); }
+function toggleCd() { if(cdTimer){clearInterval(cdTimer);cdTimer=null;render();}else{cdEnd=Date.now()+cdMs;cdTimer=setInterval(()=>{cdMs=Math.max(0,cdEnd-Date.now());const r=document.getElementById('cd-readout');if(r)r.textContent=fmtTime(cdMs);if(cdMs===0){clearInterval(cdTimer);cdTimer=null;toast('Đã hết 6 phút!');render();}},100);render();} }
+function resetCd() { clearInterval(cdTimer); cdTimer=null; cdMs=360000; render(); }
+
+function loadDemo() {
+  if (state.patients.some(p => p.id==='demo_k1')) return toast('Đã có dữ liệu mẫu.');
+  const today = todayStr();
+  const p1 = { id:'demo_k1', name:'[MẪU] BN Khớp gối (ACL)', age:45, gender:'male', conditionId:'knee', status:'tested', dx:'Đứt ACL gối phải (Giả lập)', retestDate:addDaysStr(14) };
+  const p2 = { id:'demo_s1', name:'[MẪU] BN Đột quỵ', age:65, gender:'male', conditionId:'stroke', status:'due', dx:'Yếu ½ người T / đột quỵ xuất huyết não mạn (Giả lập)', retestDate:today };
+  state.patients.unshift(p1, p2);
+  const ly = getTest('lysholm');
+  state.records.unshift(
+    { id:'dl2', patientId:'demo_k1', testId:'lysholm', abbr:'Lysholm', testName:ly.nameVi, version:ly.version, at:'2026-12-24T09:00:00Z', evaluator:'KTV Demo', notes:'Giả lập sau tập', res:compute(ly, {'1':5,'2':20,'3':5,'4':6,'5':15,'6':6,'7':20,'8':4}) },
+    { id:'dl1', patientId:'demo_k1', testId:'lysholm', abbr:'Lysholm', testName:ly.nameVi, version:ly.version, at:'2026-12-01T09:00:00Z', evaluator:'KTV Demo', notes:'Giả lập đầu vào', res:compute(ly, {'1':3,'2':15,'3':2,'4':2,'5':10,'6':2,'7':10,'8':2}) }
+  );
+  selectedPtId = 'demo_k1';
+  saveState(); toast('Đã nạp 2 hồ sơ mẫu!'); render();
+}
+
+render();
+</script>
+</body>
+</html>

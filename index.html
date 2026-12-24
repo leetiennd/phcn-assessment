@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PHCN Assessment – Xanh Lá Nhạt &amp; Trắng</title>
+  <title>TEST PHCN – Lượng giá, Nghiệm pháp &amp; Bài tập</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315803d'/%3E%3Cpath d='M10 34h12l6-14 8 24 6-10h12' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <meta name="theme-color" content="#15803d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="PHCN Assessment" />
+  <meta name="apple-mobile-web-app-title" content="TEST PHCN" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -73,7 +73,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
         </span>
         <span class="min-w-0 leading-tight">
-          <span class="block font-extrabold text-sm tracking-tight truncate" style="color:var(--g-text)">PHCN ASSESSMENT</span>
+          <span class="block font-extrabold text-sm tracking-tight truncate" style="color:var(--g-text)">TEST PHCN</span>
           <span class="block text-xs truncate" style="color:var(--g-muted)">Lượng giá • Nghiệm pháp • Bài tập</span>
         </span>
       </button>
@@ -477,12 +477,35 @@ const TESTS = [
     version: 'Eliasson et al. (2006)', purpose: 'Dùng cả 2 tay xử lý đồ vật (4–18 tuổi).', contra: '<4 tuổi dùng Mini-MACS.', equip: 'Hướng dẫn MACS.', steps: 'Chọn I–V.', refs: 'Eliasson (2006).',
     items: [['Mức','Mức thao tác 2 tay','',[[1,'I – Dễ dàng'],[2,'II – Giảm nhẹ chất lượng'],[3,'III – Cần chuẩn bị/thích nghi'],[4,'IV – Chỉ đồ dễ'],[5,'V – Không xử lý được']]]],
   },
+  {
+    id: 'quickdash', abbr: 'QuickDASH', nameVi: 'Chức năng Chi trên rút gọn (QuickDASH)', nameEn: 'QuickDASH Outcome Measure',
+    kind: 'quickdash', max: 100, min: 0, unit: 'điểm', higherBetter: false,
+    version: 'Beaton et al. (2005) – 11 câu (tối thiểu 10 câu)',
+    purpose: 'Lượng giá hạn chế chức năng và triệu chứng chi trên (khuỷu tay quần vợt, ngón tay cò súng, De Quervain, ống cổ tay, vai, gãy xương chi trên).',
+    contra: 'Không tính điểm nếu bỏ trống > 1 câu.',
+    equip: 'Phiếu 11 câu QuickDASH.',
+    steps: 'Chọn mức 1–5 theo tuần qua (được bỏ qua tối đa 1 câu). Công thức: [(Tổng / số câu trả lời) − 1] × 25. Điểm càng thấp càng tốt.',
+    refs: 'Beaton DE et al., J Bone Joint Surg Am 2005;87(5):1038–1046.',
+    items: [
+      ['1','Mở nắp lọ chặt hoặc mới','',[[1,'1 – Không khó'],[2,'2 – Khó nhẹ'],[3,'3 – Khó vừa'],[4,'4 – Rất khó'],[5,'5 – Không thể làm']], true],
+      ['2','Làm việc nhà nặng (rửa tường, lau sàn)','',[[1,'1 – Không khó'],[2,'2 – Khó nhẹ'],[3,'3 – Khó vừa'],[4,'4 – Rất khó'],[5,'5 – Không thể làm']], true],
+      ['3','Xách túi đi chợ / cặp sách','',[[1,'1 – Không khó'],[2,'2 – Khó nhẹ'],[3,'3 – Khó vừa'],[4,'4 – Rất khó'],[5,'5 – Không thể làm']], true],
+      ['4','Chà / rửa lưng','',[[1,'1 – Không khó'],[2,'2 – Khó nhẹ'],[3,'3 – Khó vừa'],[4,'4 – Rất khó'],[5,'5 – Không thể làm']], true],
+      ['5','Dùng dao cắt thức ăn','',[[1,'1 – Không khó'],[2,'2 – Khó nhẹ'],[3,'3 – Khó vừa'],[4,'4 – Rất khó'],[5,'5 – Không thể làm']], true],
+      ['6','Hoạt động giải trí cần lực tay/vai (đánh bóng, đóng đinh...)','',[[1,'1 – Không khó'],[2,'2 – Khó nhẹ'],[3,'3 – Khó vừa'],[4,'4 – Rất khó'],[5,'5 – Không thể làm']], true],
+      ['7','Cản trở giao tiếp / sinh hoạt xã hội do tay/vai','',[[1,'1 – Không'],[2,'2 – Nhẹ'],[3,'3 – Vừa'],[4,'4 – Khá nhiều'],[5,'5 – Cực kỳ nhiều']], true],
+      ['8','Hạn chế công việc / sinh hoạt hằng ngày','',[[1,'1 – Không hạn chế'],[2,'2 – Nhẹ'],[3,'3 – Vừa'],[4,'4 – Nhiều'],[5,'5 – Không thể làm']], true],
+      ['9','Cường độ đau vùng tay / vai','',[[1,'1 – Không đau'],[2,'2 – Nhẹ'],[3,'3 – Vừa'],[4,'4 – Nặng'],[5,'5 – Rất nặng']], true],
+      ['10','Tê bì / kim châm vùng tay / vai','',[[1,'1 – Không có'],[2,'2 – Nhẹ'],[3,'3 – Vừa'],[4,'4 – Nặng'],[5,'5 – Rất nặng']], true],
+      ['11','Khó ngủ do đau tay / vai','',[[1,'1 – Không khó'],[2,'2 – Hơi khó'],[3,'3 – Khó vừa'],[4,'4 – Rất khó'],[5,'5 – Không ngủ được']], true],
+    ],
+  },
 ];
 
 // ================= GÓI THEO BỆNH LÝ (GỒM DEFAULT ROM JOINTS!) =================
 const CONDITIONS = [
   {
-    id: 'knee', name: 'Đứt/Tái tạo ACL & Chấn thương khớp gối', short: 'Khớp gối / ACL',
+    id: 'knee', name: 'Chấn thương khớp gối', short: 'Khớp gối',
     defaultRomJoints: ['hip', 'knee', 'ankle'], // Đúng phiếu ảnh: Háng + Gối + Cổ chân!
     testIds: ['lysholm', 'pain', 'rom', 'mmt', 'tug', 'mwt10'],
     clinicalTests: [
@@ -636,11 +659,100 @@ const CONDITIONS = [
       { name: 'Đi bộ phân nhịp theo Borg 3–4', stage: 'Sức bền', detail: 'Phối hợp thở chúm môi, nghỉ khi mệt.' },
     ],
   },
+  {
+    id: 'fracture', name: 'Gãy xương / Sau kết hợp xương', short: 'Gãy xương',
+    defaultRomJoints: ['hip', 'knee', 'ankle'],
+    testIds: ['pain', 'rom', 'mmt', 'tug', 'mwt10'],
+    clinicalTests: [
+      { id: 'fx_nv', name: 'Khám mạch – thần kinh ngoại biên đầu chi', how: 'Bắt mạch quay/chày sau/mu chân, CRT (< 2 giây), khám cảm giác và vận động đầu chi (tk quay, trụ, giữa, mác chung).', pos: 'Tê bì mới xuất hiện, mạch yếu, lạnh/tím đầu chi → báo bác sĩ NGAY.' },
+      { id: 'fx_edema', name: 'Đánh giá sưng nề, nóng đỏ & vết mổ', how: 'Quan sát da, đo chu vi so sánh bên lành, kiểm tra dấu nhiễm trùng/chèn ép khoang.', pos: 'Sưng căng đau dữ dội khi kéo thụ động ngón (cảnh báo chèn ép khoang!).' },
+      { id: 'fx_tender', name: 'Ấn đau tại ổ gãy / mức độ vững (khi BS cho phép)', how: 'Chỉ thực hiện khi có chỉ định bác sĩ chấn thương chỉnh hình và đối chiếu phim X-quang.', pos: 'Đau chói khu trú ổ gãy hoặc cử động bất thường → chưa đủ can để chịu lực.' },
+      { id: 'fx_leg_len', name: 'Đo chiều dài chi (gãy chi dưới)', how: 'Đo từ gai chậu trước trên đến mắt cá trong hai bên.', pos: 'Chênh lệch chiều dài chi ảnh hưởng dáng đi.' },
+    ],
+    exercises: [
+      { name: 'Giai đoạn bất động / chưa có can', stage: 'Tuần 1–3', detail: 'Kê cao chi giảm phù, chườm lạnh quanh vùng băng/nẹp; co cơ đẳng trường nhẹ trong bột/nẹp (nếu không đau ổ gãy); vận động chủ động CÁC KHỚP TỰ DO lân cận (ngón tay/cổ chân bơm máu).' },
+      { name: 'Giai đoạn can mềm (đang liền xương)', stage: 'Tuần 3–6', detail: 'Chỉ tập theo chỉ định bác sĩ sau xem X-quang: vận động chủ động có trợ giúp (AAROM) nhẹ nhàng, tránh lực xoắn/cắt ngang ổ gãy, không chịu lực tối đa nếu chưa cho phép.' },
+      { name: 'Giai đoạn can cứng tốt', stage: 'Tuần 6–12+', detail: 'Tăng dần tầm vận động (AROM/PROM nhẹ), tập mạnh cơ kháng trở tăng tiến, chịu lực một phần → toàn phần bằng nạng/khung theo phác đồ BS.' },
+      { name: 'Phục hồi chức năng & thăng bằng', stage: 'Hồi phục hoàn toàn', detail: 'Tập dáng đi bình thường, bước bục, đứng 1 chân (chi dưới) hoặc cầm nắm/nâng vật sinh hoạt (chi trên).' },
+    ],
+  },
+  {
+    id: 'tendonitis', name: 'Viêm gân cơ / Quá tải', short: 'Viêm gân cơ',
+    defaultRomJoints: ['shoulder', 'elbow', 'wrist'],
+    testIds: ['pain', 'rom', 'mmt', 'quickdash'],
+    clinicalTests: [
+      { id: 'td_palp', name: 'Ấn đau điểm bám gân (Tendon Palpation)', how: 'Ấn trực tiếp dọc thân gân và điểm bám vào xương.', pos: 'Tái tạo đau khu trú đúng vị trí gân viêm.' },
+      { id: 'td_res', name: 'Test kháng lực gây đau (Resisted Isometric)', how: 'Giữ khớp trung tính, kháng lực đẳng trường nhóm cơ tương ứng.', pos: 'Đau tái tạo rõ tại gân khi co cơ kháng lực.' },
+      { id: 'finkel_td', name: 'Finkelstein Test (viêm bao gân De Quervain)', how: 'Nắm ngón cái trong lòng bàn tay rồi nghiêng cổ tay về phía trụ.', pos: 'Đau chói dọc mỏm trâm quay.' },
+      { id: 'royal_ld', name: 'Royal London Hospital Test (Achilles)', how: 'Ấn đau thân gân Achilles ở tư thế nghỉ rồi cho gập lưng cổ chân.', pos: 'Cơn đau giảm rõ khi căng gân gợi ý bệnh lý thân gân.' },
+      { id: 'windlass', name: 'Windlass Test (viêm cân gan chân)', how: 'Duỗi thụ động ngón chân cái lên trên khi đứng/ngồi.', pos: 'Đau chói bám gân gan chân dưới gót.' },
+    ],
+    exercises: [
+      { name: 'Điều chỉnh tải & nghỉ tương đối (không bất động tuyệt đối)', stage: 'Giảm đau cấp', detail: 'Tạm tránh động tác lặp đi lặp lại/nhảy chạy nặng gây đau > 4/10; chườm lạnh sau hoạt động nếu nóng đau.' },
+      { name: 'Bài tập đẳng trường giảm đau (Isometric Hold)', stage: 'Sớm', detail: 'Co cơ tĩnh cường độ vừa giữ 30–45 giây × 4–5 lần (VD: ngồi duỗi gối nhẹ với gân bánh chè, nhón gót giữ với Achilles).' },
+      { name: 'Tập lệch tâm / chịu lực chậm nặng (Eccentric / HSR)', stage: 'Phục hồi chính', detail: 'Hạ chậm 3–4 giây có kiểm soát (VD: Alfredson cho gân Achilles, hạ cổ tay chậm cho khuỷu tay quần vợt); 10–15 lần × 3 hiệp.' },
+      { name: 'Kéo giãn nhẹ & kiểm soát trục vận động', stage: 'Dự phòng tái phát', detail: 'Kéo giãn cơ lân cận 20–30 giây; tăng dần tải lại công việc/thể thao mỗi tuần 10–15%.' },
+    ],
+  },
+  {
+    id: 'tendon_muscle_tear', name: 'Rách, đứt gân / Rách cơ', short: 'Rách gân/cơ',
+    defaultRomJoints: ['hip', 'knee', 'ankle'],
+    testIds: ['pain', 'rom', 'mmt', 'lysholm'],
+    clinicalTests: [
+      { id: 'thompson', name: 'Thompson Test (đứt gân Achilles)', how: 'Nằm sấp, hai chân thõng mép giường, bóp chặt bụng chân.', pos: 'Bàn chân KHÔNG gập lòng → nghi ngờ đứt gân Achilles (chuyển BS ngay).' },
+      { id: 'gap_palp', name: 'Sờ khuyết lõm thân cơ / gân', how: 'Sờ nhẹ dọc bụng cơ hoặc gân đối chiếu bên lành.', pos: 'Thấy khe lõm bất thường, bầm máu rộng dưới da hoặc co cục cơ.' },
+      { id: 'active_tendon', name: 'Kiểm tra gân gập / duỗi ngón tay', how: 'Cố định từng đốt ngón (FDS/FDP/duỗi), yêu cầu gập–duỗi chủ động.', pos: 'Mất hoàn toàn vận động chủ động đốt ngón tương ứng.' },
+      { id: 'askling', name: 'Kéo giãn cơ đùi sau nhẹ (đánh giá độ 1–2)', how: 'Nằm ngửa nâng thẳng chân chậm trong ngưỡng không đau (tránh kéo mạnh giai đoạn cấp).', pos: 'Đau nhói sớm so với bên lành.' },
+    ],
+    exercises: [
+      { name: 'Bảo vệ & kiểm soát sưng (PEACE & LOVE)', stage: '48–72 giờ đầu', detail: 'Bảo vệ, kê cao chi, băng ép vừa, chườm lạnh ngắn nếu đau nhiều; TRÁNH kéo giãn mạnh hoặc xoa bóp sâu ổ rách mới.' },
+      { name: 'Vận động nhẹ không đau & co cơ đẳng trường', stage: 'Phục hồi sớm', detail: 'Chỉ bắt đầu khi hết đau nhói nghỉ; gồng cơ nhẹ cường độ thấp trong tầm không đau để định hướng sợi collagen.' },
+      { name: 'Trượt gân / tăng ROM dần (đặc biệt sau khâu gân)', stage: 'Theo phác đồ BS', detail: 'Nếu sau phẫu thuật khâu gân Achilles / gân bàn tay: TUÂN THỦ tuyệt đối góc nẹp và tuần tiến triển do bác sĩ phẫu thuật quy định.' },
+      { name: 'Tập mạnh lệch tâm & tốc độ dần', stage: 'Giai đoạn muộn', detail: 'Tăng kháng dần từ co cơ tĩnh → đồng tâm → lệch tâm → chạy/bật nhẹ khi sức cơ đạt ≥ 85–90% bên lành và không đau.' },
+    ],
+  },
+  {
+    id: 'elbow_hand_syndrome', name: 'Hội chứng tay (Tennis Elbow, Cò súng, De Quervain, Ống cổ tay)', short: 'Hội chứng tay',
+    defaultRomJoints: ['elbow', 'wrist', 'shoulder'],
+    testIds: ['quickdash', 'pain', 'rom', 'mmt'],
+    clinicalTests: [
+      { id: 'cozen', name: 'Cozen Test (Khuỷu tay quần vợt / lồi cầu ngoài)', how: 'Khuỷu gập 90°, nắm tay sấp, kháng lực duỗi cổ tay.', pos: 'Đau chói tại mỏm trên lồi cầu ngoài xương cánh tay.' },
+      { id: 'mill', name: 'Mill Test (Khuỷu tay quần vợt)', how: 'Sấp cẳng tay, gập cổ tay hết tầm rồi duỗi dần khuỷu.', pos: 'Đau mặt ngoài khuỷu.' },
+      { id: 'golfer', name: 'Golfer’s Elbow Test (viêm lồi cầu trong)', how: 'Ngửa cẳng tay, duỗi cổ tay & duỗi dần khuỷu.', pos: 'Đau mặt trong khuỷu tay.' },
+      { id: 'trigger_ck', name: 'Khám bật kẹt ngón (Ngón tay cò súng)', how: 'Sờ nốt gân gập ngang ròng rọc A1 (gốc ngón ở lòng bàn tay) khi co duỗi ngón.', pos: 'Ngón bị kẹt, nghe/cảm nhận tiếng “bật” hoặc đau chói khi duỗi.' },
+      { id: 'finkel', name: 'Finkelstein Test (Hội chứng De Quervain)', how: 'Nắm ngón cái trong lòng bàn tay, nghiêng cổ tay về phía trụ.', pos: 'Đau chói bờ quay cổ tay lan xuống ngón cái.' },
+      { id: 'phalen', name: 'Phalen Test (Hội chứng ống cổ tay)', how: 'Gập 2 mu cổ tay áp vào nhau 60 giây.', pos: 'Tê bì/châm chích ngón 1, 2, 3 và nửa quay ngón 4.' },
+      { id: 'tinel_ct', name: 'Dấu hiệu Tinel (ống cổ tay)', how: 'Gõ nhẹ mặt trước cổ tay ngay vùng dây thần kinh giữa.', pos: 'Cảm giác điện giật/tê lan xuống các ngón 1–3.' },
+    ],
+    exercises: [
+      { name: 'Tennis / Golfer’s Elbow: Kéo giãn & lệch tâm cổ tay', stage: 'Khuỷu tay', detail: 'Duỗi khuỷu kéo giãn nhẹ cơ duỗi (hoặc gập) cổ tay 20–30s; sau đó tập hạ cổ tay chậm với tạ nhỏ 0,5–1 kg (10–15 lần × 3 hiệp). Có thể dùng đai ép cẳng tay giảm lực bám.' },
+      { name: 'Ngón tay cò súng: Trượt gân & kéo giãn nhẹ', stage: 'Bàn tay', detail: 'Chườm ấm nhẹ 10 phút, duỗi thụ động nhẹ nhàng, bài tập trượt gân (thẳng → móc → nắm trọn → bàn tay phẳng); cân nhắc nẹp ngón nghỉ đêm.' },
+      { name: 'De Quervain: Bảo vệ ngón cái & đẳng trường nhẹ', stage: 'Cổ tay – ngón cái', detail: 'Tránh bóp/vắt xoắn mạnh cổ tay; dùng nẹp Spica ngón cái khi đau cấp; tập kéo giãn nhẹ và xoay/dạng có kiểm soát khi giảm viêm.' },
+      { name: 'Ống cổ tay: Trượt thần kinh giữa (Nerve Gliding)', stage: 'Dây thần kinh giữa', detail: 'Thực hiện chuỗi 6 tư thế trượt thần kinh giữa chậm, KHÔNG gây tê tăng; đeo nẹp cổ tay trung tính ban đêm và chỉnh công thái học bàn phím/chuột.' },
+    ],
+  },
+  {
+    id: 'ankle', name: 'Bong gân / Chấn thương cổ chân – bàn chân', short: 'Cổ chân',
+    defaultRomJoints: ['ankle', 'knee'],
+    testIds: ['pain', 'rom', 'mmt', 'tug'],
+    clinicalTests: [
+      { id: 'ottawa', name: 'Quy tắc Ottawa Ankle Rules (sàng lọc X-quang)', how: 'Ấn bờ sau 6 cm mắt cá ngoài/trong, xương ghe, nền xương bàn V và thử đi 4 bước.', pos: 'Đau xương hoặc không bước nổi 4 bước → cần chụp X-quang loại trừ gãy.' },
+      { id: 'ak_drawer', name: 'Anterior Drawer cổ chân (dây chằng ATFL)', how: 'Cổ chân hơi gập lòng 10–20°, giữ chày kéo gót ra trước.', pos: 'Trượt ra trước lỏng hơn bên lành.' },
+      { id: 'talar_tilt', name: 'Talar Tilt Test (CFL)', how: 'Giữ xương chày, nghiêng trong xương gót.', pos: 'Đau/há khe khớp ngoài bất thường.' },
+      { id: 'squeeze', name: 'Squeeze Test (chày–mác dưới / syndesmosis)', how: 'Bóp 2 xương chày–mác ở giữa cẳng chân.', pos: 'Đau lan xuống khớp cổ chân (nghi bong gân cao).' },
+    ],
+    exercises: [
+      { name: 'Giảm sưng sớm (PEACE & LOVE)', stage: 'Ngày 1–3', detail: 'Kê cao cổ chân, băng thun ép nhẹ, tránh tì lực gây đau nhói; gập/duỗi nhẹ trong ngưỡng chịu đựng.' },
+      { name: 'Vẽ chữ cái A–Z bằng cổ chân', stage: 'Tăng ROM', detail: 'Ngồi nhấc chân vẽ từng chữ cái bằng mũi bàn chân giúp tăng vận động đa hướng; 2 lượt/ngày.' },
+      { name: 'Tập kháng dây thun 4 hướng cổ chân', stage: 'Tăng sức cơ', detail: 'Gập lưng, gập lòng, nghiêng trong, nghiêng ngoài (chú ý cơ mác bên ngoài); 12–15 lần × 2–3 hiệp.' },
+      { name: 'Thăng bằng 1 chân & nhón gót', stage: 'Cảm giác bản thể', detail: 'Đứng 1 chân sàn phẳng 30s → nhắm mắt → đứng trên gối mềm; nhón gót 2 chân → 1 chân.' },
+    ],
+  },
 ];
 
 // ================= PHÂN NHÓM LỚN → BỆNH CỤ THỂ + GỢI Ý NHANH =================
 const CONDITION_GROUPS = [
-  { id: 'trauma_msk', name: 'Chấn thương / Cơ xương khớp', condIds: ['knee', 'shoulder'] },
+  { id: 'trauma_msk', name: 'Chấn thương / Cơ xương khớp', condIds: ['knee', 'shoulder', 'fracture', 'tendonitis', 'tendon_muscle_tear', 'elbow_hand_syndrome', 'ankle'] },
   { id: 'neuro', name: 'Thần kinh / Đột quỵ', condIds: ['stroke', 'sci'] },
   { id: 'spine', name: 'Cột sống', condIds: ['lbp', 'neck'] },
   { id: 'pediatrics', name: 'Nhi khoa', condIds: ['cp'] },
@@ -650,6 +762,11 @@ const CONDITION_GROUPS = [
 const DX_SUGGESTIONS = {
   knee: ['Đứt ACL gối phải', 'Đứt ACL gối trái', 'Sau tái tạo ACL tuần 2', 'Sau tái tạo ACL tuần 6', 'Rách sụn chêm trong', 'Rách sụn chêm ngoài', 'Thoái hóa khớp gối độ 2–3', 'Chấn thương MCL / PCL'],
   shoulder: ['Viêm quanh khớp vai phải', 'Viêm quanh khớp vai trái', 'Rách chóp xoay bán phần', 'Đông cứng khớp vai', 'Hội chứng chèn ép dưới mỏm cùng'],
+  fracture: ['Gãy thân xương đùi', 'Gãy mâm chày', 'Gãy hai xương cẳng chân', 'Gãy mắt cá cổ chân', 'Gãy đầu dưới xương quay (Colles)', 'Gãy đầu trên xương cánh tay', 'Gãy xương đòn', 'Gãy xương bánh chè'],
+  tendonitis: ['Viêm gân gót (Achilles)', 'Viêm gân bánh chè', 'Viêm gân cơ nhị đầu vai', 'Viêm bao gân De Quervain', 'Viêm cân gan chân', 'Viêm lồi cầu ngoài'],
+  tendon_muscle_tear: ['Rách cơ đùi sau (Hamstrings)', 'Rách cơ bắp chân (bụng chân)', 'Rách cơ tứ đầu đùi', 'Đứt / sau khâu gân Achilles', 'Đứt / sau khâu gân gập ngón tay', 'Đứt / sau khâu gân duỗi ngón tay'],
+  elbow_hand_syndrome: ['Khuỷu tay quần vợt (Tennis Elbow)', 'Viêm lồi cầu trong (Golfer’s Elbow)', 'Ngón tay cò súng (Trigger Finger)', 'Hội chứng De Quervain', 'Hội chứng ống cổ tay (CTS)'],
+  ankle: ['Bong gân cổ chân độ 1–2', 'Bong gân dây chằng ATFL', 'Bong gân cao (syndesmosis)', 'Mất vững cổ chân mạn tính'],
   stroke: ['Nhồi máu não – liệt nửa người trái', 'Nhồi máu não – liệt nửa người phải', 'Xuất huyết não – yếu ½ người trái', 'Xuất huyết não – yếu ½ người phải', 'Đột quỵ giai đoạn bán cấp', 'Đột quỵ giai đoạn mạn'],
   sci: ['Chấn thương tủy cổ (tứ chi)', 'Chấn thương tủy ngực (hai chân)', 'Tổn thương tủy không hoàn toàn', 'Ép tủy sau thoát vị / chấn thương'],
   lbp: ['Đau thắt lưng cấp', 'Đau thắt lưng mạn', 'Thoát vị đĩa đệm L4–L5', 'Thoát vị đĩa đệm L5–S1', 'Đau thần kinh tọa trái', 'Đau thần kinh tọa phải'],
@@ -658,9 +775,22 @@ const DX_SUGGESTIONS = {
   copd: ['COPD ổn định', 'Sau đợt cấp COPD', 'Suy giảm sức bền tim phổi', 'Hậu phẫu lồng ngực'],
 };
 
+const FRACTURE_SUGGESTIONS = {
+  site: ['Xương đùi', 'Cổ xương đùi', 'Mâm chày', 'Thân xương chày/mác', 'Cổ chân (mắt cá)', 'Xương bánh chè', 'Đầu trên cánh tay', 'Thân xương cánh tay', 'Đầu dưới xương quay (Colles)', 'Xương đòn'],
+  type: ['Gãy kín', 'Gãy hở', 'Ngang', 'Chéo', 'Xoắn', 'Mảnh rời / phức tạp', 'Phạm khớp', 'Không di lệch', 'Di lệch ít'],
+  callus: ['Chưa có can (sớm)', 'Can mềm (đang liền)', 'Can cứng tốt', 'Chậm liền xương', 'Khớp giả / chưa liền'],
+  time: ['Tuần 1–2', 'Tuần 3–4', 'Tuần 6', 'Tuần 8–12', '> 3 tháng'],
+  fixation: ['Bó bột / nẹp bảo tồn', 'Nẹp vít (Plate & Screw)', 'Đinh nội tủy (IM Nail)', 'Xuyên kim K-wire', 'Cố định ngoài', 'Thay khớp bán/toàn phần'],
+};
+
 const PAIN_LOC_SUGGESTIONS = {
   knee: ['Mặt trước gối', 'Khe khớp trong', 'Khe khớp ngoài', 'Vùng khoeo', 'Xung quanh xương bánh chè', 'Đau khi lên xuống cầu thang'],
   shoulder: ['Mặt trước vai', 'Dưới mỏm cùng vai', 'Lan xuống cánh tay', 'Đau khi giơ tay qua đầu', 'Đau tăng ban đêm'],
+  fracture: ['Tại ổ gãy', 'Vùng sẹo mổ', 'Khớp lân cận khi tập ROM', 'Đau khi chịu lực'],
+  tendonitis: ['Điểm bám gân', 'Dọc thân gân', 'Đau khi khởi động', 'Đau tăng sau vận động'],
+  tendon_muscle_tear: ['Bụng cơ tổn thương', 'Chỗ nối cơ–gân', 'Đau khi co cơ kháng lực', 'Đau khi kéo giãn'],
+  elbow_hand_syndrome: ['Lồi cầu ngoài khuỷu', 'Lồi cầu trong khuỷu', 'Gốc ngón lòng bàn tay', 'Mỏm trâm quay cổ tay', 'Tê ngón 1–3 lòng bàn tay'],
+  ankle: ['Mắt cá ngoài', 'Mắt cá trong', 'Mặt trước cổ chân', 'Gân gót (Achilles)', 'Gan bàn chân / gót'],
   lbp: ['Vùng thắt lưng L4–L5', 'Vùng thắt lưng L5–S1', 'Lan mông / đùi sau trái', 'Lan mông / đùi sau phải', 'Đau lệch một bên thắt lưng'],
   neck: ['Vùng gáy – cổ', 'Vai – bả vai phải', 'Vai – bả vai trái', 'Tê lan cánh tay / bàn tay'],
   stroke: ['Vai bên liệt', 'Cổ tay / bàn tay liệt', 'Khớp háng / gối bên liệt'],
@@ -792,6 +922,20 @@ function compute(t, resp) {
     const pct = Math.round((sum/(5*ans))*1000)/10;
     const [cls, sev, interp] = t.classify(pct);
     return { complete:true, score:pct, display:`${pct}%`, cls, sev, interp:`${interp} (${sum}/(5×${ans})×100%)`, ans, total:10, rows };
+  }
+  if (t.kind === 'quickdash') {
+    let sum=0, ans=0, rows=[];
+    t.items.forEach(it => {
+      const v = resp[it[0]];
+      if (v===undefined || v==='' || v==='skip') return;
+      ans++; sum += Number(v);
+      const opt = it[3].find(o => String(o[0])===String(v));
+      rows.push([it[0]+'. '+it[1], opt ? opt[1] : String(v)]);
+    });
+    if (!ans) return { complete:false, score:null, display:'—', cls:'Chưa nhập dữ liệu', sev:'info', interp:'Cần trả lời tối thiểu 10/11 câu (Beaton et al., 2005).', ans, total:11, rows };
+    if (ans < 10) return { complete:false, score:null, display:`Thiếu (${ans}/11)`, cls:'Cần ít nhất 10/11 câu', sev:'moderate', interp:'Theo quy tắc gốc QuickDASH, không được tính điểm khi bỏ trống > 1 câu.', ans, total:11, rows };
+    const score = Math.round((((sum/ans) - 1) * 25) * 10) / 10;
+    return { complete:true, score, display:`${score} / 100`, cls:'0 = không khuyết tật • 100 = nặng nhất', sev: score<=25?'good':score<=55?'moderate':'severe', interp:`Công thức IWH: [(${sum}/${ans}) − 1] × 25 = ${score}. Tài liệu gốc không đặt cứng ngưỡng phân loại.`, ans, total:11, rows };
   }
   if (t.kind === 'pain') {
     const hasR = resp.rest !== undefined && resp.rest !== '';
@@ -970,6 +1114,14 @@ function viewPatients() {
       status: editPt?.status || 'new',
       dx: editPt?.dx || '',
       retestDate: editPt?.retestDate || '',
+      showFx: Boolean(editPt?.fracture && Object.values(editPt.fracture).some(Boolean)) || cid === 'fracture',
+      fx: {
+        site: editPt?.fracture?.site || '',
+        type: editPt?.fracture?.type || '',
+        callus: editPt?.fracture?.callus || '',
+        time: editPt?.fracture?.time || '',
+        fixation: editPt?.fracture?.fixation || '',
+      },
     };
   }
   const activeGroup = CONDITION_GROUPS.find(g => g.id === pfDraft.groupId) || CONDITION_GROUPS[0];
@@ -978,6 +1130,7 @@ function viewPatients() {
     pfDraft.conditionId = activeGroup.condIds[0];
   }
   const dxChips = DX_SUGGESTIONS[pfDraft.conditionId] || [];
+  const showFxBox = pfDraft.conditionId === 'fracture' || pfDraft.showFx;
 
   return `<div class="space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1003,7 +1156,7 @@ function viewPatients() {
         <label class="block font-semibold">1. Loại bệnh / Chuyên khoa<select id="pf-group" onchange="onFormGroupChange(this.value)" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
           ${CONDITION_GROUPS.map(g => `<option value="${g.id}" ${pfDraft.groupId===g.id?'selected':''}>${g.name}</option>`).join('')}
         </select></label>
-        <label class="block font-semibold">2. Bệnh cụ thể<select id="pf-cond" onchange="pfDraft.conditionId=this.value; render();" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
+        <label class="block font-semibold">2. Bệnh cụ thể<select id="pf-cond" onchange="pfDraft.conditionId=this.value; if(this.value==='fracture') pfDraft.showFx=true; render();" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
           ${groupConditions.map(c => `<option value="${c.id}" ${pfDraft.conditionId===c.id?'selected':''}>${c.name}</option>`).join('')}
         </select></label>
         <label class="block font-semibold">Trạng thái<select id="pf-status" onchange="pfDraft.status=this.value" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
@@ -1027,6 +1180,22 @@ function viewPatients() {
             ${dxChips.map(s => `<button type="button" onclick="appendDxSuggestion('${esc(s).replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-xs phcn-btn-soft font-semibold">+ ${esc(s)}</button>`).join('')}
           </div>
         </div>
+        ${!showFxBox ? `<div class="sm:col-span-2">
+          <button type="button" onclick="pfDraft.showFx=true; render();" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">+ Bổ sung thông tin gãy xương (nếu có kèm theo)</button>
+        </div>` : `<div class="sm:col-span-2 p-3 rounded-xl space-y-2.5 border" style="background:var(--g-soft);border-color:var(--g-border-strong);">
+          <div class="flex items-center justify-between">
+            <strong class="text-xs" style="color:var(--g-primary)">🦴 Đánh giá Gãy xương / Kết hợp xương</strong>
+            ${pfDraft.conditionId!=='fracture' ? `<button type="button" onclick="pfDraft.showFx=false; render();" class="text-xs underline" style="color:var(--g-muted)">Ẩn</button>` : ''}
+          </div>
+          ${[['site','Vị trí gãy','VD: Mâm chày phải, đầu dưới xương quay...'],['type','Kiểu gãy','VD: Gãy kín, chéo, phạm khớp...'],['callus','Mức độ can xương','VD: Can mềm / can cứng tốt...'],['time','Thời gian từ khi gãy / mổ','VD: Tuần 4 sau mổ...'],['fixation','Kiểu kết hợp xương / cố định','VD: Nẹp vít, đinh nội tủy, bó bột...']].map(([k, lbl, ph]) => `
+            <div class="space-y-1">
+              <label class="block font-semibold">${lbl}<input value="${esc(pfDraft.fx[k]||'')}" oninput="pfDraft.fx.${k}=this.value" placeholder="${ph}" class="phcn-input w-full h-10 px-2.5 mt-1 text-xs font-normal" /></label>
+              <div class="flex flex-wrap gap-1">
+                ${(FRACTURE_SUGGESTIONS[k]||[]).map(s => `<button type="button" onclick="appendFx('${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs bg-white border border-[var(--g-border)]" style="color:var(--g-primary)">+ ${esc(s)}</button>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>`}
       </div>
       <button onclick="savePatient()" class="w-full tap rounded-xl phcn-btn-primary text-sm font-bold">${editPt ? 'Lưu cập nhật' : 'Lưu bệnh nhân'}</button>
     </div>
@@ -1043,6 +1212,13 @@ function viewPatients() {
         const cond = getCondition(p.conditionId);
         const grp = CONDITION_GROUPS.find(g => g.id === getGroupIdOfCondition(cond.id));
         const recs = state.records.filter(r => r.patientId === p.id);
+        const fxParts = p.fracture ? [
+          p.fracture.site && `Vị trí: ${p.fracture.site}`,
+          p.fracture.type && `Kiểu: ${p.fracture.type}`,
+          p.fracture.callus && `Can: ${p.fracture.callus}`,
+          p.fracture.time && `Thời gian: ${p.fracture.time}`,
+          p.fracture.fixation && `KHX: ${p.fracture.fixation}`,
+        ].filter(Boolean) : [];
         return `<div class="phcn-card p-3.5 space-y-2.5">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
@@ -1052,6 +1228,7 @@ function viewPatients() {
               </div>
               <div class="font-extrabold text-base mt-1">${esc(p.name)}${p.age?` <span class="text-xs font-normal" style="color:var(--g-muted)">(${p.age}t)</span>`:''}</div>
               <div class="text-xs" style="color:var(--g-text-2)">${esc(p.dx||cond.name)}</div>
+              ${fxParts.length ? `<div class="text-xs mt-1 p-2 rounded-lg" style="background:var(--g-soft);color:var(--g-text-2)">🦴 ${esc(fxParts.join(' • '))}</div>` : ''}
               ${p.retestDate && eff!=='discharged' ? `<div class="text-xs font-semibold mt-0.5" style="color:${eff==='due'?'#b45309':'var(--g-muted)'}">Hẹn test lại: ${esc(p.retestDate)}</div>` : ''}
             </div>
             <div class="flex gap-1.5 shrink-0">
@@ -1138,17 +1315,45 @@ function viewConditions() {
 
     ${condTab==='icf' ? `<div class="phcn-card p-4 space-y-3 text-xs">
       <div class="font-bold text-sm">Tóm tắt Lượng giá theo Khung ICF (WHO)</div>
-      ${!pt ? `<div class="p-2.5 rounded-lg border" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → Khung ICF</strong> để lưu biểu mẫu riêng cho từng người bệnh.</div>` : `
-      ${[['body','Cấu trúc & Chức năng cơ thể (Khiếm khuyết, ROM, cơ lực, MAS, MMSE__/30 nếu có)',3],['activity','Hoạt động (Thực hiện được / Giới hạn – ADL, đi lại, cầm nắm, mong muốn BN)',3],['participation','Sự tham gia (Tham gia được / Hạn chế – giao tiếp, công việc, gia đình)',2],['env','Yếu tố môi trường (Thuận lợi / Rào cản)',3],['personal','Yếu tố cá nhân (Thuận lợi / Khó khăn)',3]].map(([k,lbl,rows]) => `
-        <div class="space-y-1.5">
-          <label class="block font-semibold">${lbl}
-            <textarea rows="${rows}" oninput="setIcf('${pt.id}','${k}',this.value)" class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(icf[k]||'')}</textarea></label>
-          <div class="flex flex-wrap gap-1">
-            ${(ICF_SUGGESTIONS[k]||[]).map(s => `<button type="button" onclick="appendIcfSuggestion('${pt.id}','${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+      ${!pt ? `<div class="p-2.5 rounded-lg border" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → Khung ICF</strong> để hệ thống tự lấy kết quả test và gợi ý điền.</div>` : (() => {
+        const ins = buildPatientIcfInsights(pt);
+        const hasAny = ins.summaryRows.length > 0;
+        return `
+        <div class="p-3 rounded-xl space-y-2 border" style="background:var(--g-soft);border-color:var(--g-border-strong);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <strong class="text-xs" style="color:var(--g-primary)">📊 Thông số đã lượng giá của ${esc(pt.name)}</strong>
+            ${hasAny ? `<button type="button" onclick="applyAllIcfInsights('${pt.id}')" class="px-2.5 py-1 rounded-lg phcn-btn-primary text-xs font-bold">+ Điền tất cả gợi ý vào ICF</button>` : ''}
           </div>
+          ${!hasAny
+            ? `<div class="text-xs" style="color:var(--g-text-2)">Chưa có kết quả test hay nghiệm pháp nào được lưu cho bệnh nhân này. Hãy thực hiện test ở tab <strong>Test</strong> / <strong>Nghiệm pháp</strong> rồi quay lại đây để tự động tổng hợp thông số.</div>`
+            : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                ${ins.summaryRows.map(r => `<div class="bg-white border border-[var(--g-border)] rounded-lg p-2 flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-bold" style="color:var(--g-text)">${esc(r.label)}</div>
+                    <div class="text-xs" style="color:var(--g-text-2)">${esc(r.value)}</div>
+                  </div>
+                  <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--g-soft)] shrink-0" style="color:var(--g-primary)">${esc(r.bucketLabel)}</span>
+                </div>`).join('')}
+              </div>`}
         </div>
-      `).join('')}
-      <div class="text-xs" style="color:var(--g-primary)">✓ Tự động lưu ngay khi gõ hoặc chạm gợi ý.</div>`}
+        ${[['body','Cấu trúc & Chức năng cơ thể (Khiếm khuyết, ROM, cơ lực, MAS, gãy xương, MMSE__/30)',3],['activity','Hoạt động (Thực hiện được / Giới hạn – ADL, đi lại, cầm nắm, mong muốn BN)',3],['participation','Sự tham gia (Tham gia được / Hạn chế – giao tiếp, công việc, gia đình)',2],['env','Yếu tố môi trường (Thuận lợi / Rào cản)',3],['personal','Yếu tố cá nhân (Thuận lợi / Khó khăn)',3]].map(([k,lbl,rows]) => {
+          const autoChips = ins.suggestions[k] || [];
+          const baseChips = ICF_SUGGESTIONS[k] || [];
+          return `
+          <div class="space-y-1.5">
+            <label class="block font-semibold">${lbl}
+              <textarea rows="${rows}" oninput="setIcf('${pt.id}','${k}',this.value)" class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(icf[k]||'')}</textarea></label>
+            ${autoChips.length ? `<div class="flex flex-wrap gap-1">
+              <span class="text-xs font-bold self-center mr-0.5" style="color:var(--g-primary)">Từ kết quả BN:</span>
+              ${autoChips.map(s => `<button type="button" onclick="appendIcfSuggestion('${pt.id}','${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs font-bold border" style="background:#dcfce7;color:#15803d;border-color:#86efac;">+ ${esc(s)}</button>`).join('')}
+            </div>` : ''}
+            <div class="flex flex-wrap gap-1">
+              ${baseChips.map(s => `<button type="button" onclick="appendIcfSuggestion('${pt.id}','${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+            </div>
+          </div>`;
+        }).join('')}
+        <div class="text-xs" style="color:var(--g-primary)">✓ Tự động lưu ngay khi gõ hoặc chạm gợi ý. Gợi ý chỉ hỗ trợ soạn thảo, KTV cần rà soát lại theo thực tế lâm sàng.</div>`;
+      })()}
     </div>` : ''}
   </div>`;
 }
@@ -1273,7 +1478,7 @@ function viewTest() {
           </div>
         </div>`).join('')}
     </div>`;
-  } else if (t.kind === 'sum' || t.kind === 'odi') {
+  } else if (t.kind === 'sum' || t.kind === 'odi' || t.kind === 'quickdash') {
     body = `<div class="space-y-3">
       ${t.disambiguation ? `<div class="p-3 rounded-xl border text-xs font-bold" style="${sevStyle('severe')}">${esc(t.disambiguation)}</div>` : ''}
       ${t.items.map(it => {
@@ -1466,9 +1671,134 @@ function appendIcfSuggestion(pid, field, text) {
   saveState();
   render();
 }
+function appendFx(field, text) {
+  if (!pfDraft) return;
+  pfDraft.fx = pfDraft.fx || {};
+  const cur = (pfDraft.fx[field] || '').trim();
+  if (!cur) pfDraft.fx[field] = text;
+  else if (!cur.includes(text)) pfDraft.fx[field] = cur + ', ' + text;
+  render();
+}
+function buildPatientIcfInsights(pt) {
+  const recs = state.records.filter(r => r.patientId === pt.id).sort((a,b) => new Date(b.at) - new Date(a.at));
+  const latestByTest = {};
+  recs.forEach(r => { if (!latestByTest[r.testId]) latestByTest[r.testId] = r; });
+
+  const bodyTests = ['pain', 'rom', 'mmt', 'mas', 'brunnstrom', 'borg'];
+  const activityTests = ['lysholm', 'mas_cs', 'bbs', 'bi', 'tug', 'mwt10', 'mwt6', 'fac', 'odi', 'quickdash', 'mmrc', 'gmfcs', 'macs'];
+
+  const summaryRows = [];
+  const suggestions = { body: [], activity: [], participation: [], env: [], personal: [] };
+
+  // 1. Fracture info (if recorded)
+  if (pt.fracture && Object.values(pt.fracture).some(Boolean)) {
+    const parts = [
+      pt.fracture.site && `Vị trí: ${pt.fracture.site}`,
+      pt.fracture.type && `Kiểu: ${pt.fracture.type}`,
+      pt.fracture.callus && `Can: ${pt.fracture.callus}`,
+      pt.fracture.time && `Thời gian: ${pt.fracture.time}`,
+      pt.fracture.fixation && `KHX: ${pt.fracture.fixation}`,
+    ].filter(Boolean);
+    const txt = `Gãy xương (${parts.join(', ')})`;
+    summaryRows.push({ label: 'Gãy xương / KHX', value: parts.join(' • '), bucketLabel: 'Cấu trúc' });
+    suggestions.body.push(txt);
+    if ((pt.fracture.callus || '').toLowerCase().includes('chưa có can')) {
+      suggestions.activity.push('Hạn chế chịu lực tại chi gãy theo chỉ định bác sĩ');
+    }
+  }
+
+  // 2. Saved test records (latest per test)
+  Object.values(latestByTest).forEach(r => {
+    const line = `${r.abbr}: ${r.res.display}${r.res.cls && !r.res.cls.includes('Chưa') ? ' (' + r.res.cls + ')' : ''}`;
+    if (bodyTests.includes(r.testId)) {
+      summaryRows.push({ label: r.abbr, value: r.res.display + (r.res.cls ? ' • ' + r.res.cls : ''), bucketLabel: 'Chức năng' });
+      if (r.testId === 'rom' && r.res.rows && r.res.rows.length) {
+        suggestions.body.push(`ROM: ${r.res.rows.slice(0,3).map(x => x[0] + ' ' + x[1].split(' (')[0]).join('; ')}`);
+      } else if (r.testId === 'mmt' && r.res.rows && r.res.rows.length) {
+        suggestions.body.push(`Sức cơ MMT: ${r.res.rows.slice(0,4).map(x => x[0] + ' (' + x[1] + ')').join('; ')}`);
+      } else {
+        suggestions.body.push(line);
+      }
+      if (r.testId === 'pain' && r.res.score >= 7) {
+        suggestions.participation.push('Hạn chế sinh hoạt và công việc do đau nhiều');
+      }
+    } else if (activityTests.includes(r.testId)) {
+      summaryRows.push({ label: r.abbr, value: r.res.display + (r.res.cls ? ' • ' + r.res.cls : ''), bucketLabel: 'Hoạt động' });
+      suggestions.activity.push(line);
+      if (r.testId === 'bbs' && r.res.score !== null) {
+        if (r.res.score <= 20) suggestions.participation.push('Hạn chế tham gia đi lại ngoài trời do nguy cơ té ngã cao');
+        else if (r.res.score >= 41) suggestions.participation.push('Có thể tự đi lại tương đối độc lập trong sinh hoạt thường ngày');
+      }
+      if (r.testId === 'mwt10' && r.res.score !== null) {
+        if (r.res.score > 0.8) suggestions.participation.push('Đạt ngưỡng tốc độ đi lại cộng đồng (>0,8 m/s)');
+        else if (r.res.score < 0.4) suggestions.participation.push('Chủ yếu đi lại trong nhà (<0,4 m/s)');
+      }
+      if (r.testId === 'lysholm' && r.res.score !== null && r.res.score < 65) {
+        suggestions.participation.push('Hạn chế thể thao, lao động nặng và lên xuống cầu thang');
+      }
+      if (r.testId === 'quickdash' && r.res.score !== null && r.res.score >= 40) {
+        suggestions.participation.push('Hạn chế công việc / thao tác cần lực bằng tay');
+      }
+    }
+  });
+
+  // 3. Recorded clinical special tests (Âm / Dương / Nghi ngờ)
+  const checks = (state.examChecks && state.examChecks[pt.id]) || {};
+  const cond = getCondition(pt.conditionId);
+  const posNames = [], negNames = [], eqNames = [];
+  cond.clinicalTests.forEach(ct => {
+    const v = checks[ct.id];
+    if (v === 'pos') posNames.push(ct.name);
+    else if (v === 'neg') negNames.push(ct.name);
+    else if (v === 'eq') eqNames.push(ct.name);
+  });
+  if (posNames.length) {
+    summaryRows.push({ label: 'Nghiệm pháp (+)', value: posNames.join(', '), bucketLabel: 'Cấu trúc' });
+    suggestions.body.push(`Nghiệm pháp dương tính (+): ${posNames.join(', ')}`);
+  }
+  if (eqNames.length) {
+    summaryRows.push({ label: 'Nghiệm pháp (?)', value: eqNames.join(', '), bucketLabel: 'Cấu trúc' });
+    suggestions.body.push(`Nghiệm pháp nghi ngờ (?): ${eqNames.join(', ')}`);
+  }
+  if (negNames.length) {
+    summaryRows.push({ label: 'Nghiệm pháp (-)', value: negNames.join(', '), bucketLabel: 'Cấu trúc' });
+    suggestions.body.push(`Nghiệm pháp âm tính (-): ${negNames.join(', ')}`);
+  }
+
+  // Personal context from patient age
+  if (pt.age) {
+    suggestions.personal.push(pt.age >= 60 ? `Tuổi cao (${pt.age} tuổi)` : `Tuổi: ${pt.age}`);
+  }
+
+  return { summaryRows, suggestions };
+}
+function applyAllIcfInsights(pid) {
+  const pt = state.patients.find(p => p.id === pid);
+  if (!pt) return;
+  const ins = buildPatientIcfInsights(pt);
+  state.icf = state.icf || {};
+  state.icf[pid] = state.icf[pid] || {};
+  ['body','activity','participation','env','personal'].forEach(k => {
+    (ins.suggestions[k] || []).forEach(txt => {
+      const cur = (state.icf[pid][k] || '').trim();
+      if (!cur) state.icf[pid][k] = '- ' + txt;
+      else if (!cur.includes(txt)) state.icf[pid][k] = cur + '\n- ' + txt;
+    });
+  });
+  saveState();
+  toast('Đã điền gợi ý từ kết quả test vào khung ICF!');
+  render();
+}
 function savePatient() {
   const name = (pfDraft?.name ?? document.getElementById('pf-name').value).trim();
   if (!name) return toast('Vui lòng nhập Họ tên.');
+  const fx = pfDraft?.fx && Object.values(pfDraft.fx).some(v => String(v||'').trim()) ? {
+    site: (pfDraft.fx.site||'').trim(),
+    type: (pfDraft.fx.type||'').trim(),
+    callus: (pfDraft.fx.callus||'').trim(),
+    time: (pfDraft.fx.time||'').trim(),
+    fixation: (pfDraft.fx.fixation||'').trim(),
+  } : undefined;
   const obj = {
     id: editingPtId || ('pt_'+Date.now()),
     name,
@@ -1478,6 +1808,7 @@ function savePatient() {
     status: pfDraft?.status ?? document.getElementById('pf-status').value,
     dx: (pfDraft?.dx ?? document.getElementById('pf-dx').value).trim(),
     retestDate: (pfDraft?.retestDate ?? document.getElementById('pf-retest').value) || '',
+    fracture: fx,
   };
   if (editingPtId) { state.patients = state.patients.map(p => p.id===editingPtId ? obj : p); editingPtId=null; toast('Đã cập nhật!'); }
   else { state.patients.unshift(obj); toast('Đã thêm bệnh nhân!'); }
@@ -1524,9 +1855,12 @@ function openPreviewReport(recObj) {
     rec = { patientId:selectedPtId, abbr:t.abbr, testName:t.nameVi, version:t.version, at:new Date().toISOString(), evaluator, notes, res };
   }
   const pt = state.patients.find(p => p.id===rec.patientId);
+  const fxSummary = pt?.fracture && Object.values(pt.fracture).some(Boolean)
+    ? [pt.fracture.site && `Vị trí: ${pt.fracture.site}`, pt.fracture.type && `Kiểu: ${pt.fracture.type}`, pt.fracture.callus && `Can: ${pt.fracture.callus}`, pt.fracture.time && `Thời gian: ${pt.fracture.time}`, pt.fracture.fixation && `KHX: ${pt.fracture.fixation}`].filter(Boolean).join(' • ')
+    : '';
   document.getElementById('report-body').innerHTML = `
     <div class="pb-3 flex justify-between gap-2 flex-wrap" style="border-bottom:2px solid var(--g-primary)">
-      <div><div class="text-xs font-bold" style="color:var(--g-primary)">PHCN ASSESSMENT</div>
+      <div><div class="text-xs font-bold" style="color:var(--g-primary)">TEST PHCN</div>
       <div class="text-lg font-extrabold">PHIẾU KẾT QUẢ LƯỢNG GIÁ</div>
       <div class="text-xs font-semibold">${esc(rec.testName)} (${esc(rec.abbr)})</div></div>
       <div class="text-xs" style="color:var(--g-muted)">${new Date(rec.at).toLocaleString('vi-VN')}<br/>KTV: ${esc(rec.evaluator||'—')}</div>
@@ -1535,6 +1869,7 @@ function openPreviewReport(recObj) {
       <div><strong>Họ tên:</strong> ${esc(pt?.name||'—')}</div>
       <div><strong>Tuổi:</strong> ${pt?.age?pt.age+' tuổi':'—'}</div>
       <div class="col-span-2"><strong>Chẩn đoán:</strong> ${esc(pt?.dx||getCondition(pt?.conditionId).name||'—')}</div>
+      ${fxSummary ? `<div class="col-span-2"><strong>Gãy xương / KHX:</strong> ${esc(fxSummary)}</div>` : ''}
     </div>
     <div class="p-3.5 rounded-xl flex flex-wrap justify-between gap-2 items-center" style="background:var(--g-soft);border:1px solid var(--g-primary)">
       <div><div class="text-xs" style="color:var(--g-muted)">KẾT QUẢ</div><div class="mono text-2xl font-extrabold" style="color:var(--g-primary)">${esc(rec.res.display)}</div></div>

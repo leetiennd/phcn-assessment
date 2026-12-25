@@ -748,11 +748,83 @@ const CONDITIONS = [
       { name: 'Thăng bằng 1 chân & nhón gót', stage: 'Cảm giác bản thể', detail: 'Đứng 1 chân sàn phẳng 30s → nhắm mắt → đứng trên gối mềm; nhón gót 2 chân → 1 chân.' },
     ],
   },
+  {
+    id: 'hip', name: 'Chấn thương khớp háng / Thay khớp háng', short: 'Khớp háng',
+    defaultRomJoints: ['hip', 'knee', 'lumbar'],
+    testIds: ['pain', 'rom', 'mmt', 'tug', 'mwt10'],
+    clinicalTests: [
+      { id: 'fadir', name: 'FADIR / Impingement Test (chèn ép háng)', how: 'Nằm ngửa, gập háng 90°, khép và xoay trong nhẹ.', pos: 'Đau sâu vùng bẹn (nghi rách sụn viền / FAI).' },
+      { id: 'faber_h', name: 'FABER / Patrick Test', how: 'Đặt mắt cá ngoài lên gối đối diện, ấn nhẹ gối xuống.', pos: 'Đau bẹn (khớp háng) hoặc đau mông (khớp cùng chậu).' },
+      { id: 'trendel', name: 'Trendelenburg Test (cơ mông nhỡ)', how: 'Đứng 1 chân trên bên tổn thương 20–30 giây.', pos: 'Mào chậu bên lành sụt xuống → yếu cơ dạng háng.' },
+      { id: 'thomas_h', name: 'Thomas Test (co rút gập háng)', how: 'Nằm ngửa ép 1 gối sát ngực giữ phẳng thắt lưng.', pos: 'Đùi đối diện nhấc khỏi mặt giường.' },
+      { id: 'ober', name: 'Ober Test (dải chậu chày / TFL)', how: 'Nằm nghiêng bên lành, duỗi và hạ nhẹ chân trên ra sau.', pos: 'Chân không hạ xuống được mặt giường.' },
+      { id: 'hip_lld', name: 'Đo chiều dài chi dưới', how: 'Đo từ gai chậu trước trên đến mắt cá trong hai bên.', pos: 'Chênh lệch chiều dài chi ảnh hưởng dáng đi.' },
+    ],
+    exercises: [
+      { name: 'Bơm máu cổ chân & co cơ đẳng trường (Sớm)', stage: 'Tuần 1–2', detail: 'Gập/duỗi cổ chân 10–15 lần/giờ; siết cơ tứ đầu (Quad Sets) và siết cơ mông (Glute Sets) giữ 5–10 giây.' },
+      { name: 'Trượt gót & dạng háng trượt giường', stage: 'Tăng ROM an toàn', detail: 'Trượt gót nhẹ tăng gập gối–háng; dạng nhẹ chân sang ngang trên mặt giường (tránh quá biên độ cấm sau thay khớp).' },
+      { name: 'Tập cầu nhẹ (Glute Bridge)', stage: 'Sức cơ mông–lõi', detail: 'Co hai gối, nâng mông vừa phải giữ 3–5 giây; chỉ tập khi không đau vùng bẹn.' },
+      { name: 'Đứng lên – tập dáng đi với khung/nạng', stage: 'Chịu lực', detail: 'Tập dồn trọng lượng theo đúng mức bác sĩ cho phép (một phần → toàn phần), giữ thân thẳng tránh nghiêng Trendelenburg.' },
+      { name: 'Phòng ngừa trật khớp sau thay khớp háng (THA)', stage: 'An toàn bắt buộc', detail: 'Đường mổ sau: trong 6–12 tuần đầu TRÁNH gập háng > 90°, tránh bắt chéo chân qua đường giữa, tránh xoay trong quá mức; dùng gối chêm khi ngủ nghiêng và tuân thủ phác đồ BS phẫu thuật.' },
+    ],
+  },
+  {
+    id: 'dislocation', name: 'Trật khớp / Bán trật khớp (sau nắn)', short: 'Trật khớp',
+    defaultRomJoints: ['shoulder', 'elbow', 'knee'],
+    testIds: ['pain', 'rom', 'mmt', 'quickdash'],
+    clinicalTests: [
+      { id: 'dis_nv', name: 'Khám mạch – thần kinh đầu chi', how: 'Bắt mạch ngoại biên, cảm giác & vận động (vai: tk mũ/nách; khuỷu: tk trụ/giữa/quay; gối: ĐM khoeo & tk mác).', pos: 'Tê bì mới, yếu cơ kiểu thần kinh hoặc mạch yếu → báo bác sĩ NGAY.' },
+      { id: 'dis_edema', name: 'Đánh giá sưng nề, biến dạng & sẹo', how: 'Quan sát hình dáng khớp đối chiếu bên lành, kiểm tra bầm máu.', pos: 'Biến dạng còn sót hoặc sưng căng tăng nhanh → cần đánh giá lại.' },
+      { id: 'dis_stab', name: 'Sờ độ vững & điểm đau bao khớp / dây chằng', how: 'Sờ nhẹ vùng bao khớp, kiểm tra lỏng khớp nhẹ nhàng (không ép mạnh giai đoạn sớm).', pos: 'Đau chói khu trú hoặc cảm giác lỏng bất thường.' },
+      { id: 'dis_appre', name: 'Apprehension Test (CHỈ làm giai đoạn muộn)', how: 'Đưa khớp nhẹ về hướng dễ trật (vai: dạng–xoay ngoài) khi bao khớp đã lành.', pos: 'Cảm giác sợ trật/bật ra ngoài → cần tăng cường ổn định động.' },
+    ],
+    exercises: [
+      { name: 'Bảo vệ & kiểm soát sưng trong thời gian bất động', stage: 'Gđ bất động', detail: 'Mang đai treo/nẹp đúng tư thế BS dặn; vận động chủ động các khớp tự do (ngón tay, cổ tay/cổ chân) để bơm máu; co cơ đẳng trường nhẹ trong nẹp.' },
+      { name: 'AAROM trong vùng góc an toàn', stage: 'Sớm sau tháo nẹp', detail: 'Tập gập/duỗi có trợ giúp trong giới hạn không đau; TRÁNH tuyệt đối tư thế gây trật lại (VD: vai dạng 90° + xoay ngoài tối đa sớm, khuỷu duỗi quá mức).' },
+      { name: 'Tập ổn định động quanh khớp', stage: 'Phục hồi giữa', detail: 'Với vai: tập chóp xoay, ổn định bả vai & chuỗi đóng tay tựa tường; với gối/bánh chè: tập mạnh cơ tứ đầu (VMO) và cơ háng ngoài.' },
+      { name: 'Cảm giác bản thể & kiểm soát tải tăng tiến', stage: 'Muộn / trở lại SH', detail: 'Tập giữ vững trên bề mặt không phẳng nhẹ, tăng dần kháng lực và tốc độ chỉ khi khớp hết đau và không còn cảm giác sợ trật.' },
+    ],
+  },
+  {
+    id: 'wrist_hand_trauma', name: 'Chấn thương cổ tay – bàn tay / Bong gân ngón', short: 'Cổ tay – bàn tay',
+    defaultRomJoints: ['wrist', 'elbow'],
+    testIds: ['quickdash', 'pain', 'rom', 'mmt'],
+    clinicalTests: [
+      { id: 'wh_snuff', name: 'Ấn đau hố lào giải phẫu (xương thuyền)', how: 'Ấn nhẹ vùng lõm giữa gân duỗi dài & ngắn ngón cái ở bờ quay cổ tay.', pos: 'Đau chói sau té chống tay → nghi gãy xương thuyền (cần chụp X-quang!).' },
+      { id: 'wh_piano', name: 'Piano Key Sign (khớp quay–trụ xa DRUJ)', how: 'Ấn chỏm xương trụ xuống lòng bàn tay đối chiếu bên lành.', pos: 'Chỏm trụ bật lên–xuống như phím đàn kèm đau.' },
+      { id: 'wh_watson', name: 'Watson Test (dây chằng thuyền–nguyệt)', how: 'Ấn mặt lòng xương thuyền khi nghiêng cổ tay từ trụ sang quay.', pos: 'Tiếng bật/lục cục kèm đau bờ lưng quay.' },
+      { id: 'wh_ucl', name: 'Stress dây chằng bên trụ ngón cái (Skier’s Thumb)', how: 'Giữ đốt bàn ngón 1, ép nghiêng quay nhẹ khớp bàn–ngón (MCP).', pos: 'Mở khe khớp > 30–35° hoặc mất điểm dừng cứng.' },
+      { id: 'wh_tendon', name: 'Khám gân gập nông/sâu (FDS / FDP) từng ngón', how: 'Cố định các ngón khác thử gập đốt giữa (FDS); cố định đốt giữa thử gập đốt xa (FDP).', pos: 'Mất gập chủ động đốt tương ứng (nghi đứt gân).' },
+    ],
+    exercises: [
+      { name: 'Kiểm soát sưng & tư thế bảo vệ', stage: 'Ngày 1–7', detail: 'Kê cao bàn tay trên mức tim, dùng băng thun nhẹ (không quá chặt gây tím tê ngón); giữ các khớp không bị thương vận động thường xuyên tránh cứng khớp.' },
+      { name: 'Trượt gân bàn tay (Tendon Gliding)', stage: 'Tăng linh hoạt', detail: 'Thực hiện chuỗi chậm: bàn tay thẳng → ngón móc (hook) → nắm trọn → bàn tay mái nhà (tabletop) → nắm phẳng; 5–10 lần × 3 lượt/ngày.' },
+      { name: 'AAROM / AROM cổ tay & ngón tay', stage: 'Khi bớt sưng đau', detail: 'Gập–duỗi cổ tay, nghiêng quay–trụ, sấp–ngửa cẳng tay; chạm đầu ngón cái lần lượt tới từng đầu ngón 2–5 (đối chiếu).' },
+      { name: 'Tập lực nắm & thao tác tinh tế', stage: 'Phục hồi chức năng', detail: 'Bóp bóng/đất nặn mềm tăng dần lực khi hết đau xương–gân; tập gắp vật nhỏ, vặn nắp chai, cài cúc áo.' },
+    ],
+  },
+  {
+    id: 'soft_tissue', name: 'Đụng dập phần mềm / Căng giãn cơ – vết thương', short: 'Phần mềm / cơ',
+    defaultRomJoints: ['hip', 'knee', 'ankle'],
+    testIds: ['pain', 'rom', 'mmt'],
+    clinicalTests: [
+      { id: 'st_skin', name: 'Đánh giá sưng, bầm máu, nhiệt độ da & vết thương', how: 'Quan sát vết trầy/khâu, độ căng da, màu sắc và dấu nhiễm trùng (nóng, đỏ, rỉ dịch).', pos: 'Đỏ lan rộng, nóng, chảy mủ hoặc sốt → báo bác sĩ.' },
+      { id: 'st_comp', name: 'Sàng lọc dấu hiệu chèn ép khoang', how: 'Thử kéo giãn thụ động nhẹ cơ trong khoang, hỏi cảm giác căng tức và tê bì (5P).', pos: 'Đau dữ dội vượt mức khi kéo thụ động, cơ căng cứng như gỗ → CẤP CỨU!' },
+      { id: 'st_mass', name: 'Sờ tụ máu / khối cứng trong cơ', how: 'Sờ nhẹ vùng đụng dập đối chiếu bên lành.', pos: 'Khối tụ máu lớn hoặc cứng dai dẳng (cảnh giác viêm cơ vôi hóa khi đụng dập đùi).' },
+      { id: 'st_res', name: 'Co cơ đẳng trường nhẹ đối chiếu', how: 'Co cơ nhẹ tại góc trung tính trong ngưỡng chịu đựng.', pos: 'Đau tái tạo/yếu rõ gợi ý căng giãn cơ độ 1–2.' },
+    ],
+    exercises: [
+      { name: 'Giai đoạn cấp theo PEACE & LOVE', stage: '48–72 giờ đầu', detail: 'Bảo vệ, kê cao chi, băng ép vừa phải, tránh chườm nóng/xoa bóp sâu/kéo giãn mạnh vào ổ bầm tụ máu mới (đặc biệt vùng đùi để phòng vôi hóa cơ).' },
+      { name: 'Vận động chủ động nhẹ không đau', stage: 'Tải trọng sớm', detail: 'Cử động nhẹ khớp gần vùng tổn thương trong biên độ không đau (≤ 3/10) giúp dẫn lưu dịch sưng và định hướng lành mô.' },
+      { name: 'Kéo giãn nhẹ nhàng & di động sẹo', stage: 'Sau giai đoạn cấp', detail: 'Khi vết thương liền mặt/hết sưng nóng: kéo giãn nhẹ cơ 20–30 giây; xoa di động sẹo nhẹ nhàng tránh dính da–mô dưới da.' },
+      { name: 'Tăng sức cơ & trở lại hoạt động', stage: 'Phục hồi muộn', detail: 'Tập mạnh dần từ đẳng trường → đồng tâm → lệch tâm → vận động nhanh/bật nhẹ khi biên độ đối xứng và sức cơ ≥ 85–90% bên lành.' },
+    ],
+  },
 ];
 
 // ================= PHÂN NHÓM LỚN → BỆNH CỤ THỂ + GỢI Ý NHANH =================
 const CONDITION_GROUPS = [
-  { id: 'trauma_msk', name: 'Chấn thương / Cơ xương khớp', condIds: ['knee', 'shoulder', 'fracture', 'tendonitis', 'tendon_muscle_tear', 'elbow_hand_syndrome', 'ankle'] },
+  { id: 'trauma_msk', name: 'Chấn thương / Cơ xương khớp', condIds: ['knee', 'hip', 'shoulder', 'fracture', 'dislocation', 'wrist_hand_trauma', 'tendonitis', 'tendon_muscle_tear', 'elbow_hand_syndrome', 'ankle', 'soft_tissue'] },
   { id: 'neuro', name: 'Thần kinh / Đột quỵ', condIds: ['stroke', 'sci'] },
   { id: 'spine', name: 'Cột sống', condIds: ['lbp', 'neck'] },
   { id: 'pediatrics', name: 'Nhi khoa', condIds: ['cp'] },
@@ -760,13 +832,72 @@ const CONDITION_GROUPS = [
 ];
 
 const DX_SUGGESTIONS = {
-  knee: ['Đứt ACL gối phải', 'Đứt ACL gối trái', 'Sau tái tạo ACL tuần 2', 'Sau tái tạo ACL tuần 6', 'Rách sụn chêm trong', 'Rách sụn chêm ngoài', 'Thoái hóa khớp gối độ 2–3', 'Chấn thương MCL / PCL'],
-  shoulder: ['Viêm quanh khớp vai phải', 'Viêm quanh khớp vai trái', 'Rách chóp xoay bán phần', 'Đông cứng khớp vai', 'Hội chứng chèn ép dưới mỏm cùng'],
-  fracture: ['Gãy thân xương đùi', 'Gãy mâm chày', 'Gãy hai xương cẳng chân', 'Gãy mắt cá cổ chân', 'Gãy đầu dưới xương quay (Colles)', 'Gãy đầu trên xương cánh tay', 'Gãy xương đòn', 'Gãy xương bánh chè'],
-  tendonitis: ['Viêm gân gót (Achilles)', 'Viêm gân bánh chè', 'Viêm gân cơ nhị đầu vai', 'Viêm bao gân De Quervain', 'Viêm cân gan chân', 'Viêm lồi cầu ngoài'],
-  tendon_muscle_tear: ['Rách cơ đùi sau (Hamstrings)', 'Rách cơ bắp chân (bụng chân)', 'Rách cơ tứ đầu đùi', 'Đứt / sau khâu gân Achilles', 'Đứt / sau khâu gân gập ngón tay', 'Đứt / sau khâu gân duỗi ngón tay'],
-  elbow_hand_syndrome: ['Khuỷu tay quần vợt (Tennis Elbow)', 'Viêm lồi cầu trong (Golfer’s Elbow)', 'Ngón tay cò súng (Trigger Finger)', 'Hội chứng De Quervain', 'Hội chứng ống cổ tay (CTS)'],
-  ankle: ['Bong gân cổ chân độ 1–2', 'Bong gân dây chằng ATFL', 'Bong gân cao (syndesmosis)', 'Mất vững cổ chân mạn tính'],
+  knee: [
+    'Đứt ACL gối phải', 'Đứt ACL gối trái', 'Sau tái tạo ACL tuần 2', 'Sau tái tạo ACL tuần 6',
+    'Rách sụn chêm trong', 'Rách sụn chêm ngoài', 'Rách sụn chêm quai xô / phức tạp',
+    'Tổn thương phối hợp ACL + sụn chêm', 'Chấn thương MCL / PCL', 'Chấn thương góc sau ngoài (PLC)',
+    'Thoái hóa khớp gối độ 2–3', 'Trật / bán trật xương bánh chè', 'Viêm / đứt gân bánh chè – cơ tứ đầu',
+    'Hội chứng đau bánh chè – đùi (PFPS)', 'Hội chứng dải chậu chày (ITBS)', 'Đụng dập / phù tủy xương gối',
+    'Viêm bao hoạt dịch / tràn dịch khớp gối', 'Cứng khớp gối sau chấn thương / sau mổ', 'Sau thay khớp gối toàn phần (TKA)',
+  ],
+  hip: [
+    'Căng / rách cơ gập – khép háng', 'Hội chứng chèn ép khớp háng (FAI)', 'Viêm bao hoạt dịch mấu chuyển lớn',
+    'Trật khớp háng (sau nắn)', 'Sau thay khớp háng toàn phần (THA)', 'Sau thay khớp háng bán phần',
+    'Thoái hóa khớp háng', 'Hoại tử vô mạch chỏm xương đùi',
+  ],
+  shoulder: [
+    'Viêm quanh khớp vai phải', 'Viêm quanh khớp vai trái', 'Rách chóp xoay bán phần',
+    'Rách chóp xoay hoàn toàn / sau khâu', 'Đông cứng khớp vai', 'Vai đông cứng sau chấn thương',
+    'Hội chứng chèn ép dưới mỏm cùng', 'Trật / bán trật khớp vai tái diễn', 'Viêm / đứt đầu dài gân nhị đầu',
+    'Chấn thương khớp cùng–đòn (AC joint)', 'Rách sụn viền trên (SLAP)', 'Sau thay khớp vai',
+  ],
+  fracture: [
+    'Gãy thân xương đùi', 'Gãy cổ xương đùi', 'Gãy liên mấu chuyển xương đùi', 'Gãy mâm chày',
+    'Gãy hai xương cẳng chân', 'Gãy mắt cá cổ chân', 'Gãy xương bánh chè', 'Gãy xương chậu / ổ cối',
+    'Xẹp đốt sống (chấn thương / loãng xương)', 'Gãy đầu trên xương cánh tay', 'Gãy lồi cầu / đầu dưới cánh tay',
+    'Gãy xương quay–trụ cẳng tay', 'Gãy đầu dưới xương quay (Colles)', 'Gãy xương thuyền cổ tay',
+    'Gãy xương đòn', 'Gãy xương bàn tay / ngón tay', 'Gãy xương bàn chân / ngón chân', 'Gãy xương sườn',
+  ],
+  dislocation: [
+    'Trật khớp vai ra trước (sau nắn)', 'Bán trật khớp vai sau đột quỵ', 'Trật khớp cùng–đòn (AC joint)',
+    'Trật khớp khuỷu (sau nắn)', 'Trật khớp gối (đánh giá mạch khoeo!)', 'Trật xương bánh chè',
+    'Trật khớp háng (sau nắn)', 'Trật khớp đốt ngón tay',
+  ],
+  wrist_hand_trauma: [
+    'Bong gân cổ tay', 'Chấn thương phức hợp sụn sợi tam giác (TFCC)',
+    'Bong gân dây chằng bên trụ ngón cái (Skier’s Thumb)', 'Bong gân / trật khớp liên đốt ngón tay',
+    'Ngón tay búa (Mallet Finger)', 'Cứng khớp bàn–ngón sau bó bột',
+    'Tổn thương thần kinh quay / trụ / giữa kèm theo',
+  ],
+  tendonitis: [
+    'Viêm gân gót (Achilles)', 'Viêm gân bánh chè', 'Viêm gân cơ tứ đầu đùi', 'Viêm gân cơ nhị đầu vai',
+    'Viêm gân chóp xoay', 'Viêm gân khuỷu tay ngoài / trong', 'Viêm bao gân De Quervain',
+    'Viêm gân gấp / duỗi cổ tay', 'Viêm gân cơ kheo / dải chậu chày', 'Viêm gân cơ mông nhỡ (GTPS)',
+    'Viêm cân gan chân', 'Viêm lồi cầu ngoài',
+  ],
+  tendon_muscle_tear: [
+    'Rách cơ đùi sau (Hamstrings)', 'Rách cơ bắp chân (bụng chân)', 'Rách cơ tứ đầu đùi',
+    'Rách cơ khép đùi (háng)', 'Rách cơ nhị đầu vai', 'Rách cơ thắt lưng', 'Rách cơ ngực lớn',
+    'Rách cơ bả vai / chóp xoay', 'Đụng dập / tụ máu cơ',
+    'Đứt / sau khâu gân Achilles', 'Đứt / sau khâu gân gập ngón tay', 'Đứt / sau khâu gân duỗi ngón tay',
+  ],
+  elbow_hand_syndrome: [
+    'Khuỷu tay quần vợt (Tennis Elbow)', 'Viêm lồi cầu trong (Golfer’s Elbow)', 'Trật khớp khuỷu (sau nắn)',
+    'Ngón tay cò súng (Trigger Finger)', 'Ngón tay búa (Mallet Finger)', 'Hội chứng De Quervain',
+    'Hội chứng ống cổ tay (CTS)', 'Hội chứng chèn ép thần kinh trụ (Cubital Tunnel)',
+    'Hội chứng khe quay (Radial Tunnel)', 'Co rút cân gan tay (Dupuytren)',
+    'Cứng khớp cổ tay – bàn tay sau bất động',
+  ],
+  ankle: [
+    'Bong gân cổ chân độ 1–2', 'Bong gân độ 3 (đứt ATFL/CFL)', 'Bong gân dây chằng ATFL',
+    'Bong gân cao (syndesmosis)', 'Trật khớp cổ chân (sau nắn)', 'Mất vững cổ chân mạn tính',
+    'Viêm cân gan chân', 'Hội chứng ống cổ chân (Tarsal Tunnel)', 'Đụng dập phần mềm bàn–cổ chân',
+    'Gãy bong chỗ bám dây chằng cổ chân', 'Đau xương vừng / bàn chân trước',
+  ],
+  soft_tissue: [
+    'Đụng dập phần mềm đùi / bắp chân', 'Căng giãn cơ độ 1–2', 'Tụ máu dưới da / trong cơ sau chấn thương',
+    'Vết thương phần mềm đã khâu / đang liền sẹo', 'Sẹo dính hạn chế vận động khớp', 'Đụng dập vùng ngực / thắt lưng',
+  ],
   stroke: ['Nhồi máu não – liệt nửa người trái', 'Nhồi máu não – liệt nửa người phải', 'Xuất huyết não – yếu ½ người trái', 'Xuất huyết não – yếu ½ người phải', 'Đột quỵ giai đoạn bán cấp', 'Đột quỵ giai đoạn mạn'],
   sci: ['Chấn thương tủy cổ (tứ chi)', 'Chấn thương tủy ngực (hai chân)', 'Tổn thương tủy không hoàn toàn', 'Ép tủy sau thoát vị / chấn thương'],
   lbp: ['Đau thắt lưng cấp', 'Đau thắt lưng mạn', 'Thoát vị đĩa đệm L4–L5', 'Thoát vị đĩa đệm L5–S1', 'Đau thần kinh tọa trái', 'Đau thần kinh tọa phải'],
@@ -776,21 +907,25 @@ const DX_SUGGESTIONS = {
 };
 
 const FRACTURE_SUGGESTIONS = {
-  site: ['Xương đùi', 'Cổ xương đùi', 'Mâm chày', 'Thân xương chày/mác', 'Cổ chân (mắt cá)', 'Xương bánh chè', 'Đầu trên cánh tay', 'Thân xương cánh tay', 'Đầu dưới xương quay (Colles)', 'Xương đòn'],
-  type: ['Gãy kín', 'Gãy hở', 'Ngang', 'Chéo', 'Xoắn', 'Mảnh rời / phức tạp', 'Phạm khớp', 'Không di lệch', 'Di lệch ít'],
+  site: ['Xương đùi', 'Cổ xương đùi', 'Liên mấu chuyển', 'Mâm chày', 'Thân xương chày/mác', 'Cổ chân (mắt cá)', 'Xương bánh chè', 'Xương chậu / ổ cối', 'Đốt sống', 'Đầu trên cánh tay', 'Thân xương cánh tay', 'Đầu dưới xương quay (Colles)', 'Xương thuyền cổ tay', 'Xương đòn', 'Xương bàn tay / bàn chân'],
+  type: ['Gãy kín', 'Gãy hở', 'Ngang', 'Chéo', 'Xoắn', 'Mảnh rời / phức tạp', 'Phạm khớp', 'Gãy bong chỗ bám', 'Không di lệch', 'Di lệch ít'],
   callus: ['Chưa có can (sớm)', 'Can mềm (đang liền)', 'Can cứng tốt', 'Chậm liền xương', 'Khớp giả / chưa liền'],
   time: ['Tuần 1–2', 'Tuần 3–4', 'Tuần 6', 'Tuần 8–12', '> 3 tháng'],
   fixation: ['Bó bột / nẹp bảo tồn', 'Nẹp vít (Plate & Screw)', 'Đinh nội tủy (IM Nail)', 'Xuyên kim K-wire', 'Cố định ngoài', 'Thay khớp bán/toàn phần'],
 };
 
 const PAIN_LOC_SUGGESTIONS = {
-  knee: ['Mặt trước gối', 'Khe khớp trong', 'Khe khớp ngoài', 'Vùng khoeo', 'Xung quanh xương bánh chè', 'Đau khi lên xuống cầu thang'],
-  shoulder: ['Mặt trước vai', 'Dưới mỏm cùng vai', 'Lan xuống cánh tay', 'Đau khi giơ tay qua đầu', 'Đau tăng ban đêm'],
+  knee: ['Mặt trước gối', 'Khe khớp trong', 'Khe khớp ngoài', 'Vùng khoeo', 'Xung quanh xương bánh chè', 'Mặt ngoài đùi/gối (ITBS)', 'Đau khi lên xuống cầu thang'],
+  hip: ['Vùng bẹn sâu', 'Mặt ngoài mấu chuyển lớn', 'Vùng mông', 'Lan xuống đùi trước', 'Đau khi đứng dậy / bước lên bậc'],
+  shoulder: ['Mặt trước vai', 'Dưới mỏm cùng vai', 'Khớp cùng–đòn (trên vai)', 'Lan xuống cánh tay', 'Đau khi giơ tay qua đầu', 'Đau tăng ban đêm'],
   fracture: ['Tại ổ gãy', 'Vùng sẹo mổ', 'Khớp lân cận khi tập ROM', 'Đau khi chịu lực'],
+  dislocation: ['Quanh bao khớp đã nắn', 'Đau khi gần cuối tầm vận động', 'Sợ trật / cảm giác lỏng khớp', 'Tê bì đầu chi (cần kiểm tra!)'],
+  wrist_hand_trauma: ['Hố lào giải phẫu (bờ quay)', 'Mỏm trâm trụ / bờ trụ cổ tay', 'Gốc ngón tay cái', 'Khớp liên đốt ngón tay', 'Đau khi nắm / vặn tay'],
   tendonitis: ['Điểm bám gân', 'Dọc thân gân', 'Đau khi khởi động', 'Đau tăng sau vận động'],
   tendon_muscle_tear: ['Bụng cơ tổn thương', 'Chỗ nối cơ–gân', 'Đau khi co cơ kháng lực', 'Đau khi kéo giãn'],
-  elbow_hand_syndrome: ['Lồi cầu ngoài khuỷu', 'Lồi cầu trong khuỷu', 'Gốc ngón lòng bàn tay', 'Mỏm trâm quay cổ tay', 'Tê ngón 1–3 lòng bàn tay'],
+  elbow_hand_syndrome: ['Lồi cầu ngoài khuỷu', 'Lồi cầu trong khuỷu', 'Mặt trong khuỷu / tê ngón 4–5', 'Gốc ngón lòng bàn tay', 'Mỏm trâm quay cổ tay', 'Tê ngón 1–3 lòng bàn tay'],
   ankle: ['Mắt cá ngoài', 'Mắt cá trong', 'Mặt trước cổ chân', 'Gân gót (Achilles)', 'Gan bàn chân / gót'],
+  soft_tissue: ['Vùng đụng dập / bầm tím', 'Tại khối tụ máu', 'Dọc vết thương / sẹo mổ', 'Căng tức khi kéo giãn cơ'],
   lbp: ['Vùng thắt lưng L4–L5', 'Vùng thắt lưng L5–S1', 'Lan mông / đùi sau trái', 'Lan mông / đùi sau phải', 'Đau lệch một bên thắt lưng'],
   neck: ['Vùng gáy – cổ', 'Vai – bả vai phải', 'Vai – bả vai trái', 'Tê lan cánh tay / bàn tay'],
   stroke: ['Vai bên liệt', 'Cổ tay / bàn tay liệt', 'Khớp háng / gối bên liệt'],
@@ -826,6 +961,7 @@ let state = loadState();
 let page = 'home';
 let ptFilter = 'all';
 let condId = 'knee';
+let condGroupFilter = 'all';
 let condTab = 'tests';
 let activeTestId = null;
 let testTab = 'run';
@@ -869,7 +1005,11 @@ function go(p, extra) {
   stopTimers();
   page = p;
   if (p === 'patients' && extra) ptFilter = extra;
-  if (p === 'conditions' && extra) { condId = extra; condTab = 'tests'; }
+  if (p === 'conditions' && extra) {
+    condId = extra;
+    if (condGroupFilter !== 'all' && getGroupIdOfCondition(extra) !== condGroupFilter) condGroupFilter = 'all';
+    if (!condTab) condTab = 'tests';
+  }
   if (p === 'test') {
     activeTestId = extra;
     testTab = 'run';
@@ -1266,14 +1406,24 @@ function viewConditions() {
   const tests = c.testIds.map(getTest).filter(Boolean);
   const ptChecks = (pt && state.examChecks[pt.id]) || {};
   const icf = (pt && state.icf && state.icf[pt.id]) || {};
+  const visibleConds = condGroupFilter === 'all'
+    ? CONDITIONS
+    : (CONDITION_GROUPS.find(g => g.id === condGroupFilter)?.condIds || []).map(getCondition);
+  const dxList = DX_SUGGESTIONS[c.id] || [];
 
   return `<div class="space-y-4">
     <div class="tab-strip flex gap-1.5 pb-1">
-      ${CONDITIONS.map(x => `<button onclick="condId='${x.id}'; render();" class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold ${condId===x.id?'phcn-chip-active':'phcn-chip'}">${x.short}</button>`).join('')}
+      <button onclick="condGroupFilter='all'; render();" class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold ${condGroupFilter==='all'?'phcn-chip-active':'phcn-chip'}">Tất cả (${CONDITIONS.length})</button>
+      ${CONDITION_GROUPS.map(g => `<button onclick="condGroupFilter='${g.id}'; var grp=CONDITION_GROUPS.find(function(x){return x.id==='${g.id}'}); if(grp && grp.condIds.indexOf(condId)===-1) condId=grp.condIds[0]; render();" class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold ${condGroupFilter===g.id?'phcn-chip-active':'phcn-chip'}">${esc(g.name)} (${g.condIds.length})</button>`).join('')}
+    </div>
+
+    <div class="tab-strip flex gap-1.5 pb-1">
+      ${visibleConds.map(x => `<button onclick="condId='${x.id}'; render();" class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold ${condId===x.id?'phcn-chip-active':'phcn-chip'}">${x.short}</button>`).join('')}
     </div>
 
     <div class="phcn-card p-4 space-y-2" style="background:var(--g-soft)">
       <div class="font-extrabold text-base">${c.name}</div>
+      ${dxList.length ? `<div class="flex flex-wrap gap-1 pt-0.5">${dxList.map(d => `<span class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-[var(--g-border)]" style="color:var(--g-text-2)">${esc(d)}</span>`).join('')}</div>` : ''}
       ${pt ? `<div class="text-xs font-semibold" style="color:var(--g-primary)">Đang gắn BN: ${esc(pt.name)} <button onclick="selectedPtId=''; render();" class="underline ml-1" style="color:var(--g-muted)">(bỏ gắn)</button></div>` : ''}
       <div class="flex flex-wrap gap-1.5 pt-1">
         <button onclick="condTab='tests'; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='tests'?'phcn-btn-primary':'phcn-btn-outline'}">Test (${tests.length})</button>

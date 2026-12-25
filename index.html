@@ -77,7 +77,7 @@
           <span class="block text-xs truncate" style="color:var(--g-muted)">Lượng giá • Nghiệm pháp • Bài tập</span>
         </span>
       </button>
-      <button id="due-pill" onclick="go('patients', 'due')" class="hidden text-xs px-2.5 py-1 rounded-full font-bold shrink-0 st-due"></button>
+      <button id="due-pill" onclick="openDueModal()" class="hidden text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 st-due shadow-sm active:scale-95 transition"></button>
     </header>
 
     <nav class="no-print tab-strip flex gap-1.5 py-2.5 border-b border-[var(--g-border)] mb-4" aria-label="Điều hướng">
@@ -88,6 +88,17 @@
     </nav>
 
     <main id="view"></main>
+  </div>
+
+  <!-- Due Retest Modal -->
+  <div id="due-modal" onclick="if(event.target===this) closeDueModal();" class="no-print fixed inset-0 z-50 hidden bg-black/50 p-3 flex items-end sm:items-center justify-center">
+    <div class="w-full max-w-lg bg-white border border-[var(--g-border)] rounded-2xl overflow-hidden shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0" style="background:#fffbeb;border-color:#fcd34d">
+        <strong id="due-modal-title" class="text-sm" style="color:#92400e">⏰ Bệnh nhân cần test lại</strong>
+        <button onclick="closeDueModal()" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-bold" style="color:#92400e">Đóng</button>
+      </div>
+      <div id="due-modal-body" class="p-3.5 overflow-y-auto space-y-2.5 text-xs"></div>
+    </div>
   </div>
 
   <!-- Report Modal -->
@@ -959,6 +970,7 @@ let homeSearch = '';
 let homeStatusPanel = '';
 let homeShowAllDue = false;
 let editingPtId = null;
+let showPtForm = false;
 let pfDraft = null;
 let logDraft = null;
 let swTimer = null, swMs = 0, swStart = 0;
@@ -1273,11 +1285,79 @@ function renderHomeSearchResults() {
   return `<div class="space-y-2">${hits.slice(0, 8).map(p => renderHomePatientCard(p, '')).join('')}</div>`;
 }
 
+function openDueModal() {
+  const modal = document.getElementById('due-modal');
+  if (!modal) return;
+  renderDueModalBody();
+  modal.classList.remove('hidden');
+}
+function closeDueModal() {
+  const modal = document.getElementById('due-modal');
+  if (modal) modal.classList.add('hidden');
+}
+function jumpDueTest(pid, tid) {
+  selectedPtId = pid;
+  closeDueModal();
+  go('test', tid);
+}
+function jumpDueWorkspace(pid, cid, tab) {
+  selectedPtId = pid;
+  condId = cid;
+  condTab = tab;
+  if (tab === 'logs') logDraft = null;
+  closeDueModal();
+  go('conditions', cid);
+}
+function renderDueModalBody() {
+  const due = getDuePatients();
+  const titleEl = document.getElementById('due-modal-title');
+  const bodyEl = document.getElementById('due-modal-body');
+  if (titleEl) titleEl.textContent = `⏰ Cần test lại (${due.length} bệnh nhân)`;
+  if (!bodyEl) return;
+  if (!due.length) {
+    bodyEl.innerHTML = `<div class="p-6 text-center rounded-xl" style="background:var(--g-bg);color:var(--g-muted)">🎉 Tuyệt vời! Không còn bệnh nhân nào đến hạn test lại.</div>`;
+    return;
+  }
+  bodyEl.innerHTML = due.map(p => {
+    const cond = getCondition(p.conditionId);
+    const tests = cond.testIds.map(getTest).filter(Boolean);
+    const dLeft = daysUntilStr(p.retestDate);
+    const dueLabel = dLeft === 0 ? 'Hôm nay' : dLeft < 0 ? `Quá hạn ${Math.abs(dLeft)} ngày` : (p.retestDate || 'Cần test lại');
+    return `<div class="p-3.5 rounded-xl border bg-white space-y-2.5" style="border-color:#fcd34d;background:#fffdf5">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm" style="color:var(--g-text)">${esc(p.name)}${p.age?` <span class="text-xs font-normal" style="color:var(--g-muted)">(${p.age}t)</span>`:''}</div>
+          <div class="text-xs mt-0.5" style="color:var(--g-text-2)">${esc(p.conditionText || p.dx || cond.name)}${p.department?` • Khoa ${esc(p.department)}`:''}</div>
+          <div class="text-[11px] font-bold mt-0.5" style="color:#b45309">Hẹn: ${esc(p.retestDate||'—')} (${dueLabel})</div>
+        </div>
+      </div>
+      <div class="space-y-1">
+        <div class="text-[11px] font-bold" style="color:var(--g-muted)">Chạm vào bài test để làm ngay:</div>
+        <div class="flex flex-wrap gap-1.5">
+          ${tests.map(t => `<button type="button" onclick="jumpDueTest('${p.id}','${t.id}')" class="px-3 py-1.5 rounded-lg phcn-btn-primary text-xs font-bold">${esc(t.abbr)}</button>`).join('')}
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1.5 pt-1 border-t border-amber-200/70">
+        <button type="button" onclick="jumpDueWorkspace('${p.id}','${cond.id}','icf')" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">1. ICF</button>
+        <button type="button" onclick="jumpDueWorkspace('${p.id}','${cond.id}','goals')" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">3. Mục tiêu</button>
+        <button type="button" onclick="jumpDueWorkspace('${p.id}','${cond.id}','logs')" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-bold">Nhật ký</button>
+        <button type="button" onclick="postponeRetest('${p.id}', 7)" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +7 ngày</button>
+        <button type="button" onclick="postponeRetest('${p.id}', 14)" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +14 ngày</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
 function postponeRetest(pid, days) {
   const newDate = addDaysStr(days);
   state.patients = state.patients.map(p => p.id === pid ? { ...p, status: 'tested', retestDate: newDate } : p);
   saveState();
   toast(`Đã dời lịch test lại +${days} ngày (${newDate}).`);
+  const modal = document.getElementById('due-modal');
+  if (modal && !modal.classList.contains('hidden')) {
+    renderDueModalBody();
+    if (!getDuePatients().length) setTimeout(closeDueModal, 700);
+  }
   render();
 }
 
@@ -1469,17 +1549,21 @@ function viewPatients() {
   const dxChips = DX_SUGGESTIONS[dxSugCid] || [];
   const showFxBox = pfDraft.conditionId === 'fracture' || pfDraft.showFx;
   const hasAnyDept = state.patients.some(p => (p.department || '').trim());
+  const formOpen = Boolean(editPt) || showPtForm || state.patients.length === 0;
 
   return `<div class="space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h1 class="text-lg font-extrabold">Quản lý Bệnh nhân</h1>
-      <button onclick="loadDemo()" class="px-3 py-2 rounded-xl phcn-btn-soft text-xs font-bold">Nạp dữ liệu mẫu giả lập</button>
+      <h1 class="text-lg font-extrabold">Bệnh nhân (${state.patients.length})</h1>
+      <div class="flex flex-wrap gap-1.5">
+        ${!state.patients.length ? `<button onclick="loadDemo()" class="px-3 py-2 rounded-xl phcn-btn-soft text-xs font-bold">Dữ liệu mẫu</button>` : ''}
+        <button onclick="editingPtId=null; pfDraft=null; showPtForm=${formOpen && !editPt ? 'false' : 'true'}; render();" class="px-3 py-2 rounded-xl phcn-btn-primary text-xs font-bold">${formOpen && !editPt ? 'Đóng form' : '+ Thêm bệnh nhân'}</button>
+      </div>
     </div>
 
-    <div class="phcn-card p-4 space-y-2.5 text-xs">
+    ${formOpen ? `<div class="phcn-card p-4 space-y-2.5 text-xs">
       <div class="flex items-center justify-between">
         <div class="font-bold text-sm">${editPt ? 'Cập nhật bệnh nhân' : 'Thêm bệnh nhân mới'}</div>
-        ${editPt ? `<button onclick="editingPtId=null; pfDraft=null; render();" class="text-xs underline" style="color:var(--g-muted)">Hủy</button>` : ''}
+        ${(editPt || state.patients.length > 0) ? `<button onclick="editingPtId=null; showPtForm=false; pfDraft=null; render();" class="text-xs underline" style="color:var(--g-muted)">${editPt?'Hủy':'Đóng'}</button>` : ''}
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <label class="block font-semibold">Họ tên / Định danh *<input id="pf-name" value="${esc(pfDraft.name)}" oninput="pfDraft.name=this.value" placeholder="VD: Nguyễn Văn A" class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
@@ -1568,7 +1652,7 @@ function viewPatients() {
         </div>`}
       </div>
       <button onclick="savePatient()" class="w-full tap rounded-xl phcn-btn-primary text-sm font-bold">${editPt ? 'Lưu cập nhật' : 'Lưu bệnh nhân'}</button>
-    </div>
+    </div>` : ''}
 
     <div class="space-y-1.5">
       <div class="tab-strip flex gap-1.5 pb-1">
@@ -2351,6 +2435,7 @@ function savePatient() {
   if (editingPtId) { state.patients = state.patients.map(p => p.id===editingPtId ? obj : p); editingPtId=null; toast('Đã cập nhật!'); }
   else { state.patients.unshift(obj); toast('Đã thêm bệnh nhân!'); }
   pfDraft = null;
+  showPtForm = false;
   selectedPtId = obj.id;
   saveState(); render();
 }

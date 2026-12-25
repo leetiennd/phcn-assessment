@@ -50,7 +50,8 @@
     .phcn-btn-primary:hover { background: var(--g-primary-hover); }
     .phcn-btn-soft { background: var(--g-soft); color: var(--g-primary); border: 1px solid var(--g-border); }
     .phcn-btn-outline { background: #ffffff; color: var(--g-text); border: 1px solid var(--g-border); }
-    .phcn-input { background: #ffffff; color: var(--g-text); border: 1px solid var(--g-border-strong); border-radius: 10px; outline: none; }
+    .phcn-input { background: #ffffff; color: var(--g-text); border: 1px solid var(--g-border-strong); border-radius: 10px; outline: none; max-width: 100%; }
+    input[type="date"].phcn-input { min-width: 0; width: 100%; -webkit-appearance: none; appearance: none; display: block; }
     .phcn-input:focus { border-color: var(--g-primary); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
     .phcn-chip { background: #ffffff; color: var(--g-text-2); border: 1px solid var(--g-border); }
     .phcn-chip-active { background: var(--g-primary); color: #ffffff; border: 1px solid var(--g-primary); }
@@ -3269,9 +3270,6 @@ function viewTest() {
         </label>
         <input placeholder="Người đánh giá (KTV)..." value="${esc(evaluator)}" oninput="evaluator=this.value; state.evaluator=this.value; saveState();" class="phcn-input w-full tap px-2.5" />
         <textarea placeholder="Ghi chú lâm sàng..." oninput="notes=this.value" rows="2" class="phcn-input w-full p-2.5">${esc(notes)}</textarea>
-        <div class="flex flex-wrap gap-1">
-          ${NOTE_SUGGESTIONS.map(s => `<button type="button" onclick="appendNoteSuggestion('${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
-        </div>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="saveRecord()" class="tap rounded-xl phcn-btn-primary font-bold">Lưu kết quả</button>
           <button onclick="openPreviewReport()" class="tap rounded-xl phcn-btn-soft font-bold">Phiếu PDF / In</button>

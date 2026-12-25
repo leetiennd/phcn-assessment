@@ -1191,7 +1191,8 @@ function normalizeStateShape(d) {
     customDepartments: [],
     customMmt: [],
     therapists: [],
-    deleted: { patients: {}, records: {}, logs: {} },
+    therapistAddedAt: {},
+    deleted: { patients: {}, records: {}, logs: {}, therapists: {} },
     evaluator: '',
   };
   const merged = { ...base, ...(d || {}) };
@@ -1204,11 +1205,13 @@ function normalizeStateShape(d) {
   merged.customDepartments = Array.isArray(merged.customDepartments) ? merged.customDepartments : [];
   merged.customMmt = Array.isArray(merged.customMmt) ? merged.customMmt : [];
   merged.therapists = Array.isArray(merged.therapists) ? merged.therapists : [];
+  merged.therapistAddedAt = merged.therapistAddedAt && typeof merged.therapistAddedAt === 'object' ? merged.therapistAddedAt : {};
   const del = merged.deleted && typeof merged.deleted === 'object' ? merged.deleted : {};
   merged.deleted = {
     patients: del.patients && typeof del.patients === 'object' ? del.patients : {},
     records: del.records && typeof del.records === 'object' ? del.records : {},
     logs: del.logs && typeof del.logs === 'object' ? del.logs : {},
+    therapists: del.therapists && typeof del.therapists === 'object' ? del.therapists : {},
   };
   return merged;
 }
@@ -1237,6 +1240,11 @@ function getAllDepartments() {
   });
   return out;
 }
+function isTherapistDeleted(k) {
+  const delTs = Number(state.deleted?.therapists?.[k] || 0);
+  const addTs = Number(state.therapistAddedAt?.[k] || 0);
+  return delTs > addTs;
+}
 function getAllTherapists() {
   const saved = Array.isArray(state.therapists) ? state.therapists : [];
   const fromPts = (state.patients || []).map(p => (p.assignedTherapist || '').trim()).filter(Boolean);
@@ -1251,18 +1259,44 @@ function getAllTherapists() {
   [...saved, curEval, ...fromPts, ...fromLogs, ...fromRecs].forEach(name => {
     const clean = (name || '').trim();
     const k = norm(clean);
-    if (clean && !seen.has(k)) { seen.add(k); out.push(clean); }
+    if (clean && !seen.has(k) && !isTherapistDeleted(k)) { seen.add(k); out.push(clean); }
   });
   return out;
 }
 function addTherapistName(rawName) {
   const clean = (rawName || '').trim();
   if (!clean) return false;
+  const k = norm(clean);
   state.therapists = Array.isArray(state.therapists) ? state.therapists : [];
-  if (!state.therapists.some(t => norm(t) === norm(clean))) {
+  state.therapistAddedAt = state.therapistAddedAt || {};
+  state.therapistAddedAt[k] = Date.now();
+  if (!state.therapists.some(t => norm(t) === k)) {
     state.therapists.push(clean);
   }
   return true;
+}
+function deleteTherapistName(rawName) {
+  const clean = (rawName || '').trim();
+  if (!clean) return;
+  if (!confirm(`Xóa tên KTV "${clean}" khỏi danh sách?`)) return;
+  const k = norm(clean);
+  const now = Date.now();
+  state.therapists = (state.therapists || []).filter(t => norm(t) !== k);
+  state.deleted = state.deleted || { patients: {}, records: {}, logs: {}, therapists: {} };
+  state.deleted.therapists = state.deleted.therapists || {};
+  state.deleted.therapists[k] = now;
+  state.patients = (state.patients || []).map(p =>
+    p.assignedTherapist && norm(p.assignedTherapist) === k
+      ? { ...p, assignedTherapist: undefined, updatedAt: now }
+      : p
+  );
+  if (norm(dailyActiveTherapist) === k) dailyActiveTherapist = '';
+  if (dailyTherapistFilter !== 'all' && dailyTherapistFilter !== '__none__' && norm(dailyTherapistFilter) === k) dailyTherapistFilter = 'all';
+  if (norm(evaluator) === k) { evaluator = ''; state.evaluator = ''; }
+  if (pfDraft && norm(pfDraft.assignedTherapist || '') === k) pfDraft.assignedTherapist = '';
+  saveState();
+  toast(`Đã xóa KTV "${clean}".`);
+  render();
 }
 function getPatientDayLog(pid, dateStr) {
   const arr = (state.dailyLogs && state.dailyLogs[pid]) || [];
@@ -1360,12 +1394,16 @@ function mergeStringList(a, b) {
 function smartMergeState(localRaw, remoteRaw) {
   const L = normalizeStateShape(localRaw);
   const R = normalizeStateShape(remoteRaw);
-  const del = { patients: {}, records: {}, logs: {} };
-  ['patients', 'records', 'logs'].forEach(k => {
+  const del = { patients: {}, records: {}, logs: {}, therapists: {} };
+  ['patients', 'records', 'logs', 'therapists'].forEach(k => {
     const allKeys = new Set([...Object.keys(L.deleted[k] || {}), ...Object.keys(R.deleted[k] || {})]);
     allKeys.forEach(id => {
       del[k][id] = Math.max(Number(L.deleted[k]?.[id] || 0), Number(R.deleted[k]?.[id] || 0));
     });
+  });
+  const therapistAddedAt = {};
+  new Set([...Object.keys(L.therapistAddedAt || {}), ...Object.keys(R.therapistAddedAt || {})]).forEach(k => {
+    therapistAddedAt[k] = Math.max(Number(L.therapistAddedAt?.[k] || 0), Number(R.therapistAddedAt?.[k] || 0));
   });
 
   // Merge patients by id
@@ -1441,7 +1479,10 @@ function smartMergeState(localRaw, remoteRaw) {
 
   // Merge custom lists
   const customDepartments = mergeStringList(L.customDepartments, R.customDepartments);
-  const therapists = mergeStringList(L.therapists, R.therapists);
+  const therapists = mergeStringList(L.therapists, R.therapists).filter(t => {
+    const k = norm(t);
+    return Number(del.therapists[k] || 0) <= Number(therapistAddedAt[k] || 0);
+  });
   const mmtMap = new Map();
   [...R.customMmt, ...L.customMmt].forEach(m => { if (Array.isArray(m) && m[0]) mmtMap.set(m[0], m); });
   const customMmt = Array.from(mmtMap.values());
@@ -1459,6 +1500,7 @@ function smartMergeState(localRaw, remoteRaw) {
     customDepartments,
     customMmt,
     therapists,
+    therapistAddedAt,
     deleted: del,
     evaluator: L.evaluator || R.evaluator || '',
   };
@@ -2328,11 +2370,11 @@ function confirmAddDailyTherapist() {
   dailyActiveTherapist = raw;
   evaluator = raw;
   state.evaluator = raw;
-  dailyAddingTherapist = false;
   dailyNewTherapist = '';
   saveState();
   toast(`Đã thêm "${raw}" vào danh sách KTV!`);
   render();
+  setTimeout(() => { const el = document.getElementById('daily-new-ktv'); if (el) el.focus(); }, 20);
 }
 function ensureDailyLogForEdit(pid) {
   const dateStr = dailyDate || todayStr();
@@ -2577,14 +2619,28 @@ function viewDaily() {
           <select onchange="setDailyActiveTherapist(this.value)" class="phcn-input h-10 px-2.5 text-xs font-bold flex-1 min-w-[150px]">
             <option value="" ${!dailyActiveTherapist ? 'selected' : ''}>— Chọn tên KTV của bạn —</option>
             ${therapists.map(k => `<option value="${esc(k)}" ${dailyActiveTherapist === k ? 'selected' : ''}>${esc(k)}</option>`).join('')}
-            <option value="__add__">+ Thêm KTV mới...</option>
+            <option value="__add__">+ Thêm / Quản lý KTV...</option>
           </select>
-          <button type="button" onclick="dailyAddingTherapist=!dailyAddingTherapist; render(); setTimeout(function(){var el=document.getElementById('daily-new-ktv'); if(el) el.focus();},20);" class="px-3 h-10 rounded-xl bg-white border border-[var(--g-border-strong)] text-xs font-bold shrink-0" style="color:var(--g-primary)">+ Thêm KTV</button>
+          <button type="button" onclick="dailyAddingTherapist=!dailyAddingTherapist; render(); if(dailyAddingTherapist) setTimeout(function(){var el=document.getElementById('daily-new-ktv'); if(el) el.focus();},20);" class="px-3 h-10 rounded-xl text-xs font-bold shrink-0 ${dailyAddingTherapist?'phcn-btn-primary':'bg-white border border-[var(--g-border-strong)]'}" style="${dailyAddingTherapist?'':'color:var(--g-primary)'}">${dailyAddingTherapist ? 'Đóng QL KTV ▲' : '+ Thêm / Xóa KTV'}</button>
         </div>
-        ${dailyAddingTherapist ? `<div class="flex gap-1.5 items-center">
-          <input id="daily-new-ktv" value="${esc(dailyNewTherapist)}" oninput="dailyNewTherapist=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddDailyTherapist();}" placeholder="Nhập tên KTV / BS / người tập (VD: KTV An, KTV Lan...)" class="phcn-input flex-1 min-w-0 h-10 px-3 text-xs" />
-          <button type="button" onclick="confirmAddDailyTherapist()" class="px-3 h-10 rounded-xl phcn-btn-primary text-xs font-bold shrink-0">Lưu</button>
-          <button type="button" onclick="dailyAddingTherapist=false; dailyNewTherapist=''; render();" class="px-2.5 h-10 rounded-xl phcn-btn-outline text-xs shrink-0">Hủy</button>
+        ${dailyAddingTherapist ? `<div class="p-2.5 rounded-xl bg-white border border-[var(--g-border)] space-y-2.5">
+          <div class="flex gap-1.5 items-center">
+            <input id="daily-new-ktv" value="${esc(dailyNewTherapist)}" oninput="dailyNewTherapist=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddDailyTherapist();}" placeholder="Nhập tên KTV mới (VD: KTV An, KTV Lan...)" class="phcn-input flex-1 min-w-0 h-10 px-3 text-xs" />
+            <button type="button" onclick="confirmAddDailyTherapist()" class="px-3.5 h-10 rounded-xl phcn-btn-primary text-xs font-bold shrink-0">+ Thêm</button>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold" style="color:var(--g-muted)">Danh sách KTV hiện có (${therapists.length}) — chạm tên để chọn, bấm ✕ để xóa:</div>
+            ${therapists.length ? `<div class="flex flex-wrap gap-1.5">
+              ${therapists.map(k => {
+                const isAct = dailyActiveTherapist === k;
+                const safeK = esc(k).replace(/'/g, "\\'");
+                return `<span class="inline-flex items-center rounded-full border text-xs font-semibold overflow-hidden" style="background:${isAct?'var(--g-primary)':'var(--g-bg)'};border-color:${isAct?'var(--g-primary)':'var(--g-border-strong)'};color:${isAct?'#ffffff':'var(--g-text)'}">
+                  <button type="button" onclick="setDailyActiveTherapist('${safeK}')" class="px-2.5 py-1.5 font-bold">${esc(k)}</button>
+                  <button type="button" onclick="deleteTherapistName('${safeK}')" title="Xóa ${esc(k)}" class="px-2 py-1.5 font-extrabold border-l" style="border-color:${isAct?'rgba(255,255,255,0.3)':'var(--g-border)'};color:${isAct?'#fecaca':'#b91c1c'}">✕</button>
+                </span>`;
+              }).join('')}
+            </div>` : `<div class="text-[11px]" style="color:var(--g-muted)">Chưa có tên KTV nào. Nhập tên ở ô trên rồi bấm <strong>+ Thêm</strong>.</div>`}
+          </div>
         </div>` : ''}
       </div>
 
@@ -2785,10 +2841,21 @@ function viewPatients() {
             <button type="button" onclick="pfDraft.addingDept=false; pfDraft.newDept=''; render();" class="px-2.5 tap rounded-xl phcn-btn-outline text-xs font-semibold shrink-0">Hủy</button>
           </div>` : ''}
         </div>
-        <div class="space-y-1">
-          <label class="block font-semibold">KTV / Người tập phụ trách<input id="pf-therapist" value="${esc(pfDraft.assignedTherapist||'')}" oninput="pfDraft.assignedTherapist=this.value" placeholder="VD: KTV An (tùy chọn)" class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
+        <div class="space-y-1.5">
+          <label class="block font-semibold">KTV / Người tập phụ trách</label>
+          <div class="flex gap-1.5 items-center">
+            <input id="pf-therapist" value="${esc(pfDraft.assignedTherapist||'')}" oninput="pfDraft.assignedTherapist=this.value" placeholder="Nhập hoặc chọn tên KTV..." class="phcn-input flex-1 min-w-0 tap px-3 text-sm font-normal" />
+            <button type="button" onclick="var v=(pfDraft.assignedTherapist||'').trim(); if(!v){toast('Nhập tên KTV trước.');}else{addTherapistName(v); saveState(); toast('Đã thêm KTV &quot;'+v+'&quot; vào danh sách!'); render();}" class="px-3 tap rounded-xl phcn-btn-soft text-xs font-bold shrink-0">+ Lưu KTV</button>
+          </div>
           ${therapists.length ? `<div class="flex flex-wrap gap-1">
-            ${therapists.slice(0, 6).map(k => `<button type="button" onclick="pfDraft.assignedTherapist='${esc(k).replace(/'/g,"\\'")}'; render();" class="px-2 py-0.5 rounded-full text-[11px] phcn-btn-soft font-semibold">${esc(k)}</button>`).join('')}
+            ${therapists.map(k => {
+              const safeK = esc(k).replace(/'/g, "\\'");
+              const sel = pfDraft.assignedTherapist === k;
+              return `<span class="inline-flex items-center rounded-full border text-[11px] font-semibold overflow-hidden" style="background:${sel?'var(--g-primary)':'var(--g-soft)'};border-color:${sel?'var(--g-primary)':'var(--g-border)'};color:${sel?'#ffffff':'var(--g-primary)'}">
+                <button type="button" onclick="pfDraft.assignedTherapist='${safeK}'; render();" class="px-2 py-0.5 font-semibold">${esc(k)}</button>
+                <button type="button" onclick="deleteTherapistName('${safeK}')" title="Xóa ${esc(k)}" class="px-1.5 py-0.5 font-bold border-l" style="border-color:${sel?'rgba(255,255,255,0.3)':'var(--g-border)'};color:${sel?'#fecaca':'#b91c1c'}">✕</button>
+              </span>`;
+            }).join('')}
           </div>` : ''}
         </div>
         <label class="block font-semibold">1. Loại bệnh / Chuyên khoa<select id="pf-group" onchange="onFormGroupChange(this.value)" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">

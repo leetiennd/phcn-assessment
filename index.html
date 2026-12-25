@@ -121,7 +121,6 @@
 <script>
 const STATUS_META = {
   new: { label: 'Mới vào', cls: 'st-new' },
-  tested: { label: 'Đã test', cls: 'st-tested' },
   due: { label: 'Đến lúc test lại', cls: 'st-due' },
   discharged: { label: 'Đã ra viện', cls: 'st-discharged' },
 };
@@ -176,20 +175,46 @@ const MMT_OPTS = [
   ['5', 'Bình thường, kháng tối đa.'],
 ];
 const MMT_MUSCLES = [
-  ['sh_flex', 'Chi trên', 'Gập vai'],
-  ['sh_abd', 'Chi trên', 'Dạng vai'],
-  ['el_flex', 'Chi trên', 'Gập khuỷu (C5–C6)'],
-  ['el_ext', 'Chi trên', 'Duỗi khuỷu (C7)'],
-  ['wr_ext', 'Chi trên', 'Duỗi cổ tay (C6)'],
-  ['fg_flex', 'Chi trên', 'Gập ngón tay (C8)'],
-  ['hip_flex', 'Chi dưới', 'Gập háng (L2)'],
-  ['hip_ext', 'Chi dưới', 'Duỗi háng'],
-  ['hip_abd', 'Chi dưới', 'Dạng háng'],
-  ['kn_ext', 'Chi dưới', 'Duỗi gối (L3)'],
-  ['kn_flex', 'Chi dưới', 'Gập gối'],
-  ['ak_df', 'Chi dưới', 'Gập lưng cổ chân (L4)'],
-  ['hl_ext', 'Chi dưới', 'Duỗi ngón cái (L5)'],
-  ['ak_pf', 'Chi dưới', 'Gập lòng cổ chân (S1)'],
+  // Vai
+  ['sh_flex', 'Vai', 'Gập vai', 'shoulder'],
+  ['sh_ext', 'Vai', 'Duỗi vai', 'shoulder'],
+  ['sh_abd', 'Vai', 'Dạng vai', 'shoulder'],
+  ['sh_add', 'Vai', 'Khép vai', 'shoulder'],
+  ['sh_er', 'Vai', 'Xoay ngoài vai', 'shoulder'],
+  ['sh_ir', 'Vai', 'Xoay trong vai', 'shoulder'],
+  // Khuỷu & Cẳng tay
+  ['el_flex', 'Khuỷu', 'Gập khuỷu (C5–C6)', 'elbow'],
+  ['el_ext', 'Khuỷu', 'Duỗi khuỷu (C7)', 'elbow'],
+  ['fo_pro', 'Cẳng tay', 'Sấp cẳng tay', 'elbow'],
+  ['fo_sup', 'Cẳng tay', 'Ngửa cẳng tay', 'elbow'],
+  // Cổ tay & Bàn tay
+  ['wr_flex', 'Cổ tay', 'Gập cổ tay', 'wrist'],
+  ['wr_ext', 'Cổ tay', 'Duỗi cổ tay (C6)', 'wrist'],
+  ['fg_flex', 'Bàn tay', 'Gập ngón tay (C8)', 'wrist'],
+  ['fg_ext', 'Bàn tay', 'Duỗi ngón tay', 'wrist'],
+  ['th_opp', 'Bàn tay', 'Đối chiếu ngón cái', 'wrist'],
+  // Háng
+  ['hip_flex', 'Háng', 'Gập háng (L2)', 'hip'],
+  ['hip_ext', 'Háng', 'Duỗi háng', 'hip'],
+  ['hip_abd', 'Háng', 'Dạng háng (mông nhỡ)', 'hip'],
+  ['hip_add', 'Háng', 'Khép háng', 'hip'],
+  ['hip_er', 'Háng', 'Xoay ngoài háng', 'hip'],
+  ['hip_ir', 'Háng', 'Xoay trong háng', 'hip'],
+  // Gối
+  ['kn_ext', 'Gối', 'Duỗi gối / Tứ đầu (L3)', 'knee'],
+  ['kn_flex', 'Gối', 'Gập gối / Hamstrings', 'knee'],
+  // Cổ chân & Bàn chân
+  ['ak_df', 'Cổ chân', 'Gập lưng cổ chân (L4)', 'ankle'],
+  ['ak_pf', 'Cổ chân', 'Gập lòng cổ chân (S1)', 'ankle'],
+  ['ak_inv', 'Cổ chân', 'Nghiêng trong cổ chân', 'ankle'],
+  ['ak_ev', 'Cổ chân', 'Nghiêng ngoài cổ chân (mác)', 'ankle'],
+  ['hl_ext', 'Bàn chân', 'Duỗi ngón cái (L5)', 'ankle'],
+  // Cột sống cổ & thắt lưng
+  ['nk_flex', 'Cổ', 'Gập cổ', 'cervical'],
+  ['nk_ext', 'Cổ', 'Duỗi cổ', 'cervical'],
+  ['nk_rot', 'Cổ', 'Xoay / nghiêng cổ', 'cervical'],
+  ['tr_flex', 'Thân mình', 'Gập thân / Cơ bụng', 'lumbar'],
+  ['tr_ext', 'Thân mình', 'Duỗi lưng / Cơ dựng sống', 'lumbar'],
 ];
 
 // ROM nhóm theo TỪNG KHỚP (để chỉ hiển thị khớp chấn thương + khớp lân cận, có nút + Thêm khớp)
@@ -324,16 +349,6 @@ const TESTS = [
     equip: 'Thước đo góc chuẩn (goniometer).',
     steps: 'Đo AROM trước, PROM sau (nếu an toàn). Bấm “+ Thêm khớp” để mở thêm khớp khi cần.',
     refs: 'Norkin CC, White DJ. Measurement of Joint Motion (5th ed., 2016).',
-  },
-  {
-    id: 'brunnstrom', abbr: 'Brunnstrom', nameVi: 'Giai đoạn Phục hồi Vận động Brunnstrom', nameEn: 'Brunnstrom Stages of Stroke Recovery',
-    kind: 'brunnstrom', max: 6, min: 1, unit: 'giai đoạn', higherBetter: true,
-    version: 'Brunnstrom (1966) – Giai đoạn I–VI (Tay / Bàn tay / Chân)',
-    purpose: 'Đánh giá giai đoạn hồi phục vận động đặc trưng sau đột quỵ riêng cho Chi trên (vai–khuỷu), Bàn tay và Chi dưới.',
-    contra: 'Không có.',
-    equip: 'Quan sát vận động chủ động và phản xạ/đồng vận.',
-    steps: 'Chọn giai đoạn 1–6 riêng cho Chi trên, Bàn tay và Chi dưới bên liệt (không cộng dồn).',
-    refs: 'Brunnstrom S. Motor testing procedures in hemiplegia. Phys Ther. 1966;46(4):357–375.',
   },
   {
     id: 'mas_cs', abbr: 'MAS-CS', nameVi: 'Thang Chức năng Vận động MAS (Motor Assessment Scale)', nameEn: 'Motor Assessment Scale – Carr & Shepherd',
@@ -525,7 +540,7 @@ const CONDITIONS = [
   {
     id: 'stroke', name: 'Đột quỵ / Liệt nửa người', short: 'Đột quỵ',
     defaultRomJoints: ['shoulder', 'elbow', 'wrist', 'hip', 'knee', 'ankle'],
-    testIds: ['mas_cs', 'mas', 'brunnstrom', 'bbs', 'bi', 'fac', 'mmt', 'pain', 'rom'],
+    testIds: ['mas_cs', 'mas', 'bbs', 'bi', 'fac', 'mmt', 'pain', 'rom'],
     clinicalTests: [
       { id: 'barre', name: 'Nghiệm pháp Barre (tay / chân)', how: 'Giơ 2 tay 90° nhắm mắt hoặc nâng 2 chân 90°.', pos: 'Bên liệt rơi sớm hơn bên lành.' },
       { id: 'ftn', name: 'Ngón tay – Mũi (điều hợp)', how: 'Chạm ngón trỏ mũi rồi chạm ngón người khám.', pos: 'Rối tầm / run chủ đích.' },
@@ -899,47 +914,121 @@ const DX_SUGGESTIONS = {
 };
 
 const FRACTURE_SUGGESTIONS = {
-  site: ['Xương đùi', 'Cổ xương đùi', 'Liên mấu chuyển', 'Mâm chày', 'Thân xương chày/mác', 'Cổ chân (mắt cá)', 'Xương bánh chè', 'Xương chậu / ổ cối', 'Đốt sống', 'Đầu trên cánh tay', 'Thân xương cánh tay', 'Đầu dưới xương quay (Colles)', 'Xương thuyền cổ tay', 'Xương đòn', 'Xương bàn tay / bàn chân'],
-  type: ['Gãy kín', 'Gãy hở', 'Ngang', 'Chéo', 'Xoắn', 'Mảnh rời / phức tạp', 'Phạm khớp', 'Gãy bong chỗ bám', 'Không di lệch', 'Di lệch ít'],
-  callus: ['Chưa có can (sớm)', 'Can mềm (đang liền)', 'Can cứng tốt', 'Chậm liền xương', 'Khớp giả / chưa liền'],
-  time: ['Tuần 1–2', 'Tuần 3–4', 'Tuần 6', 'Tuần 8–12', '> 3 tháng'],
-  fixation: ['Bó bột / nẹp bảo tồn', 'Nẹp vít (Plate & Screw)', 'Đinh nội tủy (IM Nail)', 'Xuyên kim K-wire', 'Cố định ngoài', 'Thay khớp bán/toàn phần'],
+  site: ['Xương đùi', 'Cổ xương đùi', 'Liên mấu chuyển', 'Lồi cầu đùi', 'Mâm chày', 'Thân xương chày/mác', 'Cổ chân (mắt cá ngoài/trong)', 'Xương gót / sên', 'Xương bánh chè', 'Xương chậu / ổ cối', 'Đốt sống ngực / thắt lưng', 'Đầu trên cánh tay', 'Thân xương cánh tay', 'Đầu dưới / lồi cầu cánh tay', 'Cẳng tay (quay–trụ)', 'Đầu dưới xương quay (Colles)', 'Xương thuyền cổ tay', 'Xương đòn', 'Xương bàn tay / ngón tay', 'Xương bàn chân / ngón chân', 'Xương sườn'],
+  type: ['Gãy kín', 'Gãy hở độ I–II', 'Gãy hở độ III', 'Ngang', 'Chéo', 'Xoắn', 'Mảnh rời / phức tạp', 'Phạm khớp', 'Gãy bong chỗ bám', 'Gãy lún / xẹp', 'Không di lệch', 'Di lệch ít', 'Di lệch nhiều'],
+  callus: ['Chưa có can (sớm)', 'Can mềm (đang liền)', 'Can cứng một phần', 'Can cứng tốt', 'Chậm liền xương', 'Khớp giả / chưa liền'],
+  time: ['Tuần 1–2', 'Tuần 3–4', 'Tuần 5–6', 'Tuần 8–12', '3–6 tháng', '> 6 tháng'],
+  fixation: ['Bó bột / nẹp bảo tồn', 'Đai treo / áo nẹp', 'Nẹp vít (Plate & Screw)', 'Đinh nội tủy (IM Nail)', 'Xuyên kim K-wire', 'Khâu néo ép (Tension band)', 'Cố định ngoài', 'Thay khớp bán phần', 'Thay khớp toàn phần'],
 };
 
 const PAIN_LOC_SUGGESTIONS = {
-  knee: ['Mặt trước gối', 'Khe khớp trong', 'Khe khớp ngoài', 'Vùng khoeo', 'Xung quanh xương bánh chè', 'Mặt ngoài đùi/gối (ITBS)', 'Đau khi lên xuống cầu thang'],
-  hip: ['Vùng bẹn sâu', 'Mặt ngoài mấu chuyển lớn', 'Vùng mông', 'Lan xuống đùi trước', 'Đau khi đứng dậy / bước lên bậc'],
-  shoulder: ['Mặt trước vai', 'Dưới mỏm cùng vai', 'Khớp cùng–đòn (trên vai)', 'Lan xuống cánh tay', 'Đau khi giơ tay qua đầu', 'Đau tăng ban đêm'],
-  fracture: ['Tại ổ gãy', 'Vùng sẹo mổ', 'Khớp lân cận khi tập ROM', 'Đau khi chịu lực'],
-  dislocation: ['Quanh bao khớp đã nắn', 'Đau khi gần cuối tầm vận động', 'Sợ trật / cảm giác lỏng khớp', 'Tê bì đầu chi (cần kiểm tra!)'],
-  wrist_hand_trauma: ['Hố lào giải phẫu (bờ quay)', 'Mỏm trâm trụ / bờ trụ cổ tay', 'Gốc ngón tay cái', 'Khớp liên đốt ngón tay', 'Đau khi nắm / vặn tay'],
-  tendonitis: ['Điểm bám gân', 'Dọc thân gân', 'Đau khi khởi động', 'Đau tăng sau vận động'],
-  tendon_muscle_tear: ['Bụng cơ tổn thương', 'Chỗ nối cơ–gân', 'Đau khi co cơ kháng lực', 'Đau khi kéo giãn'],
-  elbow_hand_syndrome: ['Lồi cầu ngoài khuỷu', 'Lồi cầu trong khuỷu', 'Mặt trong khuỷu / tê ngón 4–5', 'Gốc ngón lòng bàn tay', 'Mỏm trâm quay cổ tay', 'Tê ngón 1–3 lòng bàn tay'],
-  ankle: ['Mắt cá ngoài', 'Mắt cá trong', 'Mặt trước cổ chân', 'Gân gót (Achilles)', 'Gan bàn chân / gót'],
-  soft_tissue: ['Vùng đụng dập / bầm tím', 'Tại khối tụ máu', 'Dọc vết thương / sẹo mổ', 'Căng tức khi kéo giãn cơ'],
-  lbp: ['Vùng thắt lưng L4–L5', 'Vùng thắt lưng L5–S1', 'Lan mông / đùi sau trái', 'Lan mông / đùi sau phải', 'Đau lệch một bên thắt lưng'],
-  neck: ['Vùng gáy – cổ', 'Vai – bả vai phải', 'Vai – bả vai trái', 'Tê lan cánh tay / bàn tay'],
-  stroke: ['Vai bên liệt', 'Cổ tay / bàn tay liệt', 'Khớp háng / gối bên liệt'],
-  default: ['Tại khớp tổn thương', 'Lan xuống chi dưới', 'Lan xuống chi trên', 'Đau sâu vùng cơ'],
+  knee: ['Mặt trước gối', 'Khe khớp trong', 'Khe khớp ngoài', 'Vùng khoeo', 'Xung quanh xương bánh chè', 'Cực dưới bánh chè (gân bánh chè)', 'Mặt ngoài đùi/gối (ITBS)', 'Sưng căng toàn khớp', 'Đau khi lên xuống cầu thang', 'Đau khi ngồi xổm / đứng dậy'],
+  hip: ['Vùng bẹn sâu', 'Mặt ngoài mấu chuyển lớn', 'Vùng mông', 'Lan xuống đùi trước', 'Lan xuống mặt ngoài đùi', 'Đau khi đứng dậy / bước lên bậc', 'Đau khi xoay chân / mặc quần'],
+  shoulder: ['Mặt trước vai', 'Dưới mỏm cùng vai', 'Mặt ngoài cơ delta', 'Khớp cùng–đòn (trên vai)', 'Vùng bả vai sau', 'Lan xuống cánh tay', 'Đau khi giơ tay qua đầu', 'Đau khi với tay ra sau lưng', 'Đau tăng ban đêm / nằm nghiêng'],
+  fracture: ['Tại ổ gãy', 'Vùng sẹo mổ', 'Khớp lân cận khi tập ROM', 'Sưng căng quanh băng/nẹp', 'Đau khi chịu lực', 'Đau tăng khi co cơ'],
+  dislocation: ['Quanh bao khớp đã nắn', 'Đau khi gần cuối tầm vận động', 'Sợ trật / cảm giác lỏng khớp', 'Căng cứng sau tháo nẹp', 'Tê bì đầu chi (cần kiểm tra!)'],
+  wrist_hand_trauma: ['Hố lào giải phẫu (bờ quay)', 'Mỏm trâm trụ / bờ trụ cổ tay', 'Mặt lưng cổ tay', 'Gốc ngón tay cái', 'Khớp liên đốt ngón tay', 'Lòng bàn tay', 'Đau khi nắm / vặn / chống tay'],
+  tendonitis: ['Điểm bám gân', 'Dọc thân gân', 'Đau cứng buổi sáng', 'Đau khi khởi động', 'Đau tăng sau vận động', 'Đau khi kháng lực'],
+  tendon_muscle_tear: ['Bụng cơ tổn thương', 'Chỗ nối cơ–gân', 'Điểm bám gân', 'Đau chói khi co cơ kháng lực', 'Đau khi kéo giãn', 'Căng tức vùng tụ máu'],
+  elbow_hand_syndrome: ['Lồi cầu ngoài khuỷu', 'Lồi cầu trong khuỷu', 'Mặt trong khuỷu / tê ngón 4–5', 'Gốc ngón lòng bàn tay', 'Mỏm trâm quay cổ tay', 'Tê ngón 1–3 lòng bàn tay', 'Đau tăng khi cầm nắm / vắt khăn', 'Tê bì tăng về đêm'],
+  ankle: ['Mắt cá ngoài', 'Mắt cá trong', 'Mặt trước cổ chân', 'Gân gót (Achilles)', 'Gan bàn chân / gót', 'Bờ ngoài bàn chân (nền bàn V)', 'Đau khi bước xuống đất sáng sớm', 'Đau khi chịu lực / đi không vững'],
+  soft_tissue: ['Vùng đụng dập / bầm tím', 'Tại khối tụ máu', 'Dọc vết thương / sẹo mổ', 'Căng tức khi kéo giãn cơ', 'Đau khi chạm ấn'],
+  lbp: ['Vùng thắt lưng L4–L5', 'Vùng thắt lưng L5–S1', 'Vùng khớp cùng–chậu (SI)', 'Lan mông / đùi sau trái', 'Lan mông / đùi sau phải', 'Tê lan cẳng chân / bàn chân', 'Đau lệch một bên thắt lưng', 'Đau tăng khi ngồi lâu / cúi'],
+  neck: ['Vùng gáy – cổ', 'Cơ thang trên hai bên', 'Vai – bả vai phải', 'Vai – bả vai trái', 'Tê lan cánh tay / bàn tay', 'Đau tăng khi ngửa / xoay cổ', 'Đau đầu vùng chẩm'],
+  stroke: ['Vai bên liệt', 'Khuỷu / cổ tay bên liệt', 'Bàn tay liệt (sưng/co cứng)', 'Khớp háng / gối bên liệt', 'Cổ chân bên liệt'],
+  default: ['Tại khớp tổn thương', 'Khớp lân cận', 'Vùng sẹo mổ', 'Lan xuống chi dưới', 'Lan xuống chi trên', 'Đau sâu vùng cơ', 'Đau tăng ban đêm'],
 };
 
 const NOTE_SUGGESTIONS = [
   'Bệnh nhân hợp tác tốt',
+  'Thực hiện đúng kỹ thuật',
   'Còn sưng nhẹ vùng khớp',
+  'Còn nóng đỏ nhẹ tại vết mổ',
   'Tăng đau nhẹ khi cuối tầm',
+  'Đau nhiều, cần giảm tải bài tập',
+  'Sợ ngã / thiếu tự tin khi đứng',
   'Cần hỗ trợ / giám sát an toàn',
-  'Sử dụng nạng / gậy',
+  'Sử dụng nạng / gậy / khung tập đi',
+  'Đang mang nẹp / đai bảo vệ',
   'Tạm nghỉ giữa test do mệt / đau',
+  'Huyết áp / SpO₂ ổn định',
   'Cần theo dõi & tái khám sớm',
+  'Đã hướng dẫn tập tại nhà',
 ];
 
 const ICF_SUGGESTIONS = {
-  body: ['Giảm tầm vận động khớp (ROM)', 'Giảm sức cơ (MMT)', 'Đau khi vận động', 'Còn sưng nề nhẹ', 'Tăng trương lực cơ (MAS-Spas)', 'Giảm thăng bằng đứng', 'Giảm cảm giác nông – sâu', 'MMSE: __/30'],
-  activity: ['Tự đi lại trong nhà được', 'Đi lại cần gậy / nạng hỗ trợ', 'Khó lên xuống cầu thang', 'Phụ thuộc một phần ADL', 'Giảm khả năng cầm nắm', 'Mục tiêu BN: đi lại vững, độc lập sinh hoạt'],
-  participation: ['Tự trò chuyện giao tiếp tốt', 'Tích cực tham gia tập PHCN', 'Hạn chế quay lại công việc cũ', 'Hạn chế hoạt động thể thao / cộng đồng'],
-  env: ['Thuận lợi: Có BHYT', 'Thuận lợi: Gia đình chăm sóc nhiệt tình', 'Thuận lợi: Nền nhà phẳng, đủ ánh sáng', 'Rào cản: Nhà có bậc thềm', 'Rào cản: Nhà vệ sinh không có tay vịn'],
-  personal: ['Thuận lợi: Hợp tác, hiểu rõ bệnh', 'Thuận lợi: Quyết tâm tập phục hồi', 'Khó khăn: Tuổi cao', 'Khó khăn: Bệnh nền (THA, ĐTĐ, RL lipid)'],
+  body: [
+    'Đau khi VĐ',
+    'Đau khi nghỉ',
+    'Giảm ROM',
+    'Giảm sức cơ (MMT)',
+    'Còn sưng nề nhẹ',
+    'Tràn dịch khớp',
+    'Cứng khớp sau bất động',
+    'Teo cơ nhẹ bên tổn thương',
+    'Mất vững khớp / sợ trật',
+    'Tăng trương lực cơ (MAS-Spas)',
+    'Co rút gân cơ nhẹ',
+    'Giảm thăng bằng ngồi/đứng',
+    'Giảm điều hợp động tác',
+    'Giảm cảm giác nông – sâu',
+    'Tê bì đầu chi',
+    'Khó thở khi gắng sức',
+    'Bán trật khớp vai bên liệt',
+    'MMSE: __/30',
+  ],
+  activity: [
+    'Tự đi lại trong nhà',
+    'Đi lại cần nạng / gậy / khung',
+    'Chưa chịu lực toàn phần',
+    'Dáng đi khập khiễng',
+    'Khó lên xuống cầu thang',
+    'Khó ngồi xổm / đứng dậy',
+    'Phụ thuộc một phần ADL',
+    'Khó mặc áo / tắm rửa / vệ sinh',
+    'Giảm khả năng cầm nắm / vặn',
+    'Khó giơ tay qua đầu',
+    'Khó lăn trở / ngồi dậy tại giường',
+    'Khó xoay chuyển / giữ thăng bằng',
+    'Mất ngủ do đau',
+    'Mục tiêu BN: đi vững, tự lập SH',
+  ],
+  participation: [
+    'Giao tiếp tốt',
+    'Tích cực tham gia PHCN',
+    'Tạm nghỉ làm / học tập',
+    'Hạn chế công việc cũ',
+    'Hạn chế lái xe / đi lại xa',
+    'Hạn chế thể thao / chạy nhảy',
+    'Hạn chế việc nhà / chăm sóc gia đình',
+    'Lo lắng ảnh hưởng sinh hoạt xã hội',
+  ],
+  env: [
+    'Thuận lợi: Có BHYT',
+    'Thuận lợi: Gia đình hỗ trợ tốt',
+    'Thuận lợi: Nhà phẳng, đủ sáng',
+    'Thuận lợi: Gần cơ sở PHCN',
+    'Thuận lợi: Có nạng / khung / nẹp hỗ trợ',
+    'Rào cản: Nhà có cầu thang / bậc thềm',
+    'Rào cản: WC trơn / không tay vịn',
+    'Rào cản: Sống một mình / ít người chăm',
+    'Rào cản: Đi lại xa khó khăn',
+    'Rào cản: Công việc nặng / lặp lại nhiều',
+  ],
+  personal: [
+    'Hợp tác, hiểu rõ bệnh',
+    'Quyết tâm tập phục hồi',
+    'Tuân thủ tốt bài tập nhà',
+    'Tâm lý lo lắng / sợ đau',
+    'Sợ té ngã / sợ trật lại',
+    'Tuổi cao',
+    'Bệnh nền: THA',
+    'Bệnh nền: ĐTĐ',
+    'Bệnh nền: RL lipid / tim mạch',
+    'Bệnh nền: Loãng xương',
+    'Hút thuốc / thừa cân',
+    'Trước chấn thương rất năng động',
+  ],
 };
 
 function getGroupIdOfCondition(cid) {
@@ -963,9 +1052,16 @@ let selectedPtId = '';
 let responses = {};
 let activeRomJointIds = [];
 let showRomAddMenu = false;
+let activeMmtIds = [];
+let showMmtAddMenu = false;
+let customMmtName = '';
+let collapseAnswered = true;
+let expandedItems = {};
+let lastSavedRec = null;
 let notes = '';
 let evaluator = state.evaluator || '';
 let query = '';
+let compareSearch = '';
 let homeSearch = '';
 let homeStatusPanel = '';
 let homeShowAllDue = false;
@@ -978,25 +1074,38 @@ let cdTimer = null, cdMs = 360000, cdEnd = 0;
 
 const GOAL_SUGGESTIONS = {
   short: [
-    'Giảm đau khi vận động xuống ≤ 3/10',
-    'Giảm sưng nề vùng khớp tổn thương',
-    'Đạt duỗi gối thẳng 0° và gập ≥ 90°',
-    'Tăng tầm vận động (ROM) khớp chính thêm 15–20°',
-    'Tăng sức cơ nhóm cơ chính lên ≥ bậc 4/5',
-    'Tự đi lại trong phòng bằng nạng/khung an toàn',
-    'Độc lập chuyển thế ngồi ↔ đứng',
-    'Cải thiện thăng bằng ngồi/đứng vững',
+    'Giảm đau khi VĐ ≤ 3/10',
+    'Giảm đau khi nghỉ ≤ 1/10',
+    'Giảm sưng nề vùng khớp',
+    'Kiểm soát tốt vết mổ / sẹo dính',
+    'Đạt duỗi gối thẳng 0°',
+    'Đạt gập gối ≥ 90°',
+    'Đạt gập gối ≥ 110°',
+    'Tăng ROM khớp chính thêm 15–20°',
+    'Nâng vai / giơ tay ngang vai ≥ 90°',
+    'Tăng sức cơ nhóm cơ chính lên ≥ 3–4/5',
     'Giảm co cứng / giữ tư thế ngừa co rút',
+    'Tự lăn trở và ngồi dậy mép giường',
+    'Ngồi vững không cần tựa',
+    'Độc lập chuyển thế ngồi ↔ đứng',
+    'Cải thiện thăng bằng đứng vững',
+    'Đi lại trong phòng bằng nạng/khung an toàn',
+    'Cầm nắm vật nhẹ (cốc, thìa, bút)',
+    'Kiểm soát khó thở bằng thở chúm môi',
   ],
   long: [
-    'Đi lại vững vàng, độc lập không cần dụng cụ hỗ trợ',
+    'Đi lại vững vàng, độc lập không dụng cụ',
     'Lên xuống cầu thang an toàn, tự tin',
-    'Độc lập hoàn toàn trong sinh hoạt hằng ngày (ADL)',
-    'Đạt biên độ vận động (ROM) đối xứng với bên lành',
-    'Quay lại công việc và sinh hoạt xã hội như trước',
-    'Trở lại tập luyện / chơi thể thao an toàn',
-    'Cầm nắm và thao tác tinh tế bàn tay hiệu quả',
+    'Độc lập hoàn toàn ADL',
+    'Đạt ROM đối xứng với bên lành',
+    'Sức cơ đạt ≥ 85–90% bên lành',
+    'Cầm nắm, vặn và thao tác tinh tế tốt',
+    'Giơ tay qua đầu làm việc nhà không đau',
+    'Quay lại công việc / học tập trước bệnh',
+    'Trở lại tập luyện / thể thao an toàn',
+    'Tự chủ đi lại ngoài trời / cộng đồng',
     'Phòng ngừa té ngã và tái phát chấn thương',
+    'Cải thiện sức bền và chất lượng sống',
   ],
 };
 
@@ -1009,10 +1118,10 @@ function daysUntilStr(dateStr) {
   return Math.round((d - t) / 86400000);
 }
 function loadState() {
-  try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const d = JSON.parse(raw); return { icf: {}, goals: {}, dailyLogs: {}, customDepartments: [], ...d }; } } catch {}
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const d = JSON.parse(raw); return { icf: {}, goals: {}, dailyLogs: {}, customDepartments: [], customMmt: [], ...d }; } } catch {}
   // Migrate from v2 if present
-  try { const v2 = localStorage.getItem('phcn_green_v2'); if (v2) { const d = JSON.parse(v2); return { icf: {}, goals: {}, dailyLogs: {}, customDepartments: [], ...d }; } } catch {}
-  return { patients: [], records: [], examChecks: {}, icf: {}, goals: {}, dailyLogs: {}, customDepartments: [], evaluator: '' };
+  try { const v2 = localStorage.getItem('phcn_green_v2'); if (v2) { const d = JSON.parse(v2); return { icf: {}, goals: {}, dailyLogs: {}, customDepartments: [], customMmt: [], ...d }; } } catch {}
+  return { patients: [], records: [], examChecks: {}, icf: {}, goals: {}, dailyLogs: {}, customDepartments: [], customMmt: [], evaluator: '' };
 }
 function getAllDepartments() {
   const custom = Array.isArray(state.customDepartments) ? state.customDepartments : [];
@@ -1024,6 +1133,35 @@ function getAllDepartments() {
     if (name && !seen.has(k)) { seen.add(k); out.push(name); }
   });
   return out;
+}
+function getAllMmtMuscles() {
+  const custom = Array.isArray(state.customMmt) ? state.customMmt : [];
+  return [...MMT_MUSCLES, ...custom];
+}
+function getInitialMmtIds(pt, fallbackCid) {
+  const joints = getInitialRomJoints(pt, fallbackCid);
+  const matched = MMT_MUSCLES.filter(m => joints.includes(m[3])).map(m => m[0]);
+  return matched.length ? matched : MMT_MUSCLES.filter(m => m[3] === 'knee').map(m => m[0]);
+}
+function addCustomMmt() {
+  const raw = (customMmtName || document.getElementById('custom-mmt-input')?.value || '').trim();
+  if (!raw) return toast('Vui lòng nhập tên cơ / cử động.');
+  const id = 'cm_' + norm(raw).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  state.customMmt = Array.isArray(state.customMmt) ? state.customMmt : [];
+  const existing = getAllMmtMuscles().find(m => m[0] === id || norm(m[2]) === norm(raw));
+  if (existing) {
+    if (!activeMmtIds.includes(existing[0])) activeMmtIds.push(existing[0]);
+    customMmtName = '';
+    toast(`Đã thêm "${existing[2]}".`);
+    render();
+    return;
+  }
+  state.customMmt.push([id, 'Tự thêm', raw, 'custom']);
+  if (!activeMmtIds.includes(id)) activeMmtIds.push(id);
+  customMmtName = '';
+  saveState();
+  toast(`Đã bổ sung cử động "${raw}"!`);
+  render();
 }
 function matchConditionFromText(txt, fallbackId) {
   const q = norm(txt || '');
@@ -1079,7 +1217,7 @@ function getEffectiveStatus(p) {
   if (p.status==='discharged') return 'discharged';
   if (p.retestDate && p.retestDate <= todayStr()) return 'due';
   if (p.status==='due') return 'due';
-  return state.records.some(r=>r.patientId===p.id) || p.status==='tested' ? 'tested' : 'new';
+  return 'new';
 }
 function getDuePatients() { return state.patients.filter(p => getEffectiveStatus(p) === 'due'); }
 function getCondition(id) { return CONDITIONS.find(c => c.id === id) || CONDITIONS[0]; }
@@ -1098,10 +1236,17 @@ function go(p, extra) {
     activeTestId = extra;
     testTab = 'run';
     showRomAddMenu = false;
+    showMmtAddMenu = false;
+    customMmtName = '';
+    expandedItems = {};
+    lastSavedRec = null;
     const t = getTest(extra);
+    const pt = state.patients.find(x => x.id === selectedPtId);
     if (t?.kind === 'rom') {
-      const pt = state.patients.find(x => x.id === selectedPtId);
       activeRomJointIds = getInitialRomJoints(pt, condId);
+    }
+    if (t?.kind === 'mmt') {
+      activeMmtIds = getInitialMmtIds(pt, condId);
     }
     responses = t?.kind==='mwt10' ? {dist:6} : t?.kind==='mwt6' ? {lapLen:30,laps:0,rests:0} : {};
     notes = ''; swMs = 0; cdMs = 360000;
@@ -1188,7 +1333,7 @@ function compute(t, resp) {
         });
       });
     });
-    if (!cnt) return { complete:false, score:null, display:'—', cls:'Chưa nhập góc', sev:'info', interp:'Nhập góc khớp chấn thương & khớp lân cận. Bấm “+ Thêm khớp” nếu cần.', ans:0, total:0, rows };
+    if (!cnt) return { complete:false, score:null, display:'—', cls:'Chưa nhập góc', sev:'info', interp:'Nhập góc khớp chính. Bấm “+ Thêm khớp” nếu cần.', ans:0, total:0, rows };
     return { complete:true, score:null, display:`${cnt} thông số`, cls:'Đã ghi nhận theo từng khớp', sev:'good', interp:'So sánh trực tiếp với bên lành.', ans:cnt, total:cnt, rows };
   }
   if (t.kind === 'brunnstrom') {
@@ -1200,13 +1345,13 @@ function compute(t, resp) {
     return { complete:true, score:null, display:`T:${resp.arm||'—'} BT:${resp.hand||'—'} C:${resp.leg||'—'}`, cls:'Đã ghi nhận Brunnstrom (I–VI)', sev:'info', interp:'Theo dõi tiến triển từng vùng riêng biệt (không cộng tổng).', ans:cnt, total:3, rows };
   }
   if (t.kind === 'mas' || t.kind === 'mmt') {
-    const list = t.kind==='mas' ? MAS_MUSCLES : MMT_MUSCLES;
+    const list = t.kind==='mas' ? MAS_MUSCLES : getAllMmtMuscles().filter(m => activeMmtIds.includes(m[0]) || resp[m[0]+'_L'] || resp[m[0]+'_R']);
     let rows = [], cnt = 0;
     list.forEach(([id, reg, lbl]) => {
       const l = resp[id+'_L'], r = resp[id+'_R'];
-      if (l || r) { if (l) cnt++; if (r) cnt++; rows.push([`${reg} – ${lbl}`, `Trái: ${l||'—'} | Phải: ${r||'—'}`]); }
+      if (l || r) { if (l) cnt++; if (r) cnt++; rows.push([`${lbl}`, `T:${l||'—'} | P:${r||'—'}`]); }
     });
-    if (!cnt) return { complete:false, score:null, display:'—', cls:'Chưa chọn nhóm cơ', sev:'info', interp:'Không cộng dồn thành tổng điểm chung.', ans:0, total:list.length*2, rows };
+    if (!cnt) return { complete:false, score:null, display:'—', cls:'Chưa chọn nhóm cơ', sev:'info', interp:'Chọn bậc cơ vùng chấn thương. Bấm “+ Thêm cử động” nếu cần.', ans:0, total:list.length*2, rows };
     return { complete:true, score:null, display:`${cnt} vị trí`, cls: t.kind==='mas'?'Modified Ashworth (0–4, không cộng tổng)':'MRC (0–5, từng cơ riêng)', sev:'info', interp: t.kind==='mas'?'Phân biệt rõ với MAS-CS (vận động 48 điểm).':'Phân biệt rõ sức cơ MMT với co cứng MAS-Spas.', ans:cnt, total:list.length*2, rows };
   }
   if (t.kind === 'tug') {
@@ -1350,7 +1495,7 @@ function renderDueModalBody() {
 
 function postponeRetest(pid, days) {
   const newDate = addDaysStr(days);
-  state.patients = state.patients.map(p => p.id === pid ? { ...p, status: 'tested', retestDate: newDate } : p);
+  state.patients = state.patients.map(p => p.id === pid ? { ...p, status: 'new', retestDate: newDate } : p);
   saveState();
   toast(`Đã dời lịch test lại +${days} ngày (${newDate}).`);
   const modal = document.getElementById('due-modal');
@@ -1388,25 +1533,24 @@ function renderHomePatientCard(p, mode) {
         <button onclick="postponeRetest('${p.id}', 7)" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +7 ngày</button>
         <button onclick="postponeRetest('${p.id}', 14)" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +14 ngày</button>
       ` : ''}
-      ${eff==='new' ? `<button onclick="setPtStatus('${p.id}','tested')" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Đánh dấu đã test</button>` : ''}
-      ${eff==='tested' ? `<button onclick="postponeRetest('${p.id}', 14)" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Hẹn +14 ngày</button>` : ''}
+      ${eff==='new' ? `<button onclick="postponeRetest('${p.id}', 14)" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Hẹn +14 ngày</button>` : ''}
       ${eff!=='discharged'
         ? `<button onclick="setPtStatus('${p.id}','discharged')" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px]">Ra viện</button>`
-        : `<button onclick="setPtStatus('${p.id}','tested')" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px]">Tái khám lại</button>`}
+        : `<button onclick="setPtStatus('${p.id}','new')" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px]">Tái khám lại</button>`}
     </div>
   </div>`;
 }
 
 function viewHome() {
   const due = getDuePatients();
-  const counts = { new:0, tested:0, due:0, discharged:0 };
+  const counts = { new:0, due:0, discharged:0 };
   state.patients.forEach(p => { counts[getEffectiveStatus(p)]++; });
   const shownDue = homeShowAllDue ? due : due.slice(0, 3);
   const panelList = homeStatusPanel ? state.patients.filter(p => getEffectiveStatus(p) === homeStatusPanel) : [];
   return `<div class="space-y-4">
     <section class="rounded-2xl p-5 sm:p-6 space-y-2.5 shadow-sm" style="background:linear-gradient(135deg,#15803d 0%,#16a34a 100%);color:#ffffff;">
       <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">Hệ thống Test &amp; Lượng giá PHCN</h1>
-      <p class="text-xs sm:text-sm opacity-95">Tích hợp Lysholm (100đ), thang đau nghỉ/vận động, ROM theo khớp chính (+Thêm khớp), khung ICF, mục tiêu PHCN và nhật ký tập hằng ngày.</p>
+      <p class="text-xs sm:text-sm opacity-95">Tích hợp Lysholm (100đ), thang đau nghỉ/vận động, ROM &amp; MMT theo vùng chấn thương, khung ICF, mục tiêu PHCN và nhật ký tập hằng ngày.</p>
       <div class="flex flex-wrap gap-2 pt-1.5">
         <button onclick="go('patients')" class="tap px-4 rounded-xl text-xs font-bold" style="background:#ffffff;color:#15803d;">+ Quản lý bệnh nhân</button>
       </div>
@@ -1431,13 +1575,13 @@ function viewHome() {
     </section>` : ''}
 
     <section class="space-y-2.5">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        ${['new','tested','due','discharged'].map(st => {
+      <div class="grid grid-cols-3 gap-2">
+        ${['new','due','discharged'].map(st => {
           const active = homeStatusPanel === st;
           return `
           <button type="button" onclick="homeStatusPanel = homeStatusPanel==='${st}' ? '' : '${st}'; render();" class="phcn-card p-3 text-left space-y-1 transition" style="${active?'border-color:var(--g-primary);box-shadow:0 0 0 2px rgba(21,128,61,0.18);background:var(--g-soft);':''}">
             <div class="flex items-center justify-between gap-1">
-              <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_META[st].cls}">${STATUS_META[st].label}</span>
+              <span class="inline-block text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_META[st].cls}">${STATUS_META[st].label}</span>
               <span class="text-[11px] font-bold" style="color:var(--g-muted)">${active?'▲':'▾'}</span>
             </div>
             <div class="mono text-2xl font-extrabold">${counts[st]}</div>
@@ -1509,7 +1653,7 @@ function pickCondSuggestion(cid) {
 
 function viewPatients() {
   const depts = getAllDepartments();
-  const counts = { all:state.patients.length, new:0, tested:0, due:0, discharged:0 };
+  const counts = { all:state.patients.length, new:0, due:0, discharged:0 };
   state.patients.forEach(p => { counts[getEffectiveStatus(p)]++; });
   const list = state.patients.filter(p =>
     (ptFilter==='all' || getEffectiveStatus(p)===ptFilter) &&
@@ -1600,8 +1744,7 @@ function viewPatients() {
           <div id="pf-cond-sug-box">${renderCondTextSuggestions()}</div>
         </div>
         <label class="block font-semibold">Trạng thái<select id="pf-status" onchange="pfDraft.status=this.value" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
-          <option value="new" ${pfDraft.status==='new'?'selected':''}>Mới vào</option>
-          <option value="tested" ${pfDraft.status==='tested'?'selected':''}>Đã test</option>
+          <option value="new" ${pfDraft.status==='new'||pfDraft.status==='tested'?'selected':''}>Mới vào</option>
           <option value="due" ${pfDraft.status==='due'?'selected':''}>Đến lúc test lại</option>
           <option value="discharged" ${pfDraft.status==='discharged'?'selected':''}>Đã ra viện</option>
         </select></label>
@@ -1656,7 +1799,7 @@ function viewPatients() {
 
     <div class="space-y-1.5">
       <div class="tab-strip flex gap-1.5 pb-1">
-        ${[['all','Tất cả'],['new','Mới vào'],['tested','Đã test'],['due','Đến lúc test lại'],['discharged','Đã ra viện']].map(([k,lbl]) =>
+        ${[['all','Tất cả'],['new','Mới vào'],['due','Đến lúc test lại'],['discharged','Đã ra viện']].map(([k,lbl]) =>
           `<button onclick="ptFilter='${k}'; render();" class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold ${ptFilter===k?'phcn-chip-active':'phcn-chip'}">${lbl} (${counts[k]})</button>`
         ).join('')}
       </div>
@@ -1714,7 +1857,7 @@ function viewPatients() {
             <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='exercises'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">Bài tập</button>
             ${eff!=='discharged'
               ? `<button onclick="setPtStatus('${p.id}','discharged')" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs">Cho ra viện</button>`
-              : `<button onclick="setPtStatus('${p.id}','tested')" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs">Tái khám lại</button>`}
+              : `<button onclick="setPtStatus('${p.id}','new')" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs">Tái khám lại</button>`}
           </div>
 
           ${recs.length ? `<div class="pt-2 border-t border-[var(--g-border)] space-y-1.5">
@@ -1941,8 +2084,42 @@ function viewCatalog() {
   const list = TESTS.filter(t => !q || norm(t.abbr+' '+t.nameVi+' '+t.nameEn).includes(q));
   return `<div class="space-y-3">
     <h1 class="text-lg font-extrabold">Tất cả Test chấm tương tác (${list.length})</h1>
-    <input id="cat-s" type="search" value="${esc(query)}" oninput="query=this.value; render(); document.getElementById('cat-s').focus();" placeholder="Tìm Lysholm, Đau, ROM, Brunnstrom, MAS-CS, BBS..." class="phcn-input w-full tap px-3 text-sm" />
+    <input id="cat-s" type="search" value="${esc(query)}" oninput="query=this.value; render(); document.getElementById('cat-s').focus();" placeholder="Tìm Lysholm, Đau, ROM, MMT, MAS-CS, BBS..." class="phcn-input w-full tap px-3 text-sm" />
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${list.map(renderTestCard).join('')}</div>
+  </div>`;
+}
+
+function renderNextTestsCard(ptId, currentTestId) {
+  if (!ptId) return '';
+  const pt = state.patients.find(p => p.id === ptId);
+  if (!pt) return '';
+  const cond = getCondition(pt.conditionId);
+  const today = todayStr();
+  const doneToday = new Set(
+    state.records
+      .filter(r => r.patientId === ptId && (r.at || '').slice(0, 10) === today)
+      .map(r => r.testId)
+  );
+  const others = cond.testIds.map(getTest).filter(x => x && x.id !== currentTestId);
+  if (!others.length) return '';
+  const highlight = lastSavedRec && lastSavedRec.patientId === ptId && lastSavedRec.testId === currentTestId;
+  return `<div class="phcn-card p-3.5 space-y-2.5" style="${highlight?'background:var(--g-soft);border-color:var(--g-primary);box-shadow:0 0 0 2px rgba(21,128,61,0.12);':''}">
+    <div class="flex items-center justify-between gap-2">
+      <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-primary)">
+        ${highlight ? `✓ Đã lưu ${esc(getTest(currentTestId)?.abbr||'')}! Test tiếp theo cho ${esc(pt.name)}:` : `Test khác cho ${esc(pt.name)}:`}
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-1.5">
+      ${others.map(x => {
+        const isDone = doneToday.has(x.id);
+        return `<button type="button" onclick="go('test','${x.id}')" class="px-3 py-2 rounded-xl text-xs font-bold ${isDone?'phcn-btn-outline':'phcn-btn-primary'}">${isDone?'✓ ':''}${esc(x.abbr)}</button>`;
+      }).join('')}
+    </div>
+    <div class="flex flex-wrap gap-1.5 pt-1 border-t border-[var(--g-border)]">
+      <button type="button" onclick="condTab='icf'; go('conditions','${cond.id}')" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">1. Khung ICF</button>
+      <button type="button" onclick="condTab='goals'; go('conditions','${cond.id}')" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">3. Mục tiêu</button>
+      <button type="button" onclick="condTab='logs'; logDraft=null; go('conditions','${cond.id}')" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-bold">Nhật ký tập</button>
+    </div>
   </div>`;
 }
 
@@ -1950,30 +2127,34 @@ function viewTest() {
   const t = getTest(activeTestId);
   if (!t) return '';
   const res = compute(t, responses);
-  const sumHtml = `<div class="phcn-card p-4 space-y-2.5">
-    <div class="flex justify-between text-xs font-bold" style="color:var(--g-muted)"><span>KẾT QUẢ</span><span class="mono">${res.ans}${res.total?'/'+res.total:''}</span></div>
-    <div class="mono text-3xl font-extrabold" style="color:var(--g-primary)">${esc(res.display)}</div>
-    <div class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg border" style="${sevStyle(res.sev)}">${esc(res.cls)}</div>
-    <p class="text-xs" style="color:var(--g-text-2)">${esc(res.interp)}</p>
-    <div class="pt-2 border-t border-[var(--g-border)] space-y-2 text-xs">
-      <select onchange="selectedPtId=this.value; if('${t.kind}'==='rom'){const p=state.patients.find(x=>x.id===this.value); activeRomJointIds=getInitialRomJoints(p, condId);} render();" class="phcn-input w-full tap px-2.5">
-        <option value="">-- Chọn bệnh nhân để lưu --</option>
-        ${state.patients.map(p => `<option value="${p.id}" ${p.id===selectedPtId?'selected':''}>${esc(p.name)} (${esc(p.conditionText||getCondition(p.conditionId).short)})</option>`).join('')}
-      </select>
-      <label class="block font-semibold">Hẹn test lại sau lần này:
-        <input id="save-retest" type="date" value="${esc(addDaysStr(14))}" class="phcn-input w-full tap px-2.5 mt-1 font-normal" />
-      </label>
-      <input placeholder="Người đánh giá (KTV)..." value="${esc(evaluator)}" oninput="evaluator=this.value; state.evaluator=this.value; saveState();" class="phcn-input w-full tap px-2.5" />
-      <textarea placeholder="Ghi chú lâm sàng..." oninput="notes=this.value" rows="2" class="phcn-input w-full p-2.5">${esc(notes)}</textarea>
-      <div class="flex flex-wrap gap-1">
-        ${NOTE_SUGGESTIONS.map(s => `<button type="button" onclick="appendNoteSuggestion('${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+  const nextTestsHtml = renderNextTestsCard(selectedPtId, t.id);
+  const sumHtml = `<div class="space-y-3">
+    <div class="phcn-card p-4 space-y-2.5">
+      <div class="flex justify-between text-xs font-bold" style="color:var(--g-muted)"><span>KẾT QUẢ</span><span class="mono">${res.ans}${res.total?'/'+res.total:''}</span></div>
+      <div class="mono text-3xl font-extrabold" style="color:var(--g-primary)">${esc(res.display)}</div>
+      <div class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg border" style="${sevStyle(res.sev)}">${esc(res.cls)}</div>
+      <p class="text-xs" style="color:var(--g-text-2)">${esc(res.interp)}</p>
+      <div class="pt-2 border-t border-[var(--g-border)] space-y-2 text-xs">
+        <select onchange="selectedPtId=this.value; lastSavedRec=null; const p=state.patients.find(x=>x.id===this.value); if('${t.kind}'==='rom'){activeRomJointIds=getInitialRomJoints(p, condId);} if('${t.kind}'==='mmt'){activeMmtIds=getInitialMmtIds(p, condId);} render();" class="phcn-input w-full tap px-2.5">
+          <option value="">-- Chọn bệnh nhân để lưu --</option>
+          ${state.patients.map(p => `<option value="${p.id}" ${p.id===selectedPtId?'selected':''}>${esc(p.name)} (${esc(p.conditionText||getCondition(p.conditionId).short)})</option>`).join('')}
+        </select>
+        <label class="block font-semibold">Hẹn test lại sau lần này:
+          <input id="save-retest" type="date" value="${esc(addDaysStr(14))}" class="phcn-input w-full tap px-2.5 mt-1 font-normal" />
+        </label>
+        <input placeholder="Người đánh giá (KTV)..." value="${esc(evaluator)}" oninput="evaluator=this.value; state.evaluator=this.value; saveState();" class="phcn-input w-full tap px-2.5" />
+        <textarea placeholder="Ghi chú lâm sàng..." oninput="notes=this.value" rows="2" class="phcn-input w-full p-2.5">${esc(notes)}</textarea>
+        <div class="flex flex-wrap gap-1">
+          ${NOTE_SUGGESTIONS.map(s => `<button type="button" onclick="appendNoteSuggestion('${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="saveRecord()" class="tap rounded-xl phcn-btn-primary font-bold">Lưu kết quả</button>
+          <button onclick="openPreviewReport()" class="tap rounded-xl phcn-btn-soft font-bold">Phiếu PDF / In</button>
+        </div>
+        <button onclick="responses={}; expandedItems={}; lastSavedRec=null; notes=''; resetSw(); resetCd(); render();" class="w-full py-2 rounded-xl phcn-btn-outline text-xs">Làm lại</button>
       </div>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="saveRecord()" class="tap rounded-xl phcn-btn-primary font-bold">Lưu kết quả</button>
-        <button onclick="openPreviewReport()" class="tap rounded-xl phcn-btn-soft font-bold">Phiếu PDF / In</button>
-      </div>
-      <button onclick="responses={}; notes=''; resetSw(); resetCd(); render();" class="w-full py-2 rounded-xl phcn-btn-outline text-xs">Làm lại</button>
     </div>
+    ${nextTestsHtml}
   </div>`;
 
   let body = '';
@@ -2045,45 +2226,83 @@ function viewTest() {
         <input type="range" min="0" max="100" value="${responses.vas||0}" oninput="responses.vas=Number(this.value); render();" class="w-full" style="accent-color:var(--g-primary)" />
       </div>
     </div>`;
-  } else if (t.kind === 'brunnstrom') {
-    body = `<div class="space-y-3">
-      <div class="phcn-card p-3 text-xs space-y-1">${BRUNNSTROM_STAGES.map(([n,desc])=>`<div><span class="mono font-bold mr-1.5" style="color:var(--g-primary)">GĐ ${n}</span>${esc(desc)}</div>`).join('')}</div>
-      ${[['arm','Chi trên (vai – khuỷu)'],['hand','Bàn tay'],['leg','Chi dưới']].map(([k,lbl]) => `
-        <div class="phcn-card p-3.5 space-y-2">
-          <div class="font-bold text-sm">${lbl}</div>
-          <div class="grid grid-cols-6 gap-1.5">
-            ${['1','2','3','4','5','6'].map(n=>`<button onclick="responses['${k}']='${n}'; render();" class="mono tap rounded-lg font-bold text-sm ${responses[k]===n?'phcn-btn-primary':'phcn-btn-outline'}">${n}</button>`).join('')}
-          </div>
-        </div>`).join('')}
-    </div>`;
   } else if (t.kind === 'sum' || t.kind === 'odi' || t.kind === 'quickdash') {
-    body = `<div class="space-y-3">
+    const doneCnt = t.items.filter(it => responses[it[0]] !== undefined && responses[it[0]] !== '').length;
+    body = `<div class="space-y-2.5">
       ${t.disambiguation ? `<div class="p-3 rounded-xl border text-xs font-bold" style="${sevStyle('severe')}">${esc(t.disambiguation)}</div>` : ''}
+      ${t.items.length > 1 ? `<div class="phcn-card px-3 py-2 flex items-center justify-between gap-2 text-xs" style="background:var(--g-soft)">
+        <span class="font-bold" style="color:var(--g-primary)">Đã chọn ${doneCnt}/${t.items.length} mục</span>
+        <button type="button" onclick="collapseAnswered=!collapseAnswered; expandedItems={}; render();" class="px-2.5 py-1 rounded-lg bg-white border border-[var(--g-border)] font-semibold" style="color:var(--g-text)">${collapseAnswered?'Mở tất cả':'Thu gọn mục đã chọn'}</button>
+      </div>` : ''}
       ${t.items.map(it => {
-        const cur = responses[it[0]];
+        const key = it[0];
+        const cur = responses[key];
+        const isAnswered = cur !== undefined && cur !== '';
+        const isCollapsed = t.items.length > 1 && collapseAnswered && isAnswered && !expandedItems[key];
+        const chosenOpt = it[3].find(o => String(o[0]) === String(cur));
+        const chosenLabel = cur === 'skip' ? 'Đã bỏ qua' : (chosenOpt ? chosenOpt[1] : String(cur));
+        if (isCollapsed) {
+          return `<div class="phcn-card px-3.5 py-2.5 flex items-center justify-between gap-2" style="background:var(--g-soft);border-color:var(--g-border-strong)">
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate" style="color:var(--g-text)"><span style="color:var(--g-primary)">✓</span> <span class="mono mr-1" style="color:var(--g-primary)">${esc(key)}.</span>${esc(it[1])}</div>
+              <div class="text-xs font-semibold truncate mt-0.5" style="color:var(--g-primary)">${esc(chosenLabel)}</div>
+            </div>
+            <button type="button" onclick="expandedItems['${key}']=true; render();" class="px-2.5 py-1 rounded-lg bg-white border border-[var(--g-border)] text-xs font-bold shrink-0" style="color:var(--g-text-2)">Sửa</button>
+          </div>`;
+        }
         return `<div class="phcn-card p-3.5 space-y-2">
           <div class="flex justify-between gap-2 items-start">
-            <div class="font-bold text-sm"><span class="mono mr-1.5" style="color:var(--g-primary)">${esc(it[0])}.</span>${esc(it[1])}</div>
-            ${it[4] ? `<button onclick="responses['${it[0]}']=responses['${it[0]}']==='skip'?'':'skip'; render();" class="text-xs px-2 py-1 rounded phcn-btn-outline shrink-0">${cur==='skip'?'Đã bỏ qua':'Bỏ qua'}</button>` : ''}
+            <div class="font-bold text-sm"><span class="mono mr-1.5" style="color:var(--g-primary)">${esc(key)}.</span>${esc(it[1])}</div>
+            <div class="flex gap-1.5 shrink-0">
+              ${it[4] ? `<button onclick="responses['${key}']=responses['${key}']==='skip'?'':'skip'; delete expandedItems['${key}']; render();" class="text-xs px-2 py-1 rounded phcn-btn-outline">${cur==='skip'?'Đã bỏ qua':'Bỏ qua'}</button>` : ''}
+              ${isAnswered && t.items.length > 1 && expandedItems[key] ? `<button onclick="delete expandedItems['${key}']; render();" class="text-xs px-2 py-1 rounded phcn-btn-soft font-semibold">Thu gọn</button>` : ''}
+            </div>
           </div>
           ${it[2] ? `<div class="text-xs" style="color:var(--g-muted)">${esc(it[2])}</div>` : ''}
           <div class="space-y-1.5">
             ${it[3].map(o => {
               const sel = cur !== undefined && cur !== '' && cur !== 'skip' && String(cur) === String(o[0]);
-              return `<button onclick="responses['${it[0]}']=${o[0]}; render();" class="w-full text-left tap px-3 py-2 rounded-xl border text-xs sm:text-sm ${sel?'phcn-btn-primary font-semibold':'phcn-btn-outline'}">${esc(o[1])}</button>`;
+              return `<button onclick="responses['${key}']=${o[0]}; delete expandedItems['${key}']; render();" class="w-full text-left tap px-3 py-2 rounded-xl border text-xs sm:text-sm ${sel?'phcn-btn-primary font-semibold':'phcn-btn-outline'}">${esc(o[1])}</button>`;
             }).join('')}
           </div>
         </div>`;
       }).join('')}
     </div>`;
   } else if (t.kind === 'mas' || t.kind === 'mmt') {
-    const opts = t.kind==='mas' ? MAS_OPTS : MMT_OPTS;
-    const muscles = t.kind==='mas' ? MAS_MUSCLES : MMT_MUSCLES;
+    const isMmt = t.kind === 'mmt';
+    const opts = isMmt ? MMT_OPTS : MAS_OPTS;
+    const allMuscles = isMmt ? getAllMmtMuscles() : MAS_MUSCLES;
+    const muscles = isMmt
+      ? allMuscles.filter(m => activeMmtIds.includes(m[0]) || responses[m[0]+'_L'] || responses[m[0]+'_R'])
+      : allMuscles;
+    const hiddenMuscles = isMmt ? allMuscles.filter(m => !muscles.some(x => x[0] === m[0])) : [];
     body = `<div class="space-y-3">
       ${t.disambiguation ? `<div class="p-3 rounded-xl border text-xs font-bold" style="${sevStyle('severe')}">${esc(t.disambiguation)}</div>` : ''}
+      ${isMmt ? `
+        <div class="phcn-card p-3 flex flex-wrap items-center justify-between gap-2" style="background:var(--g-soft)">
+          <div class="text-xs" style="color:var(--g-text-2)">Đang hiển thị <strong>cơ liên quan vùng chấn thương</strong> (${muscles.length} cử động).</div>
+          <button type="button" onclick="showMmtAddMenu=!showMmtAddMenu; render();" class="px-3 py-1.5 rounded-lg phcn-btn-primary text-xs font-bold shrink-0">+ Thêm cử động</button>
+        </div>
+        ${showMmtAddMenu ? `<div class="phcn-card p-3 space-y-2.5 text-xs">
+          <div class="font-bold">Bổ sung cử động từ vùng khác:</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${hiddenMuscles.length ? hiddenMuscles.map(m => `<button type="button" onclick="activeMmtIds.push('${m[0]}'); render();" class="px-2.5 py-1 rounded-full font-semibold phcn-btn-soft">+ ${esc(m[2])}</button>`).join('') : `<span style="color:var(--g-muted)">Đã hiển thị hết các cử động mẫu.</span>`}
+          </div>
+          <div class="pt-2 border-t border-[var(--g-border)] space-y-1.5">
+            <div class="font-bold">Hoặc tự nhập cử động / nhóm cơ khác:</div>
+            <div class="flex gap-1.5">
+              <input id="custom-mmt-input" value="${esc(customMmtName)}" oninput="customMmtName=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomMmt();}" placeholder="VD: Khép ngón tay, Gập háng khi ngồi..." class="phcn-input flex-1 min-w-0 tap px-3 text-xs" />
+              <button type="button" onclick="addCustomMmt()" class="px-3 tap rounded-xl phcn-btn-primary font-bold shrink-0">+ Thêm</button>
+            </div>
+          </div>
+        </div>` : ''}
+      ` : ''}
       <div class="phcn-card p-3 text-xs space-y-1">${opts.map(o=>`<div><span class="mono font-bold mr-1.5" style="color:var(--g-primary)">${o[0]}</span>${esc(o[1])}</div>`).join('')}</div>
       ${muscles.map(([id, reg, label]) => `<div class="phcn-card p-3 space-y-2">
-        <div class="font-bold text-sm">${esc(label)} <span class="text-xs font-normal" style="color:var(--g-muted)">(${reg})</span></div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="font-bold text-sm">${esc(label)} <span class="text-xs font-normal" style="color:var(--g-muted)">(${reg})</span></div>
+          ${isMmt && muscles.length > 1 ? `<button type="button" onclick="activeMmtIds=activeMmtIds.filter(x=>x!=='${id}'); delete responses['${id}_L']; delete responses['${id}_R']; render();" class="text-xs" style="color:var(--g-muted)">Ẩn</button>` : ''}
+        </div>
         ${['L','R'].map(s => `<div class="flex items-center gap-1.5 flex-wrap">
           <span class="text-xs font-semibold w-9" style="color:var(--g-muted)">${s==='L'?'Trái':'Phải'}:</span>
           ${opts.map(o => {
@@ -2092,59 +2311,6 @@ function viewTest() {
           }).join('')}
         </div>`).join('')}
       </div>`).join('')}
-    </div>`;
-  } else if (t.kind === 'tug') {
-    body = `<div class="phcn-card p-4 space-y-3">
-      <div class="p-4 rounded-xl text-center space-y-2" style="background:var(--g-soft)">
-        <div id="sw-readout" class="mono text-4xl font-extrabold" style="color:var(--g-primary)">${fmtTime(swMs)} s</div>
-        <div class="flex flex-wrap justify-center gap-2">
-          <button onclick="toggleSw()" class="tap px-4 rounded-xl phcn-btn-primary text-xs font-bold">${swTimer?'Dừng':'Bắt đầu'}</button>
-          <button onclick="resetSw()" class="tap px-3 rounded-xl phcn-btn-outline text-xs">Đặt lại</button>
-          <button onclick="responses.t1=(swMs/1000).toFixed(1); render();" class="tap px-3 rounded-xl phcn-btn-soft text-xs font-bold">Ghi Lần 1</button>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-        <label>Lần 1 (s)<input type="number" step="0.1" value="${esc(responses.t1??'')}" oninput="responses.t1=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>
-        <label>Lần 2 (s)<input type="number" step="0.1" value="${esc(responses.t2??'')}" oninput="responses.t2=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>
-        <label>Dụng cụ<select onchange="responses.aid=this.value" class="phcn-input w-full tap px-2 mt-1">${['Không dùng','Gậy 1 chân','Gậy 3–4 chân','Khung tập đi'].map(x=>`<option>${x}</option>`).join('')}</select></label>
-      </div>
-    </div>`;
-  } else if (t.kind === 'mwt10') {
-    body = `<div class="phcn-card p-4 space-y-3">
-      <div class="p-4 rounded-xl text-center space-y-2" style="background:var(--g-soft)">
-        <div id="sw-readout" class="mono text-4xl font-extrabold" style="color:var(--g-primary)">${fmtTime(swMs)} s</div>
-        <div class="flex flex-wrap justify-center gap-2">
-          <button onclick="toggleSw()" class="tap px-4 rounded-xl phcn-btn-primary text-xs font-bold">${swTimer?'Dừng':'Bắt đầu'}</button>
-          <button onclick="resetSw()" class="tap px-3 rounded-xl phcn-btn-outline text-xs">Đặt lại</button>
-          <button onclick="save10m('c')" class="tap px-3 rounded-xl phcn-btn-soft text-xs font-bold">Lưu Thoải mái</button>
-          <button onclick="save10m('f')" class="tap px-3 rounded-xl phcn-btn-soft text-xs font-bold">Lưu Tối đa</button>
-        </div>
-      </div>
-      <div class="grid grid-cols-3 gap-2 text-xs">
-        ${['c1','c2','c3'].map((k,i)=>`<label>Thoải mái ${i+1}<input type="number" step="0.01" value="${esc(responses[k]??'')}" oninput="responses.${k}=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>`).join('')}
-        ${['f1','f2','f3'].map((k,i)=>`<label>Tối đa ${i+1}<input type="number" step="0.01" value="${esc(responses[k]??'')}" oninput="responses.${k}=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>`).join('')}
-      </div>
-    </div>`;
-  } else if (t.kind === 'mwt6') {
-    body = `<div class="phcn-card p-4 space-y-3">
-      <div class="p-4 rounded-xl text-center space-y-2" style="background:var(--g-soft)">
-        <div id="cd-readout" class="mono text-4xl font-extrabold" style="color:var(--g-primary)">${fmtTime(cdMs)}</div>
-        <div class="flex flex-wrap justify-center gap-2">
-          <button onclick="toggleCd()" class="tap px-4 rounded-xl phcn-btn-primary text-xs font-bold">${cdTimer?'Tạm dừng':'Bắt đầu 6:00'}</button>
-          <button onclick="responses.laps=Number(responses.laps||0)+1; render();" class="tap px-3 rounded-xl phcn-btn-soft text-xs font-bold">+1 vòng (${responses.laps||0})</button>
-          <button onclick="resetCd()" class="tap px-3 rounded-xl phcn-btn-outline text-xs">Đặt lại</button>
-        </div>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-        <label>Dài 1 vòng (m)<input type="number" value="${esc(responses.lapLen??30)}" oninput="responses.lapLen=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>
-        <label>Số vòng<input type="number" value="${esc(responses.laps??0)}" oninput="responses.laps=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>
-        <label>Mét lẻ<input type="number" value="${esc(responses.partial??'')}" oninput="responses.partial=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>
-        <label>Tổng mét<input type="number" value="${esc(responses.direct??'')}" oninput="responses.direct=this.value; updateSumOnly();" class="phcn-input w-full tap px-2 mt-1" /></label>
-      </div>
-      <div class="grid grid-cols-2 gap-2 text-xs">
-        <label>SpO₂ trước (%)<input type="number" value="${esc(responses.spo2Pre??'')}" oninput="responses.spo2Pre=this.value; updateSumOnly();" class="phcn-input w-full h-10 px-2 mt-1" /></label>
-        <label>SpO₂ sau (%)<input type="number" value="${esc(responses.spo2Post??'')}" oninput="responses.spo2Post=this.value; updateSumOnly();" class="phcn-input w-full h-10 px-2 mt-1" /></label>
-      </div>
     </div>`;
   }
 
@@ -2171,7 +2337,14 @@ function viewCompare() {
     <div class="font-bold">Chưa có dữ liệu so sánh</div>
     <button onclick="loadDemo(); go('compare');" class="tap px-4 rounded-xl phcn-btn-primary text-xs font-bold">Nạp dữ liệu mẫu &amp; Xem biểu đồ</button>
   </div>`;
-  const pid = state.patients.some(p => p.id===selectedPtId) ? selectedPtId : state.patients[0].id;
+  const cq = norm(compareSearch.trim());
+  const matchedPts = state.patients.filter(p => {
+    if (!cq) return true;
+    const cond = getCondition(p.conditionId);
+    return norm(`${p.name} ${p.address||''} ${p.department||''} ${p.conditionText||''} ${p.dx||''} ${cond.short}`).includes(cq);
+  });
+  const pool = matchedPts.length ? matchedPts : state.patients;
+  const pid = pool.some(p => p.id===selectedPtId) ? selectedPtId : pool[0].id;
   const recs = state.records.filter(r => r.patientId===pid && r.res.score!==null).sort((a,b)=>new Date(a.at)-new Date(b.at));
   const testsAvail = [...new Set(recs.map(r => r.testId))];
   const tid = testsAvail[0];
@@ -2180,9 +2353,18 @@ function viewCompare() {
 
   return `<div class="space-y-4">
     <h1 class="text-lg font-extrabold">So sánh &amp; Biểu đồ Tiến triển</h1>
-    <select onchange="selectedPtId=this.value; render();" class="phcn-input w-full tap px-3 text-sm">
-      ${state.patients.map(p=>`<option value="${p.id}" ${p.id===pid?'selected':''}>${esc(p.name)} (${esc(getCondition(p.conditionId).short)})</option>`).join('')}
-    </select>
+    <div class="space-y-2">
+      <div class="flex gap-1.5 items-center">
+        <input id="compare-pt-search" type="search" value="${esc(compareSearch)}" oninput="compareSearch=this.value; render(); setTimeout(function(){var el=document.getElementById('compare-pt-search'); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);}},0);" placeholder="🔎 Tìm bệnh nhân theo tên, địa chỉ, khoa, bệnh lý..." class="phcn-input flex-1 min-w-0 tap px-3 text-sm" />
+        ${compareSearch ? `<button type="button" onclick="compareSearch=''; render();" class="px-2.5 tap rounded-xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
+      </div>
+      ${cq && matchedPts.length ? `<div class="flex flex-wrap gap-1.5">
+        ${matchedPts.slice(0, 8).map(p => `<button type="button" onclick="selectedPtId='${p.id}'; compareSearch=''; render();" class="px-2.5 py-1 rounded-full text-xs font-bold ${p.id===pid?'phcn-chip-active':'phcn-btn-soft'}">${esc(p.name)}</button>`).join('')}
+      </div>` : (cq && !matchedPts.length ? `<div class="text-xs px-2" style="color:#b45309">Không tìm thấy bệnh nhân khớp “${esc(compareSearch)}”.</div>` : '')}
+      <select onchange="selectedPtId=this.value; render();" class="phcn-input w-full tap px-3 text-sm">
+        ${pool.map(p=>`<option value="${p.id}" ${p.id===pid?'selected':''}>${esc(p.name)} (${esc(p.conditionText||getCondition(p.conditionId).short)})</option>`).join('')}
+      </select>
+    </div>
     ${!series.length ? `<div class="phcn-card p-5 text-center text-xs" style="color:var(--g-muted)">Chưa có kết quả định lượng cho bệnh nhân này.</div>` : (() => {
       const first = series[0], last = series[series.length-1];
       const delta = Math.round((last.res.score-first.res.score)*100)/100;
@@ -2265,90 +2447,101 @@ function buildPatientIcfInsights(pt) {
   const latestByTest = {};
   recs.forEach(r => { if (!latestByTest[r.testId]) latestByTest[r.testId] = r; });
 
-  const bodyTests = ['pain', 'rom', 'mmt', 'mas', 'brunnstrom', 'borg'];
-  const activityTests = ['lysholm', 'mas_cs', 'bbs', 'bi', 'tug', 'mwt10', 'mwt6', 'fac', 'odi', 'quickdash', 'mmrc', 'gmfcs', 'macs'];
+  const bodyTests = ['pain', 'rom', 'mmt', 'mas', 'borg'];
+  const activityTests = ['lysholm', 'mas_cs', 'bbs', 'bi', 'fac', 'odi', 'quickdash', 'mmrc', 'gmfcs', 'macs'];
 
   const summaryRows = [];
   const suggestions = { body: [], activity: [], participation: [], env: [], personal: [] };
 
-  // 1. Fracture info (if recorded)
+  // 1. Fracture info (short clinical format)
   if (pt.fracture && Object.values(pt.fracture).some(Boolean)) {
-    const parts = [
-      pt.fracture.site && `Vị trí: ${pt.fracture.site}`,
-      pt.fracture.type && `Kiểu: ${pt.fracture.type}`,
-      pt.fracture.callus && `Can: ${pt.fracture.callus}`,
-      pt.fracture.time && `Thời gian: ${pt.fracture.time}`,
-      pt.fracture.fixation && `KHX: ${pt.fracture.fixation}`,
+    const shortParts = [
+      pt.fracture.type,
+      pt.fracture.callus,
+      pt.fracture.time,
+      pt.fracture.fixation,
     ].filter(Boolean);
-    const txt = `Gãy xương (${parts.join(', ')})`;
-    summaryRows.push({ label: 'Gãy xương / KHX', value: parts.join(' • '), bucketLabel: 'Cấu trúc' });
+    const title = pt.fracture.site ? `Gãy ${pt.fracture.site}` : 'Gãy xương';
+    const txt = shortParts.length ? `${title} (${shortParts.join(', ')})` : title;
+    summaryRows.push({ label: 'Gãy xương', value: txt, bucketLabel: 'Cấu trúc' });
     suggestions.body.push(txt);
     if ((pt.fracture.callus || '').toLowerCase().includes('chưa có can')) {
-      suggestions.activity.push('Hạn chế chịu lực tại chi gãy theo chỉ định bác sĩ');
+      suggestions.activity.push('Hạn chế chịu lực chi gãy');
     }
   }
 
-  // 2. Saved test records (latest per test)
+  // 2. Saved test records (concise)
   Object.values(latestByTest).forEach(r => {
-    const line = `${r.abbr}: ${r.res.display}${r.res.cls && !r.res.cls.includes('Chưa') ? ' (' + r.res.cls + ')' : ''}`;
+    const clsShort = (r.res.cls && !r.res.cls.includes('Chưa') && !r.res.cls.includes('0 =') && !r.res.cls.includes('Đã ghi'))
+      ? r.res.cls.split(' (')[0].split(' – ')[0]
+      : '';
+    const shortLine = `${r.abbr}: ${r.res.display.replace(/\s+/g, '')}${clsShort ? ` (${clsShort})` : ''}`;
+
     if (bodyTests.includes(r.testId)) {
-      summaryRows.push({ label: r.abbr, value: r.res.display + (r.res.cls ? ' • ' + r.res.cls : ''), bucketLabel: 'Chức năng' });
-      if (r.testId === 'rom' && r.res.rows && r.res.rows.length) {
-        suggestions.body.push(`ROM: ${r.res.rows.slice(0,3).map(x => x[0] + ' ' + x[1].split(' (')[0]).join('; ')}`);
+      summaryRows.push({ label: r.abbr, value: r.res.display + (clsShort ? ' • ' + clsShort : ''), bucketLabel: 'Chức năng' });
+      if (r.testId === 'pain') {
+        const painBits = (r.res.rows || [])
+          .filter(x => x[0] === 'Khi nghỉ ngơi' || x[0] === 'Khi vận động')
+          .map(x => `${x[0] === 'Khi nghỉ ngơi' ? 'nghỉ' : 'VĐ'} ${x[1].split(' ')[0]}`);
+        suggestions.body.push(painBits.length ? `Đau: ${painBits.join(', ')}` : `Đau: ${r.res.display}`);
+      } else if (r.testId === 'rom' && r.res.rows && r.res.rows.length) {
+        const romShort = r.res.rows.slice(0, 3).map(x => {
+          const val = x[1].split(' (')[0].replace(/AROM\s*/,'A:').replace(/PROM\s*/,'P:').replace(/\s*\|\s*/,'/');
+          return `${x[0].replace('Khớp ', '').replace('Trái', 'T').replace('Phải', 'P')} ${val}`;
+        }).join('; ');
+        suggestions.body.push(`ROM: ${romShort}`);
       } else if (r.testId === 'mmt' && r.res.rows && r.res.rows.length) {
-        suggestions.body.push(`Sức cơ MMT: ${r.res.rows.slice(0,4).map(x => x[0] + ' (' + x[1] + ')').join('; ')}`);
+        const mmtShort = r.res.rows.slice(0, 4).map(x => `${x[0].split(' (')[0]} ${x[1].replace(/\s*\|\s*/,' ')}`).join('; ');
+        suggestions.body.push(`MMT: ${mmtShort}`);
       } else {
-        suggestions.body.push(line);
+        suggestions.body.push(shortLine);
       }
       if (r.testId === 'pain' && r.res.score >= 7) {
-        suggestions.participation.push('Hạn chế sinh hoạt và công việc do đau nhiều');
+        suggestions.participation.push('Hạn chế SH/công việc do đau nhiều');
       }
     } else if (activityTests.includes(r.testId)) {
-      summaryRows.push({ label: r.abbr, value: r.res.display + (r.res.cls ? ' • ' + r.res.cls : ''), bucketLabel: 'Hoạt động' });
-      suggestions.activity.push(line);
+      summaryRows.push({ label: r.abbr, value: r.res.display + (clsShort ? ' • ' + clsShort : ''), bucketLabel: 'Hoạt động' });
+      suggestions.activity.push(shortLine);
       if (r.testId === 'bbs' && r.res.score !== null) {
-        if (r.res.score <= 20) suggestions.participation.push('Hạn chế tham gia đi lại ngoài trời do nguy cơ té ngã cao');
-        else if (r.res.score >= 41) suggestions.participation.push('Có thể tự đi lại tương đối độc lập trong sinh hoạt thường ngày');
-      }
-      if (r.testId === 'mwt10' && r.res.score !== null) {
-        if (r.res.score > 0.8) suggestions.participation.push('Đạt ngưỡng tốc độ đi lại cộng đồng (>0,8 m/s)');
-        else if (r.res.score < 0.4) suggestions.participation.push('Chủ yếu đi lại trong nhà (<0,4 m/s)');
+        if (r.res.score <= 20) suggestions.participation.push('Hạn chế đi ngoài trời (nguy cơ ngã cao)');
+        else if (r.res.score >= 41) suggestions.participation.push('Tự đi lại tương đối độc lập');
       }
       if (r.testId === 'lysholm' && r.res.score !== null && r.res.score < 65) {
-        suggestions.participation.push('Hạn chế thể thao, lao động nặng và lên xuống cầu thang');
+        suggestions.participation.push('Hạn chế thể thao, cầu thang');
       }
       if (r.testId === 'quickdash' && r.res.score !== null && r.res.score >= 40) {
-        suggestions.participation.push('Hạn chế công việc / thao tác cần lực bằng tay');
+        suggestions.participation.push('Hạn chế lao động / thao tác tay');
       }
     }
   });
 
-  // 3. Recorded clinical special tests (Âm / Dương / Nghi ngờ)
+  // 3. Clinical special tests (concise short names)
   const checks = (state.examChecks && state.examChecks[pt.id]) || {};
   const cond = getCondition(pt.conditionId);
   const posNames = [], negNames = [], eqNames = [];
   cond.clinicalTests.forEach(ct => {
     const v = checks[ct.id];
-    if (v === 'pos') posNames.push(ct.name);
-    else if (v === 'neg') negNames.push(ct.name);
-    else if (v === 'eq') eqNames.push(ct.name);
+    const sn = ct.name.split(' (')[0].replace(/ Test$| Sign$/i, '');
+    if (v === 'pos') posNames.push(sn);
+    else if (v === 'neg') negNames.push(sn);
+    else if (v === 'eq') eqNames.push(sn);
   });
   if (posNames.length) {
-    summaryRows.push({ label: 'Nghiệm pháp (+)', value: posNames.join(', '), bucketLabel: 'Cấu trúc' });
-    suggestions.body.push(`Nghiệm pháp dương tính (+): ${posNames.join(', ')}`);
+    summaryRows.push({ label: 'NP(+)', value: posNames.join(', '), bucketLabel: 'Cấu trúc' });
+    suggestions.body.push(`NP(+): ${posNames.join(', ')}`);
   }
   if (eqNames.length) {
-    summaryRows.push({ label: 'Nghiệm pháp (?)', value: eqNames.join(', '), bucketLabel: 'Cấu trúc' });
-    suggestions.body.push(`Nghiệm pháp nghi ngờ (?): ${eqNames.join(', ')}`);
+    summaryRows.push({ label: 'NP(?)', value: eqNames.join(', '), bucketLabel: 'Cấu trúc' });
+    suggestions.body.push(`NP(?): ${eqNames.join(', ')}`);
   }
   if (negNames.length) {
-    summaryRows.push({ label: 'Nghiệm pháp (-)', value: negNames.join(', '), bucketLabel: 'Cấu trúc' });
-    suggestions.body.push(`Nghiệm pháp âm tính (-): ${negNames.join(', ')}`);
+    summaryRows.push({ label: 'NP(-)', value: negNames.join(', '), bucketLabel: 'Cấu trúc' });
+    suggestions.body.push(`NP(-): ${negNames.join(', ')}`);
   }
 
-  // Personal context from patient age
+  // Personal context from patient age (concise)
   if (pt.age) {
-    suggestions.personal.push(pt.age >= 60 ? `Tuổi cao (${pt.age} tuổi)` : `Tuổi: ${pt.age}`);
+    suggestions.personal.push(pt.age >= 60 ? `${pt.age}t (cao tuổi)` : `${pt.age} tuổi`);
   }
 
   return { summaryRows, suggestions };
@@ -2519,9 +2712,13 @@ function saveRecord() {
   if (!res.ans) return toast('Chưa nhập điểm.');
   if (!selectedPtId) return toast('Chọn bệnh nhân trước khi lưu.');
   const retest = document.getElementById('save-retest')?.value || '';
-  state.records.unshift({ id:'r_'+Date.now(), patientId:selectedPtId, testId:t.id, abbr:t.abbr, testName:t.nameVi, version:t.version, at:new Date().toISOString(), evaluator, notes, res });
-  state.patients = state.patients.map(p => p.id===selectedPtId ? { ...p, status:'tested', retestDate:retest } : p);
-  saveState(); toast('Đã lưu kết quả & hẹn ngày test lại!');
+  const rec = { id:'r_'+Date.now(), patientId:selectedPtId, testId:t.id, abbr:t.abbr, testName:t.nameVi, version:t.version, at:new Date().toISOString(), evaluator, notes, res };
+  state.records.unshift(rec);
+  state.patients = state.patients.map(p => p.id===selectedPtId ? { ...p, status:'new', retestDate:retest } : p);
+  lastSavedRec = rec;
+  saveState();
+  toast(`Đã lưu ${t.abbr}! Chọn test tiếp theo bên dưới.`);
+  render();
 }
 function openPreviewReport(recObj) {
   let rec = recObj;
@@ -2578,7 +2775,7 @@ function resetCd() { clearInterval(cdTimer); cdTimer=null; cdMs=360000; render()
 function loadDemo() {
   if (state.patients.some(p => p.id==='demo_k1')) return toast('Đã có dữ liệu mẫu.');
   const today = todayStr();
-  const p1 = { id:'demo_k1', name:'[MẪU] BN Khớp gối', age:45, gender:'male', address:'Hà Nội (Giả lập)', department:'Chấn thương', conditionId:'knee', conditionText:'Chấn thương khớp gối', status:'tested', dx:'Đứt ACL gối phải (Giả lập)', retestDate:addDaysStr(14) };
+  const p1 = { id:'demo_k1', name:'[MẪU] BN Khớp gối', age:45, gender:'male', address:'Hà Nội (Giả lập)', department:'Chấn thương', conditionId:'knee', conditionText:'Chấn thương khớp gối', status:'new', dx:'Đứt ACL gối phải (Giả lập)', retestDate:addDaysStr(14) };
   const p2 = { id:'demo_s1', name:'[MẪU] BN Đột quỵ', age:65, gender:'male', address:'TP.HCM (Giả lập)', department:'Thần kinh', conditionId:'stroke', conditionText:'Đột quỵ / Liệt nửa người', status:'due', dx:'Yếu ½ người T / đột quỵ xuất huyết não mạn (Giả lập)', retestDate:today };
   state.patients.unshift(p1, p2);
   state.goals = state.goals || {};

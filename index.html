@@ -957,9 +957,11 @@ function getGroupIdOfCondition(cid) {
 
 // ================= STATE =================
 const STORE_KEY = 'phcn_green_v3';
+const DEFAULT_DEPARTMENTS = ['PHCN', 'Thần kinh', 'Chấn thương'];
 let state = loadState();
 let page = 'home';
 let ptFilter = 'all';
+let ptDeptFilter = 'all';
 let condId = 'knee';
 let condGroupFilter = 'all';
 let condTab = 'tests';
@@ -980,10 +982,21 @@ let cdTimer = null, cdMs = 360000, cdEnd = 0;
 function todayStr() { const d = new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
 function addDaysStr(n) { const d = new Date(); d.setDate(d.getDate()+n); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
 function loadState() {
-  try { const raw = localStorage.getItem(STORE_KEY); if (raw) return JSON.parse(raw); } catch {}
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const d = JSON.parse(raw); return { icf: {}, customDepartments: [], ...d }; } } catch {}
   // Migrate from v2 if present
-  try { const v2 = localStorage.getItem('phcn_green_v2'); if (v2) { const d = JSON.parse(v2); return { icf: {}, ...d }; } } catch {}
-  return { patients: [], records: [], examChecks: {}, icf: {}, evaluator: '' };
+  try { const v2 = localStorage.getItem('phcn_green_v2'); if (v2) { const d = JSON.parse(v2); return { icf: {}, customDepartments: [], ...d }; } } catch {}
+  return { patients: [], records: [], examChecks: {}, icf: {}, customDepartments: [], evaluator: '' };
+}
+function getAllDepartments() {
+  const custom = Array.isArray(state.customDepartments) ? state.customDepartments : [];
+  const ptDepts = (state.patients || []).map(p => (p.department || '').trim()).filter(Boolean);
+  const seen = new Set();
+  const out = [];
+  [...DEFAULT_DEPARTMENTS, ...custom, ...ptDepts].forEach(name => {
+    const k = norm(name);
+    if (name && !seen.has(k)) { seen.add(k); out.push(name); }
+  });
+  return out;
 }
 function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
 function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.add('hidden'), 2600); }
@@ -1239,9 +1252,13 @@ function viewHome() {
 }
 
 function viewPatients() {
+  const depts = getAllDepartments();
   const counts = { all:state.patients.length, new:0, tested:0, due:0, discharged:0 };
   state.patients.forEach(p => { counts[getEffectiveStatus(p)]++; });
-  const list = state.patients.filter(p => ptFilter==='all' || getEffectiveStatus(p)===ptFilter);
+  const list = state.patients.filter(p =>
+    (ptFilter==='all' || getEffectiveStatus(p)===ptFilter) &&
+    (ptDeptFilter==='all' || (p.department || '')===ptDeptFilter)
+  );
   const editPt = editingPtId ? state.patients.find(p => p.id===editingPtId) : null;
   if (!pfDraft) {
     const cid = editPt?.conditionId || 'knee';
@@ -1249,6 +1266,9 @@ function viewPatients() {
       name: editPt?.name || '',
       age: editPt?.age ?? '',
       gender: editPt?.gender || 'male',
+      department: editPt?.department || '',
+      addingDept: false,
+      newDept: '',
       groupId: getGroupIdOfCondition(cid),
       conditionId: cid,
       status: editPt?.status || 'new',
@@ -1271,6 +1291,7 @@ function viewPatients() {
   }
   const dxChips = DX_SUGGESTIONS[pfDraft.conditionId] || [];
   const showFxBox = pfDraft.conditionId === 'fracture' || pfDraft.showFx;
+  const hasAnyDept = state.patients.some(p => (p.department || '').trim());
 
   return `<div class="space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1292,6 +1313,22 @@ function viewPatients() {
             <option value="female" ${pfDraft.gender==='female'?'selected':''}>Nữ</option>
             <option value="other" ${pfDraft.gender==='other'?'selected':''}>Khác</option>
           </select></label>
+        </div>
+        <div class="sm:col-span-2 space-y-1.5">
+          <label class="block font-semibold">Khoa điều trị</label>
+          <div class="flex gap-1.5 items-center">
+            <select id="pf-dept" onchange="onDeptSelect(this.value)" class="phcn-input flex-1 min-w-0 tap px-2.5 text-sm font-normal">
+              <option value="" ${!pfDraft.department?'selected':''}>— Chọn khoa —</option>
+              ${depts.map(d => `<option value="${esc(d)}" ${pfDraft.department===d?'selected':''}>${esc(d)}</option>`).join('')}
+              <option value="__add__">+ Thêm khoa mới...</option>
+            </select>
+            <button type="button" onclick="pfDraft.addingDept=!pfDraft.addingDept; render(); setTimeout(function(){var el=document.getElementById('pf-new-dept'); if(el) el.focus();},20);" class="px-3 tap rounded-xl phcn-btn-soft text-xs font-bold shrink-0">+ Thêm</button>
+          </div>
+          ${pfDraft.addingDept ? `<div class="flex gap-1.5 items-center pt-1">
+            <input id="pf-new-dept" value="${esc(pfDraft.newDept||'')}" oninput="pfDraft.newDept=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddDept();}" placeholder="Nhập tên khoa mới (VD: Lão khoa, Nhi, Tim mạch...)" class="phcn-input flex-1 min-w-0 tap px-3 text-sm font-normal" />
+            <button type="button" onclick="confirmAddDept()" class="px-3 tap rounded-xl phcn-btn-primary text-xs font-bold shrink-0">Lưu khoa</button>
+            <button type="button" onclick="pfDraft.addingDept=false; pfDraft.newDept=''; render();" class="px-2.5 tap rounded-xl phcn-btn-outline text-xs font-semibold shrink-0">Hủy</button>
+          </div>` : ''}
         </div>
         <label class="block font-semibold">1. Loại bệnh / Chuyên khoa<select id="pf-group" onchange="onFormGroupChange(this.value)" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
           ${CONDITION_GROUPS.map(g => `<option value="${g.id}" ${pfDraft.groupId===g.id?'selected':''}>${g.name}</option>`).join('')}
@@ -1340,10 +1377,19 @@ function viewPatients() {
       <button onclick="savePatient()" class="w-full tap rounded-xl phcn-btn-primary text-sm font-bold">${editPt ? 'Lưu cập nhật' : 'Lưu bệnh nhân'}</button>
     </div>
 
-    <div class="tab-strip flex gap-1.5 pb-1">
-      ${[['all','Tất cả'],['new','Mới vào'],['tested','Đã test'],['due','Đến lúc test lại'],['discharged','Đã ra viện']].map(([k,lbl]) =>
-        `<button onclick="ptFilter='${k}'; render();" class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold ${ptFilter===k?'phcn-chip-active':'phcn-chip'}">${lbl} (${counts[k]})</button>`
-      ).join('')}
+    <div class="space-y-1.5">
+      <div class="tab-strip flex gap-1.5 pb-1">
+        ${[['all','Tất cả'],['new','Mới vào'],['tested','Đã test'],['due','Đến lúc test lại'],['discharged','Đã ra viện']].map(([k,lbl]) =>
+          `<button onclick="ptFilter='${k}'; render();" class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold ${ptFilter===k?'phcn-chip-active':'phcn-chip'}">${lbl} (${counts[k]})</button>`
+        ).join('')}
+      </div>
+      ${hasAnyDept ? `<div class="tab-strip flex gap-1.5 pb-1">
+        <button onclick="ptDeptFilter='all'; render();" class="whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold ${ptDeptFilter==='all'?'phcn-chip-active':'phcn-chip'}">Tất cả khoa</button>
+        ${depts.map(d => {
+          const cnt = state.patients.filter(p => (p.department||'')===d).length;
+          return `<button onclick="ptDeptFilter='${esc(d).replace(/'/g,"\\'")}'; render();" class="whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold ${ptDeptFilter===d?'phcn-chip-active':'phcn-chip'}">Khoa ${esc(d)} (${cnt})</button>`;
+        }).join('')}
+      </div>` : ''}
     </div>
 
     <div class="space-y-3">
@@ -1364,6 +1410,7 @@ function viewPatients() {
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_META[eff].cls}">${STATUS_META[eff].label}</span>
+                ${p.department ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white border border-[var(--g-border-strong)]" style="color:var(--g-primary)">Khoa: ${esc(p.department)}</span>` : ''}
                 <span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background:var(--g-soft);color:var(--g-primary)">${esc(grp?.name||'')} • ${esc(cond.short)}</span>
               </div>
               <div class="font-extrabold text-base mt-1">${esc(p.name)}${p.age?` <span class="text-xs font-normal" style="color:var(--g-muted)">(${p.age}t)</span>`:''}</div>
@@ -1939,9 +1986,44 @@ function applyAllIcfInsights(pid) {
   toast('Đã điền gợi ý từ kết quả test vào khung ICF!');
   render();
 }
+function onDeptSelect(val) {
+  if (!pfDraft) return;
+  if (val === '__add__') {
+    pfDraft.addingDept = true;
+    render();
+    setTimeout(function() { const el = document.getElementById('pf-new-dept'); if (el) el.focus(); }, 20);
+  } else {
+    pfDraft.department = val;
+    pfDraft.addingDept = false;
+  }
+}
+function confirmAddDept() {
+  if (!pfDraft) return;
+  const raw = (pfDraft.newDept ?? document.getElementById('pf-new-dept')?.value ?? '').trim();
+  if (!raw) return toast('Vui lòng nhập tên khoa.');
+  const existing = getAllDepartments().find(d => norm(d) === norm(raw));
+  if (existing) {
+    pfDraft.department = existing;
+    pfDraft.addingDept = false;
+    pfDraft.newDept = '';
+    toast(`Đã chọn khoa "${existing}".`);
+    render();
+    return;
+  }
+  state.customDepartments = Array.isArray(state.customDepartments) ? state.customDepartments : [];
+  state.customDepartments.push(raw);
+  pfDraft.department = raw;
+  pfDraft.addingDept = false;
+  pfDraft.newDept = '';
+  saveState();
+  toast(`Đã thêm khoa "${raw}"!`);
+  render();
+}
 function savePatient() {
   const name = (pfDraft?.name ?? document.getElementById('pf-name').value).trim();
   if (!name) return toast('Vui lòng nhập Họ tên.');
+  const deptSel = pfDraft?.department ?? document.getElementById('pf-dept')?.value ?? '';
+  const department = deptSel === '__add__' ? '' : deptSel.trim();
   const fx = pfDraft?.fx && Object.values(pfDraft.fx).some(v => String(v||'').trim()) ? {
     site: (pfDraft.fx.site||'').trim(),
     type: (pfDraft.fx.type||'').trim(),
@@ -1954,6 +2036,7 @@ function savePatient() {
     name,
     age: Number(pfDraft?.age ?? document.getElementById('pf-age').value)||undefined,
     gender: pfDraft?.gender ?? document.getElementById('pf-gender').value,
+    department: department || undefined,
     conditionId: pfDraft?.conditionId ?? document.getElementById('pf-cond').value,
     status: pfDraft?.status ?? document.getElementById('pf-status').value,
     dx: (pfDraft?.dx ?? document.getElementById('pf-dx').value).trim(),
@@ -2018,6 +2101,7 @@ function openPreviewReport(recObj) {
     <div class="grid grid-cols-2 gap-1.5 text-xs p-3 rounded-xl" style="background:var(--g-bg);border:1px solid var(--g-border)">
       <div><strong>Họ tên:</strong> ${esc(pt?.name||'—')}</div>
       <div><strong>Tuổi:</strong> ${pt?.age?pt.age+' tuổi':'—'}</div>
+      ${pt?.department ? `<div class="col-span-2"><strong>Khoa:</strong> ${esc(pt.department)}</div>` : ''}
       <div class="col-span-2"><strong>Chẩn đoán:</strong> ${esc(pt?.dx||getCondition(pt?.conditionId).name||'—')}</div>
       ${fxSummary ? `<div class="col-span-2"><strong>Gãy xương / KHX:</strong> ${esc(fxSummary)}</div>` : ''}
     </div>
@@ -2044,8 +2128,8 @@ function resetCd() { clearInterval(cdTimer); cdTimer=null; cdMs=360000; render()
 function loadDemo() {
   if (state.patients.some(p => p.id==='demo_k1')) return toast('Đã có dữ liệu mẫu.');
   const today = todayStr();
-  const p1 = { id:'demo_k1', name:'[MẪU] BN Khớp gối (ACL)', age:45, gender:'male', conditionId:'knee', status:'tested', dx:'Đứt ACL gối phải (Giả lập)', retestDate:addDaysStr(14) };
-  const p2 = { id:'demo_s1', name:'[MẪU] BN Đột quỵ', age:65, gender:'male', conditionId:'stroke', status:'due', dx:'Yếu ½ người T / đột quỵ xuất huyết não mạn (Giả lập)', retestDate:today };
+  const p1 = { id:'demo_k1', name:'[MẪU] BN Khớp gối (ACL)', age:45, gender:'male', department:'Chấn thương', conditionId:'knee', status:'tested', dx:'Đứt ACL gối phải (Giả lập)', retestDate:addDaysStr(14) };
+  const p2 = { id:'demo_s1', name:'[MẪU] BN Đột quỵ', age:65, gender:'male', department:'Thần kinh', conditionId:'stroke', status:'due', dx:'Yếu ½ người T / đột quỵ xuất huyết não mạn (Giả lập)', retestDate:today };
   state.patients.unshift(p1, p2);
   const ly = getTest('lysholm');
   state.records.unshift(

@@ -410,24 +410,6 @@ const TESTS = [
     purpose: 'Đánh giá sức cơ từng nhóm cơ.', contra: 'Không kháng tối đa qua xương/gân mới liền.', equip: 'Giường khám.', steps: 'Thử bên lành trước.', refs: 'MRC (1976).',
   },
   {
-    id: 'tug', abbr: 'TUG', nameVi: 'Đứng dậy và Đi 3 mét', nameEn: 'Timed Up and Go',
-    kind: 'tug', unit: 'giây', higherBetter: false,
-    version: 'Podsiadlo & Richardson (1991)',
-    purpose: 'Đánh giá nhanh di chuyển chức năng & nguy cơ té ngã.', contra: 'Không thử nếu không đứng/đi an toàn.', equip: 'Ghế tay vịn, vạch 3 m, đồng hồ.', steps: 'Bấm từ “Bắt đầu” đến khi ngồi tựa ghế.', refs: 'Podsiadlo (1991); Shumway-Cook (2000).',
-  },
-  {
-    id: 'mwt10', abbr: '10MWT', nameVi: 'Test Đi bộ 10 mét', nameEn: '10 Meter Walk Test',
-    kind: 'mwt10', unit: 'm/s', higherBetter: true,
-    version: 'Bohannon (1997) / Perry (1995)',
-    purpose: 'Đo tốc độ đi bộ thoải mái và tối đa (m/s).', contra: 'Không thử nếu không đi được 10 m an toàn.', equip: 'Hành lang 10 m, đồng hồ.', steps: 'Đo 6 m giữa.', refs: 'Perry (1995).',
-  },
-  {
-    id: 'mwt6', abbr: '6MWT', nameVi: 'Test Đi bộ 6 phút', nameEn: '6 Minute Walk Test',
-    kind: 'mwt6', unit: 'm', higherBetter: true,
-    version: 'ATS (2002)',
-    purpose: 'Đo sức bền chức năng trong 6 phút.', contra: 'NMCT/đau ngực không ổn định 1 tháng; mạch >120; HA >180/100.', equip: 'Hành lang 30 m, SpO₂, đồng hồ 6:00.', steps: 'Ghi vòng × dài + mét lẻ + sinh hiệu.', refs: 'ATS (2002).',
-  },
-  {
     id: 'fac', abbr: 'FAC', nameVi: 'Phân loại Đi lại Chức năng', nameEn: 'Functional Ambulation Categories',
     kind: 'sum', max: 5, min: 0, unit: 'mức', higherBetter: true,
     version: 'Holden et al. (1984)', purpose: 'Phân loại mức hỗ trợ người khi đi.', contra: 'Không thử cầu thang khi chưa vững.', equip: 'Hành lang.', steps: 'Chọn 1 mức.', refs: 'Holden (1984).',
@@ -506,8 +488,8 @@ const TESTS = [
 const CONDITIONS = [
   {
     id: 'knee', name: 'Chấn thương khớp gối', short: 'Khớp gối',
-    defaultRomJoints: ['hip', 'knee', 'ankle'], // Đúng phiếu ảnh: Háng + Gối + Cổ chân!
-    testIds: ['lysholm', 'pain', 'rom', 'mmt', 'tug', 'mwt10'],
+    defaultRomJoints: ['knee'],
+    testIds: ['lysholm', 'pain', 'rom', 'mmt'],
     clinicalTests: [
       { id: 'lachman', name: 'Lachman Test (ACL)', how: 'Gối gập 20–30°, giữ đùi kéo mâm chày ra trước.', pos: 'Mâm chày trượt trước quá mức / mất điểm dừng cứng.' },
       { id: 'drawer_a', name: 'Ngăn kéo trước / sau (ACL / PCL)', how: 'Nằm ngửa gối gập 90°, kéo ra trước hoặc đẩy ra sau.', pos: 'Dịch chuyển bất thường so với bên lành.' },
@@ -533,7 +515,7 @@ const CONDITIONS = [
   {
     id: 'stroke', name: 'Đột quỵ / Liệt nửa người', short: 'Đột quỵ',
     defaultRomJoints: ['shoulder', 'elbow', 'wrist', 'hip', 'knee', 'ankle'],
-    testIds: ['mas_cs', 'mas', 'brunnstrom', 'bbs', 'bi', 'tug', 'mwt10', 'fac', 'mmt', 'pain', 'rom'],
+    testIds: ['mas_cs', 'mas', 'brunnstrom', 'bbs', 'bi', 'fac', 'mmt', 'pain', 'rom'],
     clinicalTests: [
       { id: 'barre', name: 'Nghiệm pháp Barre (tay / chân)', how: 'Giơ 2 tay 90° nhắm mắt hoặc nâng 2 chân 90°.', pos: 'Bên liệt rơi sớm hơn bên lành.' },
       { id: 'ftn', name: 'Ngón tay – Mũi (điều hợp)', how: 'Chạm ngón trỏ mũi rồi chạm ngón người khám.', pos: 'Rối tầm / run chủ đích.' },
@@ -556,7 +538,7 @@ const CONDITIONS = [
   },
   {
     id: 'lbp', name: 'Đau thắt lưng / Thoát vị đĩa đệm', short: 'Đau thắt lưng',
-    defaultRomJoints: ['lumbar', 'hip'],
+    defaultRomJoints: ['lumbar'],
     testIds: ['pain', 'odi', 'rom', 'mmt'],
     clinicalTests: [
       { id: 'slr', name: 'Lasègue / Straight Leg Raise (SLR)', how: 'Nằm ngửa nâng thẳng chân thụ động giữ gối duỗi.', pos: 'Đau lan dưới gối góc 30–70°.' },
@@ -578,7 +560,7 @@ const CONDITIONS = [
   },
   {
     id: 'neck', name: 'Đau cổ – vai gáy / Thoái hóa CS cổ', short: 'Cổ – vai gáy',
-    defaultRomJoints: ['cervical', 'shoulder'],
+    defaultRomJoints: ['cervical'],
     testIds: ['pain', 'rom', 'mmt'],
     clinicalTests: [
       { id: 'spurling', name: 'Spurling Test', how: 'Xoay–nghiêng cổ bên đau, ấn dọc trục nhẹ.', pos: 'Tái tạo đau/tê lan cánh tay.' },
@@ -595,7 +577,7 @@ const CONDITIONS = [
   },
   {
     id: 'shoulder', name: 'Viêm quanh khớp vai / Rách chóp xoay', short: 'Khớp vai',
-    defaultRomJoints: ['shoulder', 'elbow', 'cervical'],
+    defaultRomJoints: ['shoulder'],
     testIds: ['pain', 'rom', 'mmt'],
     clinicalTests: [
       { id: 'neer', name: 'Neer Impingement Sign', how: 'Giữ bả vai, nâng thụ động tay xoay trong.', pos: 'Đau khoang dưới mỏm cùng.' },
@@ -648,7 +630,7 @@ const CONDITIONS = [
   {
     id: 'copd', name: 'COPD / Hô hấp – Tim phổi', short: 'COPD / Tim phổi',
     defaultRomJoints: ['shoulder'],
-    testIds: ['mwt6', 'mmrc', 'borg'],
+    testIds: ['mmrc', 'borg'],
     clinicalTests: [
       { id: 'breath', name: 'Quan sát kiểu thở & cơ hô hấp phụ', how: 'Đếm tần số thở, co kéo liên sườn/hố trên đòn.', pos: 'Gắng sức thở tăng.' },
       { id: 'spo2', name: 'SpO₂, mạch, phù chi dưới', how: 'Đo nghỉ & sau vận động nhẹ.', pos: 'SpO₂ giảm ≥ 4% cần báo bác sĩ.' },
@@ -661,8 +643,8 @@ const CONDITIONS = [
   },
   {
     id: 'fracture', name: 'Gãy xương / Sau kết hợp xương', short: 'Gãy xương',
-    defaultRomJoints: ['hip', 'knee', 'ankle'],
-    testIds: ['pain', 'rom', 'mmt', 'tug', 'mwt10'],
+    defaultRomJoints: ['knee'],
+    testIds: ['pain', 'rom', 'mmt'],
     clinicalTests: [
       { id: 'fx_nv', name: 'Khám mạch – thần kinh ngoại biên đầu chi', how: 'Bắt mạch quay/chày sau/mu chân, CRT (< 2 giây), khám cảm giác và vận động đầu chi (tk quay, trụ, giữa, mác chung).', pos: 'Tê bì mới xuất hiện, mạch yếu, lạnh/tím đầu chi → báo bác sĩ NGAY.' },
       { id: 'fx_edema', name: 'Đánh giá sưng nề, nóng đỏ & vết mổ', how: 'Quan sát da, đo chu vi so sánh bên lành, kiểm tra dấu nhiễm trùng/chèn ép khoang.', pos: 'Sưng căng đau dữ dội khi kéo thụ động ngón (cảnh báo chèn ép khoang!).' },
@@ -678,7 +660,7 @@ const CONDITIONS = [
   },
   {
     id: 'tendonitis', name: 'Viêm gân cơ / Quá tải', short: 'Viêm gân cơ',
-    defaultRomJoints: ['shoulder', 'elbow', 'wrist'],
+    defaultRomJoints: ['shoulder'],
     testIds: ['pain', 'rom', 'mmt', 'quickdash'],
     clinicalTests: [
       { id: 'td_palp', name: 'Ấn đau điểm bám gân (Tendon Palpation)', how: 'Ấn trực tiếp dọc thân gân và điểm bám vào xương.', pos: 'Tái tạo đau khu trú đúng vị trí gân viêm.' },
@@ -696,7 +678,7 @@ const CONDITIONS = [
   },
   {
     id: 'tendon_muscle_tear', name: 'Rách, đứt gân / Rách cơ', short: 'Rách gân/cơ',
-    defaultRomJoints: ['hip', 'knee', 'ankle'],
+    defaultRomJoints: ['knee'],
     testIds: ['pain', 'rom', 'mmt', 'lysholm'],
     clinicalTests: [
       { id: 'thompson', name: 'Thompson Test (đứt gân Achilles)', how: 'Nằm sấp, hai chân thõng mép giường, bóp chặt bụng chân.', pos: 'Bàn chân KHÔNG gập lòng → nghi ngờ đứt gân Achilles (chuyển BS ngay).' },
@@ -713,7 +695,7 @@ const CONDITIONS = [
   },
   {
     id: 'elbow_hand_syndrome', name: 'Hội chứng tay (Tennis Elbow, Cò súng, De Quervain, Ống cổ tay)', short: 'Hội chứng tay',
-    defaultRomJoints: ['elbow', 'wrist', 'shoulder'],
+    defaultRomJoints: ['elbow', 'wrist'],
     testIds: ['quickdash', 'pain', 'rom', 'mmt'],
     clinicalTests: [
       { id: 'cozen', name: 'Cozen Test (Khuỷu tay quần vợt / lồi cầu ngoài)', how: 'Khuỷu gập 90°, nắm tay sấp, kháng lực duỗi cổ tay.', pos: 'Đau chói tại mỏm trên lồi cầu ngoài xương cánh tay.' },
@@ -733,8 +715,8 @@ const CONDITIONS = [
   },
   {
     id: 'ankle', name: 'Bong gân / Chấn thương cổ chân – bàn chân', short: 'Cổ chân',
-    defaultRomJoints: ['ankle', 'knee'],
-    testIds: ['pain', 'rom', 'mmt', 'tug'],
+    defaultRomJoints: ['ankle'],
+    testIds: ['pain', 'rom', 'mmt'],
     clinicalTests: [
       { id: 'ottawa', name: 'Quy tắc Ottawa Ankle Rules (sàng lọc X-quang)', how: 'Ấn bờ sau 6 cm mắt cá ngoài/trong, xương ghe, nền xương bàn V và thử đi 4 bước.', pos: 'Đau xương hoặc không bước nổi 4 bước → cần chụp X-quang loại trừ gãy.' },
       { id: 'ak_drawer', name: 'Anterior Drawer cổ chân (dây chằng ATFL)', how: 'Cổ chân hơi gập lòng 10–20°, giữ chày kéo gót ra trước.', pos: 'Trượt ra trước lỏng hơn bên lành.' },
@@ -750,8 +732,8 @@ const CONDITIONS = [
   },
   {
     id: 'hip', name: 'Chấn thương khớp háng / Thay khớp háng', short: 'Khớp háng',
-    defaultRomJoints: ['hip', 'knee', 'lumbar'],
-    testIds: ['pain', 'rom', 'mmt', 'tug', 'mwt10'],
+    defaultRomJoints: ['hip'],
+    testIds: ['pain', 'rom', 'mmt'],
     clinicalTests: [
       { id: 'fadir', name: 'FADIR / Impingement Test (chèn ép háng)', how: 'Nằm ngửa, gập háng 90°, khép và xoay trong nhẹ.', pos: 'Đau sâu vùng bẹn (nghi rách sụn viền / FAI).' },
       { id: 'faber_h', name: 'FABER / Patrick Test', how: 'Đặt mắt cá ngoài lên gối đối diện, ấn nhẹ gối xuống.', pos: 'Đau bẹn (khớp háng) hoặc đau mông (khớp cùng chậu).' },
@@ -770,7 +752,7 @@ const CONDITIONS = [
   },
   {
     id: 'dislocation', name: 'Trật khớp / Bán trật khớp (sau nắn)', short: 'Trật khớp',
-    defaultRomJoints: ['shoulder', 'elbow', 'knee'],
+    defaultRomJoints: ['shoulder'],
     testIds: ['pain', 'rom', 'mmt', 'quickdash'],
     clinicalTests: [
       { id: 'dis_nv', name: 'Khám mạch – thần kinh đầu chi', how: 'Bắt mạch ngoại biên, cảm giác & vận động (vai: tk mũ/nách; khuỷu: tk trụ/giữa/quay; gối: ĐM khoeo & tk mác).', pos: 'Tê bì mới, yếu cơ kiểu thần kinh hoặc mạch yếu → báo bác sĩ NGAY.' },
@@ -787,7 +769,7 @@ const CONDITIONS = [
   },
   {
     id: 'wrist_hand_trauma', name: 'Chấn thương cổ tay – bàn tay / Bong gân ngón', short: 'Cổ tay – bàn tay',
-    defaultRomJoints: ['wrist', 'elbow'],
+    defaultRomJoints: ['wrist'],
     testIds: ['quickdash', 'pain', 'rom', 'mmt'],
     clinicalTests: [
       { id: 'wh_snuff', name: 'Ấn đau hố lào giải phẫu (xương thuyền)', how: 'Ấn nhẹ vùng lõm giữa gân duỗi dài & ngắn ngón cái ở bờ quay cổ tay.', pos: 'Đau chói sau té chống tay → nghi gãy xương thuyền (cần chụp X-quang!).' },
@@ -805,7 +787,7 @@ const CONDITIONS = [
   },
   {
     id: 'soft_tissue', name: 'Đụng dập phần mềm / Căng giãn cơ – vết thương', short: 'Phần mềm / cơ',
-    defaultRomJoints: ['hip', 'knee', 'ankle'],
+    defaultRomJoints: ['knee'],
     testIds: ['pain', 'rom', 'mmt'],
     clinicalTests: [
       { id: 'st_skin', name: 'Đánh giá sưng, bầm máu, nhiệt độ da & vết thương', how: 'Quan sát vết trầy/khâu, độ căng da, màu sắc và dấu nhiễm trùng (nóng, đỏ, rỉ dịch).', pos: 'Đỏ lan rộng, nóng, chảy mủ hoặc sốt → báo bác sĩ.' },
@@ -974,18 +956,52 @@ let showRomAddMenu = false;
 let notes = '';
 let evaluator = state.evaluator || '';
 let query = '';
+let homeSearch = '';
+let homeStatusPanel = '';
+let homeShowAllDue = false;
 let editingPtId = null;
 let pfDraft = null;
+let logDraft = null;
 let swTimer = null, swMs = 0, swStart = 0;
 let cdTimer = null, cdMs = 360000, cdEnd = 0;
 
+const GOAL_SUGGESTIONS = {
+  short: [
+    'Giảm đau khi vận động xuống ≤ 3/10',
+    'Giảm sưng nề vùng khớp tổn thương',
+    'Đạt duỗi gối thẳng 0° và gập ≥ 90°',
+    'Tăng tầm vận động (ROM) khớp chính thêm 15–20°',
+    'Tăng sức cơ nhóm cơ chính lên ≥ bậc 4/5',
+    'Tự đi lại trong phòng bằng nạng/khung an toàn',
+    'Độc lập chuyển thế ngồi ↔ đứng',
+    'Cải thiện thăng bằng ngồi/đứng vững',
+    'Giảm co cứng / giữ tư thế ngừa co rút',
+  ],
+  long: [
+    'Đi lại vững vàng, độc lập không cần dụng cụ hỗ trợ',
+    'Lên xuống cầu thang an toàn, tự tin',
+    'Độc lập hoàn toàn trong sinh hoạt hằng ngày (ADL)',
+    'Đạt biên độ vận động (ROM) đối xứng với bên lành',
+    'Quay lại công việc và sinh hoạt xã hội như trước',
+    'Trở lại tập luyện / chơi thể thao an toàn',
+    'Cầm nắm và thao tác tinh tế bàn tay hiệu quả',
+    'Phòng ngừa té ngã và tái phát chấn thương',
+  ],
+};
+
 function todayStr() { const d = new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
 function addDaysStr(n) { const d = new Date(); d.setDate(d.getDate()+n); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+function daysUntilStr(dateStr) {
+  if (!dateStr) return null;
+  const t = new Date(todayStr() + 'T00:00:00');
+  const d = new Date(dateStr + 'T00:00:00');
+  return Math.round((d - t) / 86400000);
+}
 function loadState() {
-  try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const d = JSON.parse(raw); return { icf: {}, customDepartments: [], ...d }; } } catch {}
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) { const d = JSON.parse(raw); return { icf: {}, goals: {}, dailyLogs: {}, customDepartments: [], ...d }; } } catch {}
   // Migrate from v2 if present
-  try { const v2 = localStorage.getItem('phcn_green_v2'); if (v2) { const d = JSON.parse(v2); return { icf: {}, customDepartments: [], ...d }; } } catch {}
-  return { patients: [], records: [], examChecks: {}, icf: {}, customDepartments: [], evaluator: '' };
+  try { const v2 = localStorage.getItem('phcn_green_v2'); if (v2) { const d = JSON.parse(v2); return { icf: {}, goals: {}, dailyLogs: {}, customDepartments: [], ...d }; } } catch {}
+  return { patients: [], records: [], examChecks: {}, icf: {}, goals: {}, dailyLogs: {}, customDepartments: [], evaluator: '' };
 }
 function getAllDepartments() {
   const custom = Array.isArray(state.customDepartments) ? state.customDepartments : [];
@@ -997,6 +1013,50 @@ function getAllDepartments() {
     if (name && !seen.has(k)) { seen.add(k); out.push(name); }
   });
   return out;
+}
+function matchConditionFromText(txt, fallbackId) {
+  const q = norm(txt || '');
+  if (!q) return fallbackId || 'knee';
+  const exact = CONDITIONS.find(c => norm(c.name) === q || norm(c.short) === q);
+  if (exact) return exact.id;
+  const rules = [
+    ['knee', /goi|acl|pcl|mcl|lcl|sun chem|banh che|tka/],
+    ['hip', /hang|tha|mau chuyen|chom xuong dui/],
+    ['ankle', /co chan|mat ca|achilles|gan got|gan chan|ban chan/],
+    ['shoulder', /vai|chop xoay|dong cung vai|xuong don/],
+    ['wrist_hand_trauma', /co tay|ban tay|ngon tay|xuong thuyen|tfcc|skier|mallet/],
+    ['elbow_hand_syndrome', /khuyu|tennis|golfer|co sung|trigger|de quervain|ong co tay|cts|cubital|dupuytren/],
+    ['fracture', /gay|ket hop xuong|khx|bo bot|nep vit|dinh noi tuy/],
+    ['dislocation', /trat khop|ban trat/],
+    ['tendonitis', /viem gan|viem bao gan|can gan/],
+    ['tendon_muscle_tear', /rach co|rach gan|dut gan|dut co/],
+    ['soft_tissue', /dung dap|cang gian|tu mau|phan mem|vet thuong/],
+    ['stroke', /dot quy|nhoi mau nao|xuat huyet nao|liet nua nguoi|tbmmn/],
+    ['sci', /tuy song|sci|ep tuy|liet hai chan|liet tu chi/],
+    ['lbp', /that lung|thoat vi|than kinh toa|l4|l5|s1/],
+    ['neck', /co - vai|co vai gay|cs co|dot song co|c5|c6/],
+    ['cp', /bai nao|nhi khoa|gmfcs|macs/],
+    ['copd', /copd|ho hap|phoi|kho tho/],
+  ];
+  for (const [cid, re] of rules) if (re.test(q)) return cid;
+  const byName = CONDITIONS.find(c => q.includes(norm(c.short)) || norm(c.name).includes(q));
+  return byName ? byName.id : (fallbackId || 'knee');
+}
+function getInitialRomJoints(pt, fallbackCid) {
+  const c = getCondition(pt?.conditionId || fallbackCid);
+  // If patient has a specific fracture site or conditionText, pick ONLY the matching main joint
+  const txt = norm(`${pt?.fracture?.site || ''} ${pt?.conditionText || ''} ${pt?.dx || ''}`);
+  if (c.id === 'fracture' || c.id === 'dislocation' || c.id === 'tendonitis' || c.id === 'tendon_muscle_tear' || c.id === 'soft_tissue') {
+    if (/co tay|xuong thuyen|colles|dau duoi xuong quay|xuong quay|ban tay|ngon tay/.test(txt)) return ['wrist'];
+    if (/khuyu|dau duoi.*canh tay|loi cau|cang tay|quay.?tru/.test(txt)) return ['elbow'];
+    if (/vai|xuong don|dau tren.*canh tay|chop xoay|bả vai|ba vai/.test(txt)) return ['shoulder'];
+    if (/hang|co xuong dui|mau chuyen|chau|o coi/.test(txt)) return ['hip'];
+    if (/co chan|mat ca|achilles|gan got|ban chan|cang chan/.test(txt)) return ['ankle'];
+    if (/that lung|dot song/.test(txt)) return ['lumbar'];
+    if (/cs co|dot song co/.test(txt)) return ['cervical'];
+    if (/goi|mam chay|banh che|xuong dui/.test(txt)) return ['knee'];
+  }
+  return [...c.defaultRomJoints];
 }
 function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
 function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.add('hidden'), 2600); }
@@ -1021,7 +1081,7 @@ function go(p, extra) {
   if (p === 'conditions' && extra) {
     condId = extra;
     if (condGroupFilter !== 'all' && getGroupIdOfCondition(extra) !== condGroupFilter) condGroupFilter = 'all';
-    if (!condTab) condTab = 'tests';
+    if (!condTab) condTab = 'icf';
   }
   if (p === 'test') {
     activeTestId = extra;
@@ -1030,8 +1090,7 @@ function go(p, extra) {
     const t = getTest(extra);
     if (t?.kind === 'rom') {
       const pt = state.patients.find(x => x.id === selectedPtId);
-      const c = getCondition(pt?.conditionId || condId);
-      activeRomJointIds = [...c.defaultRomJoints];
+      activeRomJointIds = getInitialRomJoints(pt, condId);
     }
     responses = t?.kind==='mwt10' ? {dist:6} : t?.kind==='mwt6' ? {lapLen:30,laps:0,rests:0} : {};
     notes = ''; swMs = 0; cdMs = 360000;
@@ -1201,42 +1260,128 @@ function render() {
   else if (page === 'compare') v.innerHTML = viewCompare();
 }
 
+function renderHomeSearchResults() {
+  const q = norm(homeSearch.trim());
+  if (!q) return '';
+  const hits = state.patients.filter(p => {
+    const cond = getCondition(p.conditionId);
+    const hay = norm(`${p.name} ${p.address||''} ${p.department||''} ${p.conditionText||''} ${p.dx||''} ${cond.name} ${cond.short}`);
+    return hay.includes(q);
+  });
+  if (!hits.length) {
+    return `<div class="p-3 rounded-xl text-xs text-center" style="background:var(--g-bg);color:var(--g-muted)">Không tìm thấy bệnh nhân khớp “${esc(homeSearch)}”.</div>`;
+  }
+  return `<div class="space-y-2">${hits.slice(0, 8).map(p => renderHomePatientCard(p, '')).join('')}</div>`;
+}
+
+function postponeRetest(pid, days) {
+  const newDate = addDaysStr(days);
+  state.patients = state.patients.map(p => p.id === pid ? { ...p, status: 'tested', retestDate: newDate } : p);
+  saveState();
+  toast(`Đã dời lịch test lại +${days} ngày (${newDate}).`);
+  render();
+}
+
+function renderHomePatientCard(p, mode) {
+  const eff = getEffectiveStatus(p);
+  const cond = getCondition(p.conditionId);
+  const logCnt = (state.dailyLogs?.[p.id] || []).length;
+  const dLeft = eff !== 'discharged' ? daysUntilStr(p.retestDate) : null;
+  return `<div class="p-3 rounded-xl border bg-white space-y-2" style="border-color:${mode==='due'?'#fcd34d':'var(--g-border)'}">
+    <div class="flex items-start justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-1">
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${STATUS_META[eff].cls}">${STATUS_META[eff].label}</span>
+          ${p.department ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:var(--g-soft);color:var(--g-primary)">Khoa: ${esc(p.department)}</span>` : ''}
+        </div>
+        <div class="font-bold text-sm mt-1 truncate">${esc(p.name)}${p.age?` <span class="text-xs font-normal" style="color:var(--g-muted)">(${p.age}t)</span>`:''}</div>
+        <div class="text-xs truncate" style="color:var(--g-text-2)">${esc(p.conditionText || p.dx || cond.name)}</div>
+        ${p.address ? `<div class="text-[11px] truncate" style="color:var(--g-muted)">📍 ${esc(p.address)}</div>` : ''}
+        ${p.retestDate && eff!=='discharged' ? `<div class="text-[11px] font-semibold mt-0.5" style="color:${eff==='due'?'#b45309':'var(--g-muted)'}">Hẹn test lại: ${esc(p.retestDate)}${dLeft!==null?(dLeft>0?` (còn ${dLeft} ngày)`:dLeft===0?' (hôm nay)':` (quá ${Math.abs(dLeft)} ngày)`):''}</div>` : ''}
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-1.5">
+      <button onclick="selectedPtId='${p.id}'; condTab='icf'; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">1. ICF</button>
+      <button onclick="selectedPtId='${p.id}'; condTab='tests'; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-primary text-[11px] font-bold">2. Test</button>
+      <button onclick="selectedPtId='${p.id}'; condTab='goals'; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">3. Mục tiêu</button>
+      <button onclick="selectedPtId='${p.id}'; condTab='logs'; logDraft=null; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-bold">Nhật ký (${logCnt})</button>
+      ${eff==='due' ? `
+        <button onclick="postponeRetest('${p.id}', 7)" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +7 ngày</button>
+        <button onclick="postponeRetest('${p.id}', 14)" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +14 ngày</button>
+      ` : ''}
+      ${eff==='new' ? `<button onclick="setPtStatus('${p.id}','tested')" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Đánh dấu đã test</button>` : ''}
+      ${eff==='tested' ? `<button onclick="postponeRetest('${p.id}', 14)" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Hẹn +14 ngày</button>` : ''}
+      ${eff!=='discharged'
+        ? `<button onclick="setPtStatus('${p.id}','discharged')" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px]">Ra viện</button>`
+        : `<button onclick="setPtStatus('${p.id}','tested')" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px]">Tái khám lại</button>`}
+    </div>
+  </div>`;
+}
+
 function viewHome() {
   const due = getDuePatients();
   const counts = { new:0, tested:0, due:0, discharged:0 };
   state.patients.forEach(p => { counts[getEffectiveStatus(p)]++; });
+  const shownDue = homeShowAllDue ? due : due.slice(0, 3);
+  const panelList = homeStatusPanel ? state.patients.filter(p => getEffectiveStatus(p) === homeStatusPanel) : [];
   return `<div class="space-y-4">
     <section class="rounded-2xl p-5 sm:p-6 space-y-2.5 shadow-sm" style="background:linear-gradient(135deg,#15803d 0%,#16a34a 100%);color:#ffffff;">
       <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">Hệ thống Test &amp; Lượng giá PHCN</h1>
-      <p class="text-xs sm:text-sm opacity-95">Tích hợp Lysholm (100đ), thang đau nghỉ/vận động, ROM theo khớp chấn thương (+Thêm khớp), MAS-CS (48đ), Brunnstrom, khung ICF và nhắc lịch test lại.</p>
+      <p class="text-xs sm:text-sm opacity-95">Tích hợp Lysholm (100đ), thang đau nghỉ/vận động, ROM theo khớp chính (+Thêm khớp), khung ICF, mục tiêu PHCN và nhật ký tập hằng ngày.</p>
       <div class="flex flex-wrap gap-2 pt-1.5">
         <button onclick="go('patients')" class="tap px-4 rounded-xl text-xs font-bold" style="background:#ffffff;color:#15803d;">+ Quản lý bệnh nhân</button>
         <button onclick="go('conditions')" class="tap px-4 rounded-xl text-xs font-bold" style="background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.4);">Xem theo bệnh lý</button>
       </div>
     </section>
 
+    <section class="phcn-card p-3 space-y-2.5">
+      <div class="flex items-center gap-2">
+        <input id="home-pt-search" type="search" value="${esc(homeSearch)}" oninput="homeSearch=this.value; var r=document.getElementById('home-search-results'); if(r) r.innerHTML=renderHomeSearchResults();" placeholder="🔎 Tìm bệnh nhân theo tên, địa chỉ, khoa, bệnh lý..." class="phcn-input flex-1 min-w-0 tap px-3 text-sm" />
+        ${homeSearch ? `<button type="button" onclick="homeSearch=''; render();" class="px-2.5 tap rounded-xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
+      </div>
+      <div id="home-search-results">${renderHomeSearchResults()}</div>
+    </section>
+
     ${due.length ? `<section class="rounded-2xl p-4 space-y-2.5 border" style="background:#fffbeb;border-color:#fcd34d;">
       <div class="flex items-center justify-between gap-2">
         <h2 class="font-extrabold text-sm" style="color:#92400e;">⏰ Nhắc lịch: ${due.length} bệnh nhân đến lúc test lại</h2>
-        <button onclick="go('patients','due')" class="text-xs font-bold underline" style="color:#b45309;">Xem hết</button>
+        ${due.length > 3 ? `<button type="button" onclick="homeShowAllDue=!homeShowAllDue; render();" class="text-xs font-bold underline" style="color:#b45309;">${homeShowAllDue?'Thu gọn ▲':`Xem hết (${due.length}) ▾`}</button>` : ''}
       </div>
       <div class="space-y-2">
-        ${due.slice(0,4).map(p => `<div class="flex items-center justify-between gap-2 bg-white border border-amber-200 rounded-xl p-2.5">
-          <div class="min-w-0">
-            <div class="font-bold text-sm truncate">${esc(p.name)}</div>
-            <div class="text-xs" style="color:#b45309;">Hẹn: ${esc(p.retestDate||'Hôm nay')} • ${esc(getCondition(p.conditionId).short)}</div>
-          </div>
-          <button onclick="selectedPtId='${p.id}'; go('test','${getCondition(p.conditionId).testIds[0]}')" class="px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 phcn-btn-primary">Test ngay</button>
-        </div>`).join('')}
+        ${shownDue.map(p => renderHomePatientCard(p, 'due')).join('')}
       </div>
     </section>` : ''}
 
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-      ${['new','tested','due','discharged'].map(st => `
-        <button onclick="go('patients','${st}')" class="phcn-card p-3 text-left space-y-1">
-          <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_META[st].cls}">${STATUS_META[st].label}</span>
-          <div class="mono text-2xl font-extrabold">${counts[st]}</div>
-        </button>`).join('')}
+    <section class="space-y-2.5">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        ${['new','tested','due','discharged'].map(st => {
+          const active = homeStatusPanel === st;
+          return `
+          <button type="button" onclick="homeStatusPanel = homeStatusPanel==='${st}' ? '' : '${st}'; render();" class="phcn-card p-3 text-left space-y-1 transition" style="${active?'border-color:var(--g-primary);box-shadow:0 0 0 2px rgba(21,128,61,0.18);background:var(--g-soft);':''}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_META[st].cls}">${STATUS_META[st].label}</span>
+              <span class="text-[11px] font-bold" style="color:var(--g-muted)">${active?'▲':'▾'}</span>
+            </div>
+            <div class="mono text-2xl font-extrabold">${counts[st]}</div>
+          </button>`;
+        }).join('')}
+      </div>
+
+      ${homeStatusPanel ? `<div class="phcn-card p-3.5 space-y-2.5" style="background:var(--g-bg);border-color:var(--g-border-strong)">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_META[homeStatusPanel].cls}">${STATUS_META[homeStatusPanel].label}</span>
+            <span class="text-xs font-bold" style="color:var(--g-text-2)">${panelList.length} bệnh nhân</span>
+          </div>
+          <div class="flex items-center gap-2">
+            ${homeStatusPanel==='new' ? `<button type="button" onclick="go('patients','new')" class="text-xs font-bold px-2.5 py-1 rounded-lg phcn-btn-primary">+ Thêm BN</button>` : ''}
+            <button type="button" onclick="homeStatusPanel=''; render();" class="text-xs underline" style="color:var(--g-muted)">Đóng</button>
+          </div>
+        </div>
+        ${panelList.length
+          ? `<div class="space-y-2">${panelList.map(p => renderHomePatientCard(p, homeStatusPanel)).join('')}</div>`
+          : `<div class="text-xs text-center py-3 rounded-xl bg-white border border-[var(--g-border)]" style="color:var(--g-muted)">Chưa có bệnh nhân ở trạng thái <strong>${STATUS_META[homeStatusPanel].label}</strong>.</div>`}
+      </div>` : ''}
     </section>
 
     <section class="space-y-2.5">
@@ -1249,6 +1394,49 @@ function viewHome() {
       </div>
     </section>
   </div>`;
+}
+
+function renderCondTextSuggestions() {
+  if (!pfDraft || !pfDraft.showCondSug) return '';
+  const q = norm((pfDraft.conditionText || '').trim());
+  const activeGroup = CONDITION_GROUPS.find(g => g.id === pfDraft.groupId) || CONDITION_GROUPS[0];
+  let pool = CONDITIONS.map(c => ({ c, inGroup: activeGroup.condIds.includes(c.id) }));
+  if (q) {
+    pool = pool.filter(({ c }) => norm(c.name + ' ' + c.short + ' ' + (DX_SUGGESTIONS[c.id] || []).join(' ')).includes(q));
+  } else {
+    pool = pool.filter(x => x.inGroup);
+  }
+  if (!pool.length) {
+    return `<div class="text-[11px] pt-0.5" style="color:var(--g-muted)">Giữ nguyên nội dung tự nhập (có thể kết hợp nhiều bệnh lý bằng dấu +).</div>`;
+  }
+  return `<div class="flex flex-wrap gap-1 pt-1">${pool.slice(0, 8).map(({ c }) =>
+    `<button type="button" onmousedown="event.preventDefault(); pickCondSuggestion('${c.id}');" onclick="pickCondSuggestion('${c.id}');" class="px-2.5 py-1 rounded-full text-xs phcn-btn-soft font-semibold">+ ${esc(c.name)}</button>`
+  ).join('')}</div>`;
+}
+function onCondTextInput(val) {
+  if (!pfDraft) return;
+  pfDraft.conditionText = val;
+  pfDraft.showCondSug = true;
+  const matched = matchConditionFromText(val, pfDraft.conditionId);
+  pfDraft.conditionId = matched;
+  pfDraft.groupId = getGroupIdOfCondition(matched);
+  if (matched === 'fracture') pfDraft.showFx = true;
+  const box = document.getElementById('pf-cond-sug-box');
+  if (box) box.innerHTML = renderCondTextSuggestions();
+}
+function pickCondSuggestion(cid) {
+  if (!pfDraft) return;
+  const c = getCondition(cid);
+  pfDraft.conditionId = cid;
+  pfDraft.groupId = getGroupIdOfCondition(cid);
+  const cur = (pfDraft.conditionText || '').trim();
+  if (!cur) pfDraft.conditionText = c.name;
+  else if (!norm(cur).includes(norm(c.short)) && !norm(cur).includes(norm(c.name))) pfDraft.conditionText = cur + ' + ' + c.short;
+  else pfDraft.conditionText = c.name;
+  pfDraft.showCondSug = false;
+  if (cid === 'fracture') pfDraft.showFx = true;
+  pfDraft.dxSugCondId = cid;
+  render();
 }
 
 function viewPatients() {
@@ -1266,13 +1454,18 @@ function viewPatients() {
       name: editPt?.name || '',
       age: editPt?.age ?? '',
       gender: editPt?.gender || 'male',
+      address: editPt?.address || '',
       department: editPt?.department || '',
       addingDept: false,
       newDept: '',
       groupId: getGroupIdOfCondition(cid),
       conditionId: cid,
+      conditionText: editPt?.conditionText || (editPt ? getCondition(cid).name : ''),
+      showCondSug: false,
       status: editPt?.status || 'new',
       dx: editPt?.dx || '',
+      showDxSug: false,
+      dxSugCondId: cid,
       retestDate: editPt?.retestDate || '',
       showFx: Boolean(editPt?.fracture && Object.values(editPt.fracture).some(Boolean)) || cid === 'fracture',
       fx: {
@@ -1284,12 +1477,8 @@ function viewPatients() {
       },
     };
   }
-  const activeGroup = CONDITION_GROUPS.find(g => g.id === pfDraft.groupId) || CONDITION_GROUPS[0];
-  const groupConditions = activeGroup.condIds.map(getCondition);
-  if (!activeGroup.condIds.includes(pfDraft.conditionId)) {
-    pfDraft.conditionId = activeGroup.condIds[0];
-  }
-  const dxChips = DX_SUGGESTIONS[pfDraft.conditionId] || [];
+  const dxSugCid = pfDraft.dxSugCondId || pfDraft.conditionId || 'knee';
+  const dxChips = DX_SUGGESTIONS[dxSugCid] || [];
   const showFxBox = pfDraft.conditionId === 'fracture' || pfDraft.showFx;
   const hasAnyDept = state.patients.some(p => (p.department || '').trim());
 
@@ -1314,6 +1503,7 @@ function viewPatients() {
             <option value="other" ${pfDraft.gender==='other'?'selected':''}>Khác</option>
           </select></label>
         </div>
+        <label class="block font-semibold sm:col-span-2">Địa chỉ bệnh nhân<input id="pf-address" value="${esc(pfDraft.address||'')}" oninput="pfDraft.address=this.value" placeholder="VD: Phường/Xã, Quận/Huyện, Tỉnh/Thành phố..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
         <div class="sm:col-span-2 space-y-1.5">
           <label class="block font-semibold">Khoa điều trị</label>
           <div class="flex gap-1.5 items-center">
@@ -1333,9 +1523,10 @@ function viewPatients() {
         <label class="block font-semibold">1. Loại bệnh / Chuyên khoa<select id="pf-group" onchange="onFormGroupChange(this.value)" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
           ${CONDITION_GROUPS.map(g => `<option value="${g.id}" ${pfDraft.groupId===g.id?'selected':''}>${g.name}</option>`).join('')}
         </select></label>
-        <label class="block font-semibold">2. Bệnh cụ thể<select id="pf-cond" onchange="pfDraft.conditionId=this.value; if(this.value==='fracture') pfDraft.showFx=true; render();" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
-          ${groupConditions.map(c => `<option value="${c.id}" ${pfDraft.conditionId===c.id?'selected':''}>${c.name}</option>`).join('')}
-        </select></label>
+        <div class="space-y-1">
+          <label class="block font-semibold">2. Bệnh cụ thể (nhập hoặc chọn gợi ý)<input id="pf-cond-text" value="${esc(pfDraft.conditionText||'')}" onfocus="pfDraft.showCondSug=true; var b=document.getElementById('pf-cond-sug-box'); if(b) b.innerHTML=renderCondTextSuggestions();" oninput="onCondTextInput(this.value)" placeholder="VD: Khớp gối, Đột quỵ, hoặc kết hợp nhiều bệnh..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
+          <div id="pf-cond-sug-box">${renderCondTextSuggestions()}</div>
+        </div>
         <label class="block font-semibold">Trạng thái<select id="pf-status" onchange="pfDraft.status=this.value" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
           <option value="new" ${pfDraft.status==='new'?'selected':''}>Mới vào</option>
           <option value="tested" ${pfDraft.status==='tested'?'selected':''}>Đã test</option>
@@ -1352,10 +1543,24 @@ function viewPatients() {
           </div>
         </div>
         <div class="sm:col-span-2 space-y-1.5">
-          <label class="block font-semibold">Chẩn đoán chi tiết<input id="pf-dx" value="${esc(pfDraft.dx)}" oninput="pfDraft.dx=this.value" placeholder="Chọn gợi ý bên dưới hoặc tự nhập..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
-          <div class="flex flex-wrap gap-1.5">
-            ${dxChips.map(s => `<button type="button" onclick="appendDxSuggestion('${esc(s).replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-xs phcn-btn-soft font-semibold">+ ${esc(s)}</button>`).join('')}
+          <label class="block font-semibold">Chẩn đoán chi tiết<input id="pf-dx" value="${esc(pfDraft.dx)}" oninput="pfDraft.dx=this.value" placeholder="Tự nhập hoặc bấm nút gợi ý bên dưới (kết hợp nhiều mặt bệnh)..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="pfDraft.showDxSug=!pfDraft.showDxSug; if(pfDraft.showDxSug && !pfDraft.dxSugCondId) pfDraft.dxSugCondId=pfDraft.conditionId; render();" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">
+              ${pfDraft.showDxSug ? 'Ẩn gợi ý chẩn đoán ▲' : '+ Chọn gợi ý chẩn đoán ▾'}
+            </button>
+            ${pfDraft.dx ? `<button type="button" onclick="pfDraft.dx=''; render();" class="px-2.5 py-1.5 rounded-lg text-xs" style="color:var(--g-muted)">Xóa nội dung</button>` : ''}
           </div>
+          ${pfDraft.showDxSug ? `<div class="p-2.5 rounded-xl border space-y-2" style="background:var(--g-bg);border-color:var(--g-border)">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold" style="color:var(--g-muted)">Gợi ý từ mặt bệnh:</span>
+              <select onchange="pfDraft.dxSugCondId=this.value; render();" class="phcn-input h-9 px-2 text-xs font-semibold flex-1 min-w-[160px]">
+                ${CONDITIONS.map(c => `<option value="${c.id}" ${dxSugCid===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${dxChips.map(s => `<button type="button" onclick="appendDxSuggestion('${esc(s).replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-xs phcn-btn-soft font-semibold">+ ${esc(s)}</button>`).join('')}
+            </div>
+          </div>` : ''}
         </div>
         ${!showFxBox ? `<div class="sm:col-span-2">
           <button type="button" onclick="pfDraft.showFx=true; render();" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">+ Bổ sung thông tin gãy xương (nếu có kèm theo)</button>
@@ -1398,6 +1603,7 @@ function viewPatients() {
         const cond = getCondition(p.conditionId);
         const grp = CONDITION_GROUPS.find(g => g.id === getGroupIdOfCondition(cond.id));
         const recs = state.records.filter(r => r.patientId === p.id);
+        const logCnt = (state.dailyLogs?.[p.id] || []).length;
         const fxParts = p.fracture ? [
           p.fracture.site && `Vị trí: ${p.fracture.site}`,
           p.fracture.type && `Kiểu: ${p.fracture.type}`,
@@ -1405,18 +1611,21 @@ function viewPatients() {
           p.fracture.time && `Thời gian: ${p.fracture.time}`,
           p.fracture.fixation && `KHX: ${p.fracture.fixation}`,
         ].filter(Boolean) : [];
+        const dLeft = eff !== 'discharged' ? daysUntilStr(p.retestDate) : null;
         return `<div class="phcn-card p-3.5 space-y-2.5">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_META[eff].cls}">${STATUS_META[eff].label}</span>
                 ${p.department ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white border border-[var(--g-border-strong)]" style="color:var(--g-primary)">Khoa: ${esc(p.department)}</span>` : ''}
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background:var(--g-soft);color:var(--g-primary)">${esc(grp?.name||'')} • ${esc(cond.short)}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background:var(--g-soft);color:var(--g-primary)">${esc(grp?.name||'')}</span>
               </div>
               <div class="font-extrabold text-base mt-1">${esc(p.name)}${p.age?` <span class="text-xs font-normal" style="color:var(--g-muted)">(${p.age}t)</span>`:''}</div>
-              <div class="text-xs" style="color:var(--g-text-2)">${esc(p.dx||cond.name)}</div>
+              ${p.address ? `<div class="text-xs" style="color:var(--g-muted)">📍 ${esc(p.address)}</div>` : ''}
+              <div class="text-xs font-semibold mt-0.5" style="color:var(--g-text-2)">${esc(p.conditionText || cond.name)}</div>
+              ${p.dx ? `<div class="text-xs" style="color:var(--g-text-2)">Chẩn đoán: ${esc(p.dx)}</div>` : ''}
               ${fxParts.length ? `<div class="text-xs mt-1 p-2 rounded-lg" style="background:var(--g-soft);color:var(--g-text-2)">🦴 ${esc(fxParts.join(' • '))}</div>` : ''}
-              ${p.retestDate && eff!=='discharged' ? `<div class="text-xs font-semibold mt-0.5" style="color:${eff==='due'?'#b45309':'var(--g-muted)'}">Hẹn test lại: ${esc(p.retestDate)}</div>` : ''}
+              ${p.retestDate && eff!=='discharged' ? `<div class="text-xs font-semibold mt-0.5" style="color:${eff==='due'?'#b45309':'var(--g-muted)'}">Hẹn test lại: ${esc(p.retestDate)}${dLeft!==null?(dLeft>0?` (còn ${dLeft} ngày)`:dLeft===0?' (hôm nay)':` (quá ${Math.abs(dLeft)} ngày)`):''}</div>` : ''}
             </div>
             <div class="flex gap-1.5 shrink-0">
               <button onclick="editingPtId='${p.id}'; pfDraft=null; render(); window.scrollTo({top:0,behavior:'smooth'});" class="px-2 py-1 rounded-lg phcn-btn-outline text-xs font-semibold">Sửa</button>
@@ -1425,10 +1634,12 @@ function viewPatients() {
           </div>
 
           <div class="flex flex-wrap gap-1.5 pt-1">
-            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='tests'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-primary text-xs font-bold">Test phù hợp (${cond.testIds.length})</button>
-            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='exams'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-soft text-xs font-bold">Nghiệm pháp</button>
-            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='exercises'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-bold">Bài tập</button>
-            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='icf'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-bold">Khung ICF</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='icf'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-soft text-xs font-bold">1. Khung ICF</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='tests'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-primary text-xs font-bold">2. Test phù hợp (${cond.testIds.length})</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='goals'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-soft text-xs font-bold">3. Mục tiêu PHCN</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='logs'; logDraft=null; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-bold">Nhật ký tập (${logCnt})</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='exams'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">Nghiệm pháp</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='exercises'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">Bài tập</button>
             ${eff!=='discharged'
               ? `<button onclick="setPtStatus('${p.id}','discharged')" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs">Cho ra viện</button>`
               : `<button onclick="setPtStatus('${p.id}','tested')" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs">Tái khám lại</button>`}
@@ -1453,10 +1664,11 @@ function viewConditions() {
   const tests = c.testIds.map(getTest).filter(Boolean);
   const ptChecks = (pt && state.examChecks[pt.id]) || {};
   const icf = (pt && state.icf && state.icf[pt.id]) || {};
+  const goals = (pt && state.goals && state.goals[pt.id]) || {};
+  const logs = (pt && state.dailyLogs && state.dailyLogs[pt.id]) || [];
   const visibleConds = condGroupFilter === 'all'
     ? CONDITIONS
     : (CONDITION_GROUPS.find(g => g.id === condGroupFilter)?.condIds || []).map(getCondition);
-  const dxList = DX_SUGGESTIONS[c.id] || [];
 
   return `<div class="space-y-4">
     <div class="tab-strip flex gap-1.5 pb-1">
@@ -1468,15 +1680,25 @@ function viewConditions() {
       ${visibleConds.map(x => `<button onclick="condId='${x.id}'; render();" class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold ${condId===x.id?'phcn-chip-active':'phcn-chip'}">${x.short}</button>`).join('')}
     </div>
 
-    <div class="phcn-card p-4 space-y-2" style="background:var(--g-soft)">
-      <div class="font-extrabold text-base">${c.name}</div>
-      ${dxList.length ? `<div class="flex flex-wrap gap-1 pt-0.5">${dxList.map(d => `<span class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-[var(--g-border)]" style="color:var(--g-text-2)">${esc(d)}</span>`).join('')}</div>` : ''}
-      ${pt ? `<div class="text-xs font-semibold" style="color:var(--g-primary)">Đang gắn BN: ${esc(pt.name)} <button onclick="selectedPtId=''; render();" class="underline ml-1" style="color:var(--g-muted)">(bỏ gắn)</button></div>` : ''}
-      <div class="flex flex-wrap gap-1.5 pt-1">
-        <button onclick="condTab='tests'; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='tests'?'phcn-btn-primary':'phcn-btn-outline'}">Test (${tests.length})</button>
-        <button onclick="condTab='exams'; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='exams'?'phcn-btn-primary':'phcn-btn-outline'}">Nghiệm pháp (${c.clinicalTests.length})</button>
-        <button onclick="condTab='exercises'; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='exercises'?'phcn-btn-primary':'phcn-btn-outline'}">Bài tập (${c.exercises.length})</button>
-        <button onclick="condTab='icf'; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='icf'?'phcn-btn-primary':'phcn-btn-outline'}">Khung ICF</button>
+    <div class="phcn-card p-4 space-y-2.5" style="background:var(--g-soft)">
+      <div>
+        <div class="font-extrabold text-base">${esc(pt?.conditionText || c.name)}</div>
+        ${pt ? `<div class="text-xs font-semibold mt-0.5" style="color:var(--g-primary)">BN: ${esc(pt.name)}${pt.department?` • Khoa ${esc(pt.department)}`:''} <button onclick="selectedPtId=''; render();" class="underline ml-1" style="color:var(--g-muted)">(bỏ gắn)</button></div>` : ''}
+        ${pt?.address ? `<div class="text-[11px]" style="color:var(--g-muted)">📍 ${esc(pt.address)}</div>` : ''}
+      </div>
+
+      <div class="space-y-1.5 pt-1">
+        <div class="text-[11px] font-bold uppercase tracking-wide" style="color:var(--g-muted)">3 phần chính</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="condTab='icf'; render();" class="px-2 py-2.5 rounded-xl text-xs font-extrabold ${condTab==='icf'?'phcn-btn-primary':'bg-white border border-[var(--g-border-strong)]'}" style="${condTab==='icf'?'':'color:var(--g-primary)'}">1. Khung ICF</button>
+          <button onclick="condTab='tests'; render();" class="px-2 py-2.5 rounded-xl text-xs font-extrabold ${condTab==='tests'?'phcn-btn-primary':'bg-white border border-[var(--g-border-strong)]'}" style="${condTab==='tests'?'':'color:var(--g-primary)'}">2. Test (${tests.length})</button>
+          <button onclick="condTab='goals'; render();" class="px-2 py-2.5 rounded-xl text-xs font-extrabold ${condTab==='goals'?'phcn-btn-primary':'bg-white border border-[var(--g-border-strong)]'}" style="${condTab==='goals'?'':'color:var(--g-primary)'}">3. Mục tiêu</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-0.5">
+          <button onclick="condTab='exams'; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='exams'?'phcn-btn-primary':'phcn-btn-outline'}">Nghiệm pháp (${c.clinicalTests.length})</button>
+          <button onclick="condTab='exercises'; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='exercises'?'phcn-btn-primary':'phcn-btn-outline'}">Bài tập (${c.exercises.length})</button>
+          <button onclick="condTab='logs'; logDraft=null; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='logs'?'phcn-btn-primary':'phcn-btn-outline'}">Nhật ký tập (${logs.length})</button>
+        </div>
       </div>
     </div>
 
@@ -1552,6 +1774,97 @@ function viewConditions() {
         <div class="text-xs" style="color:var(--g-primary)">✓ Tự động lưu ngay khi gõ hoặc chạm gợi ý. Gợi ý chỉ hỗ trợ soạn thảo, KTV cần rà soát lại theo thực tế lâm sàng.</div>`;
       })()}
     </div>` : ''}
+
+    ${condTab==='goals' ? `<div class="phcn-card p-4 space-y-3 text-xs">
+      <div class="font-bold text-sm">🎯 Mục tiêu Phục hồi chức năng (PHCN)</div>
+      ${!pt ? `<div class="p-2.5 rounded-lg border" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → 3. Mục tiêu PHCN</strong> để lưu mục tiêu riêng cho người bệnh.</div>` : `
+        <div class="space-y-1.5">
+          <label class="block font-semibold">Mục tiêu ngắn hạn (1–2 tuần / đến lần test lại)
+            <textarea rows="3" oninput="setGoal('${pt.id}','shortTerm',this.value)" placeholder="VD: Giảm đau khi vận động xuống ≤ 3/10, gập gối đạt ≥ 90°..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(goals.shortTerm||'')}</textarea></label>
+          <div class="flex flex-wrap gap-1">
+            ${GOAL_SUGGESTIONS.short.map(s => `<button type="button" onclick="appendGoalSuggestion('${pt.id}','shortTerm','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <label class="block font-semibold">Mục tiêu dài hạn (ra viện / quay lại sinh hoạt)
+            <textarea rows="3" oninput="setGoal('${pt.id}','longTerm',this.value)" placeholder="VD: Đi lại độc lập, lên xuống cầu thang an toàn..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(goals.longTerm||'')}</textarea></label>
+          <div class="flex flex-wrap gap-1">
+            ${GOAL_SUGGESTIONS.long.map(s => `<button type="button" onclick="appendGoalSuggestion('${pt.id}','longTerm','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+          </div>
+        </div>
+        <label class="block font-semibold">Kế hoạch can thiệp / Lưu ý cho KTV
+          <textarea rows="2" oninput="setGoal('${pt.id}','plan',this.value)" placeholder="Tần suất tập, bài tập ưu tiên, chống chỉ định cần nhớ..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(goals.plan||'')}</textarea></label>
+        <div class="text-xs" style="color:var(--g-primary)">✓ Tự động lưu ngay khi gõ hoặc chạm gợi ý. Mục tiêu sẽ hiển thị kèm trên phiếu kết quả PDF.</div>
+      `}
+    </div>` : ''}
+
+    ${condTab==='logs' ? `<div class="space-y-3 text-xs">
+      ${!pt ? `<div class="phcn-card p-4 border" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → Nhật ký tập</strong> để ghi nhận từng ngày tập cho đến lần test lại.</div>` : (() => {
+        if (!logDraft || logDraft.pid !== pt.id) {
+          logDraft = { pid: pt.id, date: todayStr(), status: 'done', therapist: evaluator || '', content: '', painAfter: '', note: '' };
+        }
+        const sortedLogs = [...logs].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id || '').localeCompare(a.id || ''));
+        const doneCnt = logs.filter(l => l.status !== 'rest').length;
+        const restCnt = logs.filter(l => l.status === 'rest').length;
+        const dLeft = daysUntilStr(pt.retestDate);
+        return `
+        <div class="phcn-card p-3.5 grid grid-cols-3 gap-2 text-center" style="background:var(--g-soft)">
+          <div class="bg-white rounded-xl p-2 border border-[var(--g-border)]">
+            <div class="text-[11px]" style="color:var(--g-muted)">Buổi đã tập</div>
+            <div class="mono text-xl font-extrabold" style="color:var(--g-primary)">${doneCnt}</div>
+          </div>
+          <div class="bg-white rounded-xl p-2 border border-[var(--g-border)]">
+            <div class="text-[11px]" style="color:var(--g-muted)">Buổi nghỉ</div>
+            <div class="mono text-xl font-extrabold" style="color:#b45309">${restCnt}</div>
+          </div>
+          <div class="bg-white rounded-xl p-2 border border-[var(--g-border)]">
+            <div class="text-[11px]" style="color:var(--g-muted)">Đến test lại</div>
+            <div class="mono text-sm font-extrabold mt-1" style="color:${dLeft!==null&&dLeft<=0?'#b45309':'var(--g-text)'}">${dLeft===null?'Chưa hẹn':dLeft>0?`Còn ${dLeft} ngày`:dLeft===0?'Hôm nay':`Quá ${Math.abs(dLeft)} ngày`}</div>
+          </div>
+        </div>
+
+        <div class="phcn-card p-4 space-y-2.5">
+          <div class="font-bold text-sm">Ghi nhật ký tập hằng ngày</div>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="block font-semibold">Ngày tập<input type="date" value="${esc(logDraft.date)}" oninput="logDraft.date=this.value" class="phcn-input w-full tap px-2.5 mt-1 font-normal" /></label>
+            <label class="block font-semibold">Tình trạng<select onchange="logDraft.status=this.value" class="phcn-input w-full tap px-2.5 mt-1 font-normal">
+              <option value="done" ${logDraft.status==='done'?'selected':''}>Có tập</option>
+              <option value="rest" ${logDraft.status==='rest'?'selected':''}>Nghỉ tập</option>
+            </select></label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="block font-semibold">KTV / Người tập cùng<input value="${esc(logDraft.therapist)}" oninput="logDraft.therapist=this.value" placeholder="VD: KTV An / Gia đình hỗ trợ" class="phcn-input w-full tap px-3 mt-1 font-normal" /></label>
+            <label class="block font-semibold">Đau sau tập (0–10, tùy chọn)<input type="number" min="0" max="10" value="${esc(logDraft.painAfter)}" oninput="logDraft.painAfter=this.value" placeholder="0–10" class="phcn-input w-full tap px-3 mt-1 font-normal" /></label>
+          </div>
+          <div class="space-y-1">
+            <label class="block font-semibold">Nội dung bài tập trong buổi
+              <textarea rows="2" oninput="logDraft.content=this.value" placeholder="Ghi hoặc chạm gợi ý bài tập bên dưới..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(logDraft.content)}</textarea></label>
+            <div class="flex flex-wrap gap-1">
+              ${c.exercises.map(e => `<button type="button" onclick="appendLogContent('${esc(e.name).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-[11px] phcn-btn-soft">+ ${esc(e.name)}</button>`).join('')}
+            </div>
+          </div>
+          <label class="block font-semibold">Ghi chú tiến triển / phản hồi BN<input value="${esc(logDraft.note)}" oninput="logDraft.note=this.value" placeholder="VD: Tập tốt, không sưng tăng, đi vững hơn..." class="phcn-input w-full tap px-3 mt-1 font-normal" /></label>
+          <button type="button" onclick="addDailyLog('${pt.id}')" class="w-full tap rounded-xl phcn-btn-primary text-sm font-bold">+ Lưu buổi tập</button>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-bold text-sm">Lịch sử tập luyện (${sortedLogs.length} ghi nhận)</div>
+          ${sortedLogs.length ? sortedLogs.map(l => `<div class="phcn-card p-3 space-y-1">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-extrabold mono">${esc(l.date)}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${l.status==='rest'?'st-due':'st-tested'}">${l.status==='rest'?'Nghỉ tập':'Có tập'}</span>
+                ${l.therapist ? `<span class="text-[11px] font-semibold" style="color:var(--g-primary)">KTV/Người tập: ${esc(l.therapist)}</span>` : ''}
+                ${l.painAfter!=='' && l.painAfter!==undefined ? `<span class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--g-bg)]">Đau: ${esc(l.painAfter)}/10</span>` : ''}
+              </div>
+              <button type="button" onclick="delDailyLog('${pt.id}','${l.id}')" class="text-[11px] px-2 py-0.5 rounded" style="background:#fee2e2;color:#b91c1c;">Xóa</button>
+            </div>
+            ${l.content ? `<div style="color:var(--g-text)">${esc(l.content)}</div>` : ''}
+            ${l.note ? `<div class="text-[11px]" style="color:var(--g-muted)">Ghi chú: ${esc(l.note)}</div>` : ''}
+          </div>`).join('') : `<div class="phcn-card p-5 text-center" style="color:var(--g-muted)">Chưa có buổi tập nào được ghi nhận.</div>`}
+        </div>`;
+      })()}
+    </div>` : ''}
   </div>`;
 }
 
@@ -1575,9 +1888,9 @@ function viewTest() {
     <div class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg border" style="${sevStyle(res.sev)}">${esc(res.cls)}</div>
     <p class="text-xs" style="color:var(--g-text-2)">${esc(res.interp)}</p>
     <div class="pt-2 border-t border-[var(--g-border)] space-y-2 text-xs">
-      <select onchange="selectedPtId=this.value; if('${t.kind}'==='rom'){const p=state.patients.find(x=>x.id===this.value); activeRomJointIds=[...getCondition(p?.conditionId||condId).defaultRomJoints];} render();" class="phcn-input w-full tap px-2.5">
+      <select onchange="selectedPtId=this.value; if('${t.kind}'==='rom'){const p=state.patients.find(x=>x.id===this.value); activeRomJointIds=getInitialRomJoints(p, condId);} render();" class="phcn-input w-full tap px-2.5">
         <option value="">-- Chọn bệnh nhân để lưu --</option>
-        ${state.patients.map(p => `<option value="${p.id}" ${p.id===selectedPtId?'selected':''}>${esc(p.name)} (${esc(getCondition(p.conditionId).short)})</option>`).join('')}
+        ${state.patients.map(p => `<option value="${p.id}" ${p.id===selectedPtId?'selected':''}>${esc(p.name)} (${esc(p.conditionText||getCondition(p.conditionId).short)})</option>`).join('')}
       </select>
       <label class="block font-semibold">Hẹn test lại sau lần này:
         <input id="save-retest" type="date" value="${esc(addDaysStr(14))}" class="phcn-input w-full tap px-2.5 mt-1 font-normal" />
@@ -1612,7 +1925,7 @@ function viewTest() {
     const hiddenJoints = ROM_JOINTS.filter(j => !activeRomJointIds.includes(j.id));
     body = `<div class="space-y-3">
       <div class="phcn-card p-3 flex flex-wrap items-center justify-between gap-2" style="background:var(--g-soft)">
-        <div class="text-xs" style="color:var(--g-text-2)">Đang hiển thị <strong>khớp chấn thương &amp; khớp lân cận</strong> (${shownJoints.map(j=>j.name).join(', ')}).</div>
+        <div class="text-xs" style="color:var(--g-text-2)">Đang hiển thị <strong>khớp chính của bệnh lý</strong> (${shownJoints.map(j=>j.name).join(', ')}).</div>
         <button onclick="showRomAddMenu=!showRomAddMenu; render();" class="px-3 py-1.5 rounded-lg phcn-btn-primary text-xs font-bold shrink-0">+ Thêm khớp</button>
       </div>
       ${showRomAddMenu ? `<div class="phcn-card p-3 space-y-2">
@@ -1837,6 +2150,9 @@ function onFormGroupChange(gid) {
   if (pfDraft) {
     pfDraft.groupId = gid;
     pfDraft.conditionId = g.condIds[0];
+    pfDraft.dxSugCondId = g.condIds[0];
+    pfDraft.showCondSug = true;
+    if (g.condIds[0] === 'fracture') pfDraft.showFx = true;
   }
   render();
 }
@@ -2024,6 +2340,9 @@ function savePatient() {
   if (!name) return toast('Vui lòng nhập Họ tên.');
   const deptSel = pfDraft?.department ?? document.getElementById('pf-dept')?.value ?? '';
   const department = deptSel === '__add__' ? '' : deptSel.trim();
+  const address = (pfDraft?.address ?? document.getElementById('pf-address')?.value ?? '').trim();
+  const conditionText = (pfDraft?.conditionText ?? document.getElementById('pf-cond-text')?.value ?? '').trim();
+  const conditionId = conditionText ? matchConditionFromText(conditionText, pfDraft?.conditionId || 'knee') : (pfDraft?.conditionId || 'knee');
   const fx = pfDraft?.fx && Object.values(pfDraft.fx).some(v => String(v||'').trim()) ? {
     site: (pfDraft.fx.site||'').trim(),
     type: (pfDraft.fx.type||'').trim(),
@@ -2036,8 +2355,10 @@ function savePatient() {
     name,
     age: Number(pfDraft?.age ?? document.getElementById('pf-age').value)||undefined,
     gender: pfDraft?.gender ?? document.getElementById('pf-gender').value,
+    address: address || undefined,
     department: department || undefined,
-    conditionId: pfDraft?.conditionId ?? document.getElementById('pf-cond').value,
+    conditionId,
+    conditionText: conditionText || undefined,
     status: pfDraft?.status ?? document.getElementById('pf-status').value,
     dx: (pfDraft?.dx ?? document.getElementById('pf-dx').value).trim(),
     retestDate: (pfDraft?.retestDate ?? document.getElementById('pf-retest').value) || '',
@@ -2053,6 +2374,8 @@ function delPatient(id) {
   if (!confirm('Xóa hồ sơ bệnh nhân này?')) return;
   state.patients = state.patients.filter(p => p.id!==id);
   state.records = state.records.filter(r => r.patientId!==id);
+  if (state.goals) delete state.goals[id];
+  if (state.dailyLogs) delete state.dailyLogs[id];
   saveState(); render();
 }
 function setPtStatus(id, st) {
@@ -2069,6 +2392,57 @@ function setIcf(pid, field, val) {
   state.icf[pid] = state.icf[pid] || {};
   state.icf[pid][field] = val;
   saveState();
+}
+function setGoal(pid, field, val) {
+  state.goals = state.goals || {};
+  state.goals[pid] = state.goals[pid] || {};
+  state.goals[pid][field] = val;
+  saveState();
+}
+function appendGoalSuggestion(pid, field, text) {
+  state.goals = state.goals || {};
+  state.goals[pid] = state.goals[pid] || {};
+  const cur = (state.goals[pid][field] || '').trim();
+  if (!cur) state.goals[pid][field] = '- ' + text;
+  else if (!cur.includes(text)) state.goals[pid][field] = cur + '\n- ' + text;
+  saveState();
+  render();
+}
+function appendLogContent(text) {
+  if (!logDraft) return;
+  const cur = (logDraft.content || '').trim();
+  if (!cur) logDraft.content = text;
+  else if (!cur.includes(text)) logDraft.content = cur + ', ' + text;
+  render();
+}
+function addDailyLog(pid) {
+  if (!logDraft) return;
+  const date = (logDraft.date || todayStr()).trim();
+  if (!date) return toast('Vui lòng chọn ngày tập.');
+  const entry = {
+    id: 'l_' + Date.now(),
+    date,
+    status: logDraft.status === 'rest' ? 'rest' : 'done',
+    therapist: (logDraft.therapist || '').trim(),
+    content: (logDraft.content || '').trim(),
+    painAfter: logDraft.painAfter === '' || logDraft.painAfter === undefined ? '' : Number(logDraft.painAfter),
+    note: (logDraft.note || '').trim(),
+  };
+  if (entry.therapist && !evaluator) { evaluator = entry.therapist; state.evaluator = entry.therapist; }
+  state.dailyLogs = state.dailyLogs || {};
+  state.dailyLogs[pid] = state.dailyLogs[pid] || [];
+  state.dailyLogs[pid].unshift(entry);
+  logDraft = { pid, date: todayStr(), status: 'done', therapist: entry.therapist || evaluator || '', content: '', painAfter: '', note: '' };
+  saveState();
+  toast(entry.status === 'rest' ? 'Đã ghi nhận ngày nghỉ tập.' : 'Đã lưu buổi tập hằng ngày!');
+  render();
+}
+function delDailyLog(pid, lid) {
+  if (!confirm('Xóa ghi nhận buổi tập này?')) return;
+  if (!state.dailyLogs || !state.dailyLogs[pid]) return;
+  state.dailyLogs[pid] = state.dailyLogs[pid].filter(l => l.id !== lid);
+  saveState();
+  render();
 }
 function saveRecord() {
   const t = getTest(activeTestId);
@@ -2088,6 +2462,7 @@ function openPreviewReport(recObj) {
     rec = { patientId:selectedPtId, abbr:t.abbr, testName:t.nameVi, version:t.version, at:new Date().toISOString(), evaluator, notes, res };
   }
   const pt = state.patients.find(p => p.id===rec.patientId);
+  const goals = (pt && state.goals && state.goals[pt.id]) || {};
   const fxSummary = pt?.fracture && Object.values(pt.fracture).some(Boolean)
     ? [pt.fracture.site && `Vị trí: ${pt.fracture.site}`, pt.fracture.type && `Kiểu: ${pt.fracture.type}`, pt.fracture.callus && `Can: ${pt.fracture.callus}`, pt.fracture.time && `Thời gian: ${pt.fracture.time}`, pt.fracture.fixation && `KHX: ${pt.fracture.fixation}`].filter(Boolean).join(' • ')
     : '';
@@ -2101,8 +2476,10 @@ function openPreviewReport(recObj) {
     <div class="grid grid-cols-2 gap-1.5 text-xs p-3 rounded-xl" style="background:var(--g-bg);border:1px solid var(--g-border)">
       <div><strong>Họ tên:</strong> ${esc(pt?.name||'—')}</div>
       <div><strong>Tuổi:</strong> ${pt?.age?pt.age+' tuổi':'—'}</div>
+      ${pt?.address ? `<div class="col-span-2"><strong>Địa chỉ:</strong> ${esc(pt.address)}</div>` : ''}
       ${pt?.department ? `<div class="col-span-2"><strong>Khoa:</strong> ${esc(pt.department)}</div>` : ''}
-      <div class="col-span-2"><strong>Chẩn đoán:</strong> ${esc(pt?.dx||getCondition(pt?.conditionId).name||'—')}</div>
+      <div class="col-span-2"><strong>Bệnh lý:</strong> ${esc(pt?.conditionText||getCondition(pt?.conditionId).name||'—')}</div>
+      ${pt?.dx ? `<div class="col-span-2"><strong>Chẩn đoán:</strong> ${esc(pt.dx)}</div>` : ''}
       ${fxSummary ? `<div class="col-span-2"><strong>Gãy xương / KHX:</strong> ${esc(fxSummary)}</div>` : ''}
     </div>
     <div class="p-3.5 rounded-xl flex flex-wrap justify-between gap-2 items-center" style="background:var(--g-soft);border:1px solid var(--g-primary)">
@@ -2113,6 +2490,10 @@ function openPreviewReport(recObj) {
       <thead><tr style="border-bottom:1px solid var(--g-border)"><th class="text-left py-1.5">Mục</th><th class="text-left py-1.5">Kết quả</th></tr></thead>
       <tbody>${rec.res.rows.map(r=>`<tr style="border-bottom:1px solid var(--g-soft)"><td class="py-1.5 pr-2">${esc(r[0])}</td><td class="py-1.5">${esc(r[1])}</td></tr>`).join('')}</tbody>
     </table>
+    ${(goals.shortTerm || goals.longTerm) ? `<div class="text-xs p-2.5 rounded-lg border space-y-1" style="border-color:var(--g-border);background:var(--g-bg)">
+      ${goals.shortTerm ? `<div><strong>Mục tiêu ngắn hạn:</strong> ${esc(goals.shortTerm)}</div>` : ''}
+      ${goals.longTerm ? `<div><strong>Mục tiêu dài hạn:</strong> ${esc(goals.longTerm)}</div>` : ''}
+    </div>` : ''}
     <div class="text-xs p-2.5 rounded-lg border" style="border-color:var(--g-border)"><strong>Ghi chú:</strong> ${esc(rec.notes||'Không có.')}</div>
   `;
   document.getElementById('report-modal').classList.remove('hidden');
@@ -2128,9 +2509,15 @@ function resetCd() { clearInterval(cdTimer); cdTimer=null; cdMs=360000; render()
 function loadDemo() {
   if (state.patients.some(p => p.id==='demo_k1')) return toast('Đã có dữ liệu mẫu.');
   const today = todayStr();
-  const p1 = { id:'demo_k1', name:'[MẪU] BN Khớp gối (ACL)', age:45, gender:'male', department:'Chấn thương', conditionId:'knee', status:'tested', dx:'Đứt ACL gối phải (Giả lập)', retestDate:addDaysStr(14) };
-  const p2 = { id:'demo_s1', name:'[MẪU] BN Đột quỵ', age:65, gender:'male', department:'Thần kinh', conditionId:'stroke', status:'due', dx:'Yếu ½ người T / đột quỵ xuất huyết não mạn (Giả lập)', retestDate:today };
+  const p1 = { id:'demo_k1', name:'[MẪU] BN Khớp gối', age:45, gender:'male', address:'Hà Nội (Giả lập)', department:'Chấn thương', conditionId:'knee', conditionText:'Chấn thương khớp gối', status:'tested', dx:'Đứt ACL gối phải (Giả lập)', retestDate:addDaysStr(14) };
+  const p2 = { id:'demo_s1', name:'[MẪU] BN Đột quỵ', age:65, gender:'male', address:'TP.HCM (Giả lập)', department:'Thần kinh', conditionId:'stroke', conditionText:'Đột quỵ / Liệt nửa người', status:'due', dx:'Yếu ½ người T / đột quỵ xuất huyết não mạn (Giả lập)', retestDate:today };
   state.patients.unshift(p1, p2);
+  state.goals = state.goals || {};
+  state.goals.demo_k1 = { shortTerm: '- Giảm đau vận động ≤ 3/10\n- Đạt duỗi gối thẳng 0° và gập ≥ 110°', longTerm: '- Đi lại vững vàng, lên xuống cầu thang an toàn' };
+  state.dailyLogs = state.dailyLogs || {};
+  state.dailyLogs.demo_k1 = [
+    { id: 'dl_demo_1', date: today, status: 'done', therapist: 'KTV Minh (Mẫu)', content: 'Quad Sets, Heel Slides, chườm lạnh', painAfter: 3, note: 'BN tập tốt, không sưng tăng.' },
+  ];
   const ly = getTest('lysholm');
   state.records.unshift(
     { id:'dl2', patientId:'demo_k1', testId:'lysholm', abbr:'Lysholm', testName:ly.nameVi, version:ly.version, at:'2026-12-24T09:00:00Z', evaluator:'KTV Demo', notes:'Giả lập sau tập', res:compute(ly, {'1':5,'2':20,'3':5,'4':6,'5':15,'6':6,'7':20,'8':4}) },

@@ -59,6 +59,16 @@
     .st-tested { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
     .st-due { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
     .st-discharged { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
+    html.text-lg-mode { font-size: 18px; }
+    .bottom-nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 35;
+      background: #ffffff;
+      border-top: 1px solid var(--g-border);
+      box-shadow: 0 -2px 10px rgba(16, 42, 29, 0.08);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
     @media print {
       .no-print { display: none !important; }
       body, .phcn-card { background: #ffffff !important; box-shadow: none !important; }
@@ -67,32 +77,75 @@
   </style>
 </head>
 <body class="antialiased">
-  <div id="app" class="min-h-full max-w-5xl mx-auto px-3 sm:px-5 pb-16">
+  <div id="app" class="min-h-full max-w-5xl mx-auto px-3 sm:px-5 pb-24 sm:pb-16">
     <header class="no-print sticky top-0 z-30 -mx-3 sm:-mx-5 px-3 sm:px-5 py-2.5 bg-white border-b border-[var(--g-border)] flex items-center justify-between gap-2 shadow-sm">
-      <button onclick="go('home')" class="flex items-center gap-2.5 text-left min-w-0">
+      <button onclick="go('home')" class="flex items-center gap-2 text-left min-w-0">
         <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:var(--g-primary);color:#fff;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
         </span>
         <span class="min-w-0 leading-tight">
           <span class="block font-extrabold text-sm tracking-tight truncate" style="color:var(--g-text)">TEST PHCN</span>
-          <span class="block text-xs truncate" style="color:var(--g-muted)">Lượng giá • Nghiệm pháp • Bài tập</span>
+          <span class="block text-[11px] truncate" style="color:var(--g-muted)">Lượng giá • Tập hằng ngày</span>
         </span>
       </button>
       <div class="flex items-center gap-1.5 shrink-0">
+        <button id="font-pill" onclick="toggleLargeText()" title="Bật/tắt chữ lớn dễ đọc" class="text-xs px-2.5 py-1.5 rounded-full font-extrabold shrink-0 phcn-btn-outline shadow-sm active:scale-95 transition">A+</button>
+        <button onclick="openHelpModal()" title="Hướng dẫn sử dụng nhanh" class="text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 phcn-btn-outline shadow-sm active:scale-95 transition">❓</button>
         <button id="sync-pill" onclick="openSyncModal()" class="text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 phcn-btn-soft shadow-sm active:scale-95 transition">☁️ Đồng bộ</button>
         <button id="due-pill" onclick="openDueModal()" class="hidden text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 st-due shadow-sm active:scale-95 transition"></button>
       </div>
     </header>
 
-    <nav class="no-print tab-strip flex gap-1.5 py-2.5 border-b border-[var(--g-border)] mb-4" aria-label="Điều hướng">
-      <button data-nav="home" onclick="go('home')" class="nav-tab whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold">Trang chủ</button>
-      <button data-nav="patients" onclick="go('patients')" class="nav-tab whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold">Bệnh nhân</button>
-      <button data-nav="daily" onclick="go('daily')" class="nav-tab whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold">Lịch tập ngày</button>
-      <button data-nav="catalog" onclick="go('catalog')" class="nav-tab whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold">Tất cả test</button>
-      <button data-nav="compare" onclick="go('compare')" class="nav-tab whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold">So sánh</button>
+    <nav class="no-print hidden sm:flex tab-strip gap-1.5 py-2.5 border-b border-[var(--g-border)] mb-4" aria-label="Điều hướng">
+      <button data-nav="home" onclick="go('home')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold">🏠 Trang chủ</button>
+      <button data-nav="patients" onclick="go('patients')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold">👤 Bệnh nhân</button>
+      <button data-nav="daily" onclick="go('daily')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold">📅 Lịch tập ngày</button>
+      <button data-nav="catalog" onclick="go('catalog')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold">📋 Tất cả test</button>
+      <button data-nav="compare" onclick="go('compare')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold">📈 So sánh</button>
     </nav>
 
-    <main id="view"></main>
+    <main id="view" class="pt-3 sm:pt-0"></main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="no-print bottom-nav sm:hidden grid grid-cols-5 px-1 py-1.5" aria-label="Điều hướng điện thoại">
+    <button data-nav="home" onclick="go('home')" class="bnav-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold gap-0.5"><span class="text-base leading-none">🏠</span><span>Trang chủ</span></button>
+    <button data-nav="patients" onclick="go('patients')" class="bnav-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold gap-0.5"><span class="text-base leading-none">👤</span><span>Bệnh nhân</span></button>
+    <button data-nav="daily" onclick="go('daily')" class="bnav-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold gap-0.5"><span class="text-base leading-none">📅</span><span>Lịch tập</span></button>
+    <button data-nav="catalog" onclick="go('catalog')" class="bnav-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold gap-0.5"><span class="text-base leading-none">📋</span><span>Test</span></button>
+    <button data-nav="compare" onclick="go('compare')" class="bnav-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold gap-0.5"><span class="text-base leading-none">📈</span><span>So sánh</span></button>
+  </nav>
+
+  <!-- Quick Help Modal -->
+  <div id="help-modal" onclick="if(event.target===this) closeHelpModal();" class="no-print fixed inset-0 z-50 hidden bg-black/50 p-3 flex items-end sm:items-center justify-center">
+    <div class="w-full max-w-lg bg-white border border-[var(--g-border)] rounded-2xl overflow-hidden shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0" style="background:var(--g-soft);border-color:var(--g-border)">
+        <strong class="text-sm" style="color:var(--g-text)">❓ Hướng dẫn sử dụng nhanh</strong>
+        <button onclick="closeHelpModal()" class="px-3 py-1.5 rounded-lg bg-white border border-[var(--g-border)] text-xs font-bold" style="color:var(--g-text)">Đóng</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3 text-xs leading-relaxed">
+        <div class="p-3 rounded-xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
+          <div class="font-extrabold text-sm" style="color:var(--g-primary)">1. Thêm bệnh nhân (10 giây)</div>
+          <div>Vào <strong>👤 Bệnh nhân → + Thêm bệnh nhân</strong>, chỉ cần nhập Tên, Tuổi, Khoa, Bệnh lý rồi bấm <strong>Lưu bệnh nhân</strong>.</div>
+        </div>
+        <div class="p-3 rounded-xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
+          <div class="font-extrabold text-sm" style="color:var(--g-primary)">2. Chấm test, ICF &amp; Mục tiêu</div>
+          <div>Trên thẻ bệnh nhân, bấm <strong>1. Khung ICF</strong>, <strong>2. Test phù hợp</strong> hoặc <strong>3. Mục tiêu</strong>. Chấm xong bấm <strong>Lưu kết quả</strong>, hệ thống tự tính điểm và gợi ý bài test tiếp theo ngay bên dưới.</div>
+        </div>
+        <div class="p-3 rounded-xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
+          <div class="font-extrabold text-sm" style="color:var(--g-primary)">3. Chấm tập theo ngày &amp; KTV</div>
+          <div>Vào <strong>📅 Lịch tập</strong> ở thanh dưới cùng: chọn tên KTV của bạn, rồi chỉ cần <strong>1 chạm</strong> vào <strong>✓ Chấm đã tập</strong> cho từng bệnh nhân. Bấm <strong>+ Thêm / Xóa KTV</strong> để quản lý danh sách KTV trong khoa.</div>
+        </div>
+        <div class="p-3 rounded-xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
+          <div class="font-extrabold text-sm" style="color:var(--g-primary)">4. Chữ lớn &amp; Đồng bộ nhiều máy</div>
+          <div>• Bấm nút <strong>A+</strong> trên góc phải để phóng to chữ cho dễ đọc.<br/>• Bấm nút <strong>☁️ Đồng bộ</strong> để liên kết dữ liệu giữa điện thoại, máy tính bảng và các KTV khác.</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeHelpModal(); openNewPatientForm();" class="tap rounded-xl phcn-btn-primary text-xs font-bold">+ Thêm bệnh nhân</button>
+          <button type="button" onclick="closeHelpModal(); dailyDate=todayStr(); go('daily');" class="tap rounded-xl phcn-btn-soft text-xs font-bold">📅 Mở lịch tập hôm nay</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Cloud Sync & Backup Modal -->
@@ -1079,6 +1132,7 @@ let showSyncSql = false;
 let page = 'home';
 let ptFilter = 'all';
 let ptDeptFilter = 'all';
+let ptSearch = '';
 let condId = 'knee';
 let condGroupFilter = 'all';
 let condTab = 'tests';
@@ -1113,9 +1167,11 @@ let dailyStatusFilter = 'all';
 let dailyViewMode = 'list';
 let dailyActiveTherapist = state.evaluator || '';
 let dailyShowDischarged = false;
+let dailyShowFilters = false;
 let dailyExpandedPtId = '';
 let dailyAddingTherapist = false;
 let dailyNewTherapist = '';
+let largeText = (() => { try { return localStorage.getItem('phcn_large_text') === '1'; } catch { return false; } })();
 let swTimer = null, swMs = 0, swStart = 0;
 let cdTimer = null, cdMs = 360000, cdEnd = 0;
 
@@ -2037,13 +2093,51 @@ function renderTestCard(t) {
   </button>`;
 }
 
+function applyLargeText() {
+  try {
+    document.documentElement?.classList?.toggle('text-lg-mode', Boolean(largeText));
+  } catch {}
+  const btn = document.getElementById('font-pill');
+  if (btn) {
+    btn.textContent = largeText ? 'A-' : 'A+';
+    btn.className = `text-xs px-2.5 py-1.5 rounded-full font-extrabold shrink-0 shadow-sm active:scale-95 transition ${largeText ? 'phcn-btn-primary' : 'phcn-btn-outline'}`;
+  }
+}
+function toggleLargeText() {
+  largeText = !largeText;
+  try { localStorage.setItem('phcn_large_text', largeText ? '1' : '0'); } catch {}
+  applyLargeText();
+  toast(largeText ? 'Đã bật chế độ chữ lớn dễ đọc.' : 'Đã chuyển về cỡ chữ bình thường.');
+}
+function openHelpModal() {
+  document.getElementById('help-modal')?.classList.remove('hidden');
+}
+function closeHelpModal() {
+  document.getElementById('help-modal')?.classList.add('hidden');
+}
+function openNewPatientForm() {
+  editingPtId = null;
+  pfDraft = null;
+  showPtForm = true;
+  go('patients');
+  setTimeout(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); const el = document.getElementById('pf-name'); if (el) el.focus(); }, 60);
+}
+
 function render() {
+  applyLargeText();
   document.querySelectorAll('.nav-tab').forEach(b => {
     const active = b.dataset.nav === page
       || (b.dataset.nav === 'catalog' && page === 'test')
       || (b.dataset.nav === 'patients' && page === 'conditions');
     b.style.background = active ? 'var(--g-primary)' : 'transparent';
     b.style.color = active ? '#ffffff' : 'var(--g-text-2)';
+  });
+  document.querySelectorAll('.bnav-tab').forEach(b => {
+    const active = b.dataset.nav === page
+      || (b.dataset.nav === 'catalog' && page === 'test')
+      || (b.dataset.nav === 'patients' && page === 'conditions');
+    b.style.background = active ? 'var(--g-soft)' : 'transparent';
+    b.style.color = active ? 'var(--g-primary)' : 'var(--g-muted)';
   });
   updateSyncPill();
   const due = getDuePatients();
@@ -2199,22 +2293,58 @@ function viewHome() {
   const shownDue = homeShowAllDue ? due : due.slice(0, 3);
   const panelList = homeStatusPanel ? state.patients.filter(p => getEffectiveStatus(p) === homeStatusPanel) : [];
   return `<div class="space-y-4">
-    <section class="rounded-2xl p-5 sm:p-6 space-y-2.5 shadow-sm" style="background:linear-gradient(135deg,#15803d 0%,#16a34a 100%);color:#ffffff;">
-      <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">Hệ thống Test &amp; Lượng giá PHCN</h1>
-      <p class="text-xs sm:text-sm opacity-95">Tích hợp Lysholm (100đ), thang đau nghỉ/vận động, ROM &amp; MMT theo vùng chấn thương, khung ICF, mục tiêu PHCN, lịch tập theo ngày và đồng bộ nhiều máy.</p>
-      <div class="flex flex-wrap gap-2 pt-1.5">
-        <button onclick="dailyDate=todayStr(); go('daily');" class="tap px-4 rounded-xl text-xs font-bold" style="background:#ffffff;color:#15803d;">📅 Lịch tập hôm nay (${todayDone}/${activePts.length})</button>
-        <button onclick="go('patients')" class="tap px-4 rounded-xl text-xs font-bold" style="background:rgba(255,255,255,0.18);color:#ffffff;border:1px solid rgba(255,255,255,0.45);">+ Quản lý bệnh nhân</button>
+    <section class="rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm" style="background:linear-gradient(135deg,#15803d 0%,#16a34a 100%);color:#ffffff;">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h1 class="text-lg sm:text-2xl font-extrabold leading-tight">Xin chào${evaluator ? ', ' + esc(evaluator) : ''}!</h1>
+          <p class="text-xs sm:text-sm opacity-95 mt-0.5">Chọn nhanh việc bạn muốn làm ngay bên dưới.</p>
+        </div>
+        <button type="button" onclick="openHelpModal()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0" style="background:rgba(255,255,255,0.2);color:#ffffff;border:1px solid rgba(255,255,255,0.35);">❓ Hướng dẫn</button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
+        <button type="button" onclick="dailyDate=todayStr(); go('daily');" class="p-3 rounded-xl text-left space-y-0.5 shadow-sm active:scale-95 transition" style="background:#ffffff;color:#102a1d;">
+          <div class="text-lg leading-none">📅</div>
+          <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-primary)">Lịch tập hôm nay</div>
+          <div class="text-[11px] font-semibold" style="color:var(--g-muted)">${todayDone}/${activePts.length} BN đã tập</div>
+        </button>
+        <button type="button" onclick="openNewPatientForm()" class="p-3 rounded-xl text-left space-y-0.5 shadow-sm active:scale-95 transition" style="background:#ffffff;color:#102a1d;">
+          <div class="text-lg leading-none">➕</div>
+          <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-primary)">Thêm bệnh nhân</div>
+          <div class="text-[11px] font-semibold" style="color:var(--g-muted)">Tạo hồ sơ 10 giây</div>
+        </button>
+        <button type="button" onclick="go('catalog')" class="p-3 rounded-xl text-left space-y-0.5 shadow-sm active:scale-95 transition" style="background:rgba(255,255,255,0.92);color:#102a1d;">
+          <div class="text-lg leading-none">📋</div>
+          <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-primary)">Làm test nhanh</div>
+          <div class="text-[11px] font-semibold" style="color:var(--g-muted)">${TESTS.length} thang đo PHCN</div>
+        </button>
+        <button type="button" onclick="go('compare')" class="p-3 rounded-xl text-left space-y-0.5 shadow-sm active:scale-95 transition" style="background:rgba(255,255,255,0.92);color:#102a1d;">
+          <div class="text-lg leading-none">📈</div>
+          <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-primary)">So sánh kết quả</div>
+          <div class="text-[11px] font-semibold" style="color:var(--g-muted)">Theo dõi tiến triển</div>
+        </button>
       </div>
     </section>
 
     <section class="phcn-card p-3 space-y-2.5">
       <div class="flex items-center gap-2">
-        <input id="home-pt-search" type="search" value="${esc(homeSearch)}" oninput="homeSearch=this.value; var r=document.getElementById('home-search-results'); if(r) r.innerHTML=renderHomeSearchResults();" placeholder="🔎 Tìm bệnh nhân theo tên, địa chỉ, khoa, KTV, bệnh lý..." class="phcn-input flex-1 min-w-0 tap px-3 text-sm" />
+        <input id="home-pt-search" type="search" value="${esc(homeSearch)}" oninput="homeSearch=this.value; var r=document.getElementById('home-search-results'); if(r) r.innerHTML=renderHomeSearchResults();" placeholder="🔎 Tìm nhanh bệnh nhân (tên, khoa, KTV, bệnh lý)..." class="phcn-input flex-1 min-w-0 tap px-3 text-sm" />
         ${homeSearch ? `<button type="button" onclick="homeSearch=''; render();" class="px-2.5 tap rounded-xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
       </div>
       <div id="home-search-results">${renderHomeSearchResults()}</div>
     </section>
+
+    ${!state.patients.length ? `<section class="phcn-card p-4 space-y-3" style="background:var(--g-soft);border-color:var(--g-border-strong)">
+      <div class="font-extrabold text-sm" style="color:var(--g-primary)">👋 Mới sử dụng? Chỉ cần 3 bước đơn giản:</div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+        <div class="p-2.5 rounded-xl bg-white border border-[var(--g-border)]"><strong>Bước 1:</strong> Bấm <strong>➕ Thêm bệnh nhân</strong> để nhập tên &amp; bệnh lý.</div>
+        <div class="p-2.5 rounded-xl bg-white border border-[var(--g-border)]"><strong>Bước 2:</strong> Chấm <strong>Test phù hợp</strong>, <strong>Khung ICF</strong> &amp; <strong>Mục tiêu</strong>.</div>
+        <div class="p-2.5 rounded-xl bg-white border border-[var(--g-border)]"><strong>Bước 3:</strong> Hằng ngày vào <strong>📅 Lịch tập</strong> chấm 1 chạm theo KTV.</div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="openNewPatientForm()" class="tap px-4 rounded-xl phcn-btn-primary text-xs font-bold">+ Thêm bệnh nhân đầu tiên</button>
+        <button type="button" onclick="loadDemo()" class="tap px-4 rounded-xl bg-white border border-[var(--g-border-strong)] text-xs font-bold" style="color:var(--g-primary)">✨ Dùng thử với 2 hồ sơ mẫu</button>
+      </div>
+    </section>` : ''}
 
     ${due.length ? `<section class="rounded-2xl p-4 space-y-2.5 border" style="background:#fffbeb;border-color:#fcd34d;">
       <div class="flex items-center justify-between gap-2">
@@ -2248,7 +2378,7 @@ function viewHome() {
             <span class="text-xs font-bold" style="color:var(--g-text-2)">${panelList.length} bệnh nhân</span>
           </div>
           <div class="flex items-center gap-2">
-            ${homeStatusPanel==='new' ? `<button type="button" onclick="go('patients','new')" class="text-xs font-bold px-2.5 py-1 rounded-lg phcn-btn-primary">+ Thêm BN</button>` : ''}
+            ${homeStatusPanel==='new' ? `<button type="button" onclick="openNewPatientForm()" class="text-xs font-bold px-2.5 py-1 rounded-lg phcn-btn-primary">+ Thêm BN</button>` : ''}
             <button type="button" onclick="homeStatusPanel=''; render();" class="text-xs underline" style="color:var(--g-muted)">Đóng</button>
           </div>
         </div>
@@ -2661,32 +2791,43 @@ function viewDaily() {
       </div>
 
       <div class="space-y-2">
+        ${(() => {
+          const activeFilterCnt = (dailyTherapistFilter !== 'all' ? 1 : 0) + (dailyDeptFilter !== 'all' ? 1 : 0) + (dailyViewMode === 'by_therapist' ? 1 : 0) + (dailyShowDischarged ? 1 : 0);
+          return `
         <div class="flex items-center gap-1.5">
-          <input id="daily-search" type="search" value="${esc(dailySearch)}" oninput="dailySearch=this.value; render(); setTimeout(function(){var el=document.getElementById('daily-search'); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);}},0);" placeholder="🔎 Tìm tên BN, KTV, khoa, bệnh lý..." class="phcn-input flex-1 min-w-0 tap px-3 text-xs sm:text-sm" />
+          <input id="daily-search" type="search" value="${esc(dailySearch)}" oninput="dailySearch=this.value; render(); setTimeout(function(){var el=document.getElementById('daily-search'); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);}},0);" placeholder="🔎 Tìm tên BN, KTV, khoa..." class="phcn-input flex-1 min-w-0 tap px-3 text-xs sm:text-sm" />
           ${dailySearch ? `<button type="button" onclick="dailySearch=''; render();" class="px-2.5 tap rounded-xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
+          <button type="button" onclick="dailyShowFilters=!dailyShowFilters; render();" class="px-3 tap rounded-xl text-xs font-bold shrink-0 ${(dailyShowFilters || activeFilterCnt)?'phcn-btn-soft':'phcn-btn-outline'}">🎛️ Lọc${activeFilterCnt?` (${activeFilterCnt})`:''} ${dailyShowFilters?'▲':'▾'}</button>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
-          <select onchange="dailyTherapistFilter=this.value; render();" class="phcn-input h-10 px-2 font-semibold">
-            <option value="all" ${dailyTherapistFilter==='all'?'selected':''}>Tất cả KTV / Người tập</option>
-            <option value="__none__" ${dailyTherapistFilter==='__none__'?'selected':''}>Chưa phân công KTV</option>
-            ${therapists.map(k => `<option value="${esc(k)}" ${dailyTherapistFilter===k?'selected':''}>KTV: ${esc(k)}</option>`).join('')}
-          </select>
-          <select onchange="dailyDeptFilter=this.value; render();" class="phcn-input h-10 px-2 font-semibold">
-            <option value="all" ${dailyDeptFilter==='all'?'selected':''}>Tất cả khoa</option>
-            ${depts.map(d => `<option value="${esc(d)}" ${dailyDeptFilter===d?'selected':''}>Khoa ${esc(d)}</option>`).join('')}
-          </select>
-          <div class="col-span-2 sm:col-span-1 flex gap-1">
-            <button type="button" onclick="dailyViewMode='list'; render();" class="flex-1 h-10 rounded-xl text-xs font-bold ${dailyViewMode==='list'?'phcn-chip-active':'phcn-chip'}">Danh sách BN</button>
-            <button type="button" onclick="dailyViewMode='by_therapist'; render();" class="flex-1 h-10 rounded-xl text-xs font-bold ${dailyViewMode==='by_therapist'?'phcn-chip-active':'phcn-chip'}">Nhóm theo KTV</button>
+        ${dailyShowFilters ? `<div class="p-2.5 rounded-xl border space-y-2 text-xs" style="background:var(--g-bg);border-color:var(--g-border)">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+            <select onchange="dailyTherapistFilter=this.value; render();" class="phcn-input h-10 px-2 font-semibold">
+              <option value="all" ${dailyTherapistFilter==='all'?'selected':''}>Tất cả KTV / Người tập</option>
+              <option value="__none__" ${dailyTherapistFilter==='__none__'?'selected':''}>Chưa phân công KTV</option>
+              ${therapists.map(k => `<option value="${esc(k)}" ${dailyTherapistFilter===k?'selected':''}>KTV: ${esc(k)}</option>`).join('')}
+            </select>
+            <select onchange="dailyDeptFilter=this.value; render();" class="phcn-input h-10 px-2 font-semibold">
+              <option value="all" ${dailyDeptFilter==='all'?'selected':''}>Tất cả khoa</option>
+              ${depts.map(d => `<option value="${esc(d)}" ${dailyDeptFilter===d?'selected':''}>Khoa ${esc(d)}</option>`).join('')}
+            </select>
+            <div class="flex gap-1">
+              <button type="button" onclick="dailyViewMode='list'; render();" class="flex-1 h-10 rounded-xl text-xs font-bold ${dailyViewMode==='list'?'phcn-chip-active':'phcn-chip'}">Danh sách BN</button>
+              <button type="button" onclick="dailyViewMode='by_therapist'; render();" class="flex-1 h-10 rounded-xl text-xs font-bold ${dailyViewMode==='by_therapist'?'phcn-chip-active':'phcn-chip'}">Nhóm theo KTV</button>
+            </div>
           </div>
-        </div>
+          <div class="flex items-center justify-between text-[11px]" style="color:var(--g-muted)">
+            <label class="flex items-center gap-1.5 cursor-pointer font-semibold">
+              <input type="checkbox" ${dailyShowDischarged ? 'checked' : ''} onchange="dailyShowDischarged=this.checked; render();" />
+              Hiện cả BN đã ra viện
+            </label>
+            ${activeFilterCnt ? `<button type="button" onclick="dailyTherapistFilter='all'; dailyDeptFilter='all'; dailyViewMode='list'; dailyShowDischarged=false; render();" class="font-bold underline" style="color:var(--g-primary)">Đặt lại bộ lọc</button>` : ''}
+          </div>
+        </div>` : ''}
         <div class="flex items-center justify-between text-[11px]" style="color:var(--g-muted)">
           <span>Hiển thị <strong>${sorted.length}</strong> / ${allRows.length} bệnh nhân</span>
-          <label class="flex items-center gap-1.5 cursor-pointer font-semibold">
-            <input type="checkbox" ${dailyShowDischarged ? 'checked' : ''} onchange="dailyShowDischarged=this.checked; render();" />
-            Hiện cả BN đã ra viện
-          </label>
-        </div>
+          <button type="button" onclick="dailyViewMode = dailyViewMode==='by_therapist' ? 'list' : 'by_therapist'; render();" class="font-bold underline" style="color:var(--g-primary)">${dailyViewMode==='by_therapist'?'Xem dạng danh sách':'Xem nhóm theo KTV'}</button>
+        </div>`;
+        })()}
       </div>
     </div>
 
@@ -2759,13 +2900,21 @@ function viewPatients() {
   const depts = getAllDepartments();
   const counts = { all:state.patients.length, new:0, due:0, discharged:0 };
   state.patients.forEach(p => { counts[getEffectiveStatus(p)]++; });
-  const list = state.patients.filter(p =>
-    (ptFilter==='all' || getEffectiveStatus(p)===ptFilter) &&
-    (ptDeptFilter==='all' || (p.department || '')===ptDeptFilter)
-  );
+  const qPt = norm(ptSearch.trim());
+  const list = state.patients.filter(p => {
+    if (ptFilter!=='all' && getEffectiveStatus(p)!==ptFilter) return false;
+    if (ptDeptFilter!=='all' && (p.department || '')!==ptDeptFilter) return false;
+    if (qPt) {
+      const cond = getCondition(p.conditionId);
+      const hay = norm(`${p.name} ${p.address||''} ${p.department||''} ${p.assignedTherapist||''} ${p.conditionText||''} ${p.dx||''} ${cond.name} ${cond.short}`);
+      if (!hay.includes(qPt)) return false;
+    }
+    return true;
+  });
   const editPt = editingPtId ? state.patients.find(p => p.id===editingPtId) : null;
   if (!pfDraft) {
     const cid = editPt?.conditionId || 'knee';
+    const hasExtra = Boolean(editPt?.address || editPt?.dx || (editPt?.fracture && Object.values(editPt.fracture).some(Boolean)) || cid === 'fracture');
     pfDraft = {
       name: editPt?.name || '',
       age: editPt?.age ?? '',
@@ -2784,6 +2933,7 @@ function viewPatients() {
       showDxSug: false,
       dxSugCondId: cid,
       retestDate: editPt?.retestDate || '',
+      showMore: hasExtra,
       showFx: Boolean(editPt?.fracture && Object.values(editPt.fracture).some(Boolean)) || cid === 'fracture',
       fx: {
         site: editPt?.fracture?.site || '',
@@ -2797,35 +2947,38 @@ function viewPatients() {
   const dxSugCid = pfDraft.dxSugCondId || pfDraft.conditionId || 'knee';
   const dxChips = DX_SUGGESTIONS[dxSugCid] || [];
   const showFxBox = pfDraft.conditionId === 'fracture' || pfDraft.showFx;
+  const showMoreBox = pfDraft.showMore || showFxBox;
   const hasAnyDept = state.patients.some(p => (p.department || '').trim());
   const formOpen = Boolean(editPt) || showPtForm || state.patients.length === 0;
   const therapists = getAllTherapists();
 
   return `<div class="space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h1 class="text-lg font-extrabold">Bệnh nhân (${state.patients.length})</h1>
+      <h1 class="text-lg font-extrabold">👤 Bệnh nhân (${state.patients.length})</h1>
       <div class="flex flex-wrap gap-1.5">
-        ${!state.patients.length ? `<button onclick="loadDemo()" class="px-3 py-2 rounded-xl phcn-btn-soft text-xs font-bold">Dữ liệu mẫu</button>` : ''}
-        <button onclick="editingPtId=null; pfDraft=null; showPtForm=${formOpen && !editPt ? 'false' : 'true'}; render();" class="px-3 py-2 rounded-xl phcn-btn-primary text-xs font-bold">${formOpen && !editPt ? 'Đóng form' : '+ Thêm bệnh nhân'}</button>
+        ${!state.patients.length ? `<button onclick="loadDemo()" class="px-3 py-2 rounded-xl phcn-btn-soft text-xs font-bold">✨ Dữ liệu mẫu</button>` : ''}
+        <button onclick="editingPtId=null; pfDraft=null; showPtForm=${formOpen && !editPt ? 'false' : 'true'}; render();" class="px-3.5 py-2 rounded-xl phcn-btn-primary text-xs font-bold">${formOpen && !editPt ? 'Đóng form' : '+ Thêm bệnh nhân'}</button>
       </div>
     </div>
 
-    ${formOpen ? `<div class="phcn-card p-4 space-y-2.5 text-xs">
+    ${formOpen ? `<div class="phcn-card p-4 space-y-3 text-xs">
       <div class="flex items-center justify-between">
-        <div class="font-bold text-sm">${editPt ? 'Cập nhật bệnh nhân' : 'Thêm bệnh nhân mới'}</div>
-        ${(editPt || state.patients.length > 0) ? `<button onclick="editingPtId=null; showPtForm=false; pfDraft=null; render();" class="text-xs underline" style="color:var(--g-muted)">${editPt?'Hủy':'Đóng'}</button>` : ''}
+        <div>
+          <div class="font-extrabold text-sm">${editPt ? 'Cập nhật hồ sơ bệnh nhân' : 'Thêm bệnh nhân mới'}</div>
+          <div class="text-[11px]" style="color:var(--g-muted)">Chỉ cần điền Tên và Bệnh lý là lưu được ngay.</div>
+        </div>
+        ${(editPt || state.patients.length > 0) ? `<button onclick="editingPtId=null; showPtForm=false; pfDraft=null; render();" class="text-xs underline shrink-0" style="color:var(--g-muted)">${editPt?'Hủy':'Đóng'}</button>` : ''}
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <label class="block font-semibold">Họ tên / Định danh *<input id="pf-name" value="${esc(pfDraft.name)}" oninput="pfDraft.name=this.value" placeholder="VD: Nguyễn Văn A" class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
         <div class="grid grid-cols-2 gap-2">
-          <label class="block font-semibold">Tuổi<input id="pf-age" type="number" min="0" max="120" value="${esc(pfDraft.age)}" oninput="pfDraft.age=this.value" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal" /></label>
+          <label class="block font-semibold">Tuổi<input id="pf-age" type="number" min="0" max="120" value="${esc(pfDraft.age)}" oninput="pfDraft.age=this.value" placeholder="VD: 55" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal" /></label>
           <label class="block font-semibold">Giới tính<select id="pf-gender" onchange="pfDraft.gender=this.value" class="phcn-input w-full tap px-2 mt-1 text-sm font-normal">
             <option value="male" ${pfDraft.gender==='male'?'selected':''}>Nam</option>
             <option value="female" ${pfDraft.gender==='female'?'selected':''}>Nữ</option>
             <option value="other" ${pfDraft.gender==='other'?'selected':''}>Khác</option>
           </select></label>
         </div>
-        <label class="block font-semibold sm:col-span-2">Địa chỉ bệnh nhân<input id="pf-address" value="${esc(pfDraft.address||'')}" oninput="pfDraft.address=this.value" placeholder="VD: Phường/Xã, Quận/Huyện, Tỉnh/Thành phố..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
         <div class="space-y-1.5">
           <label class="block font-semibold">Khoa điều trị</label>
           <div class="flex gap-1.5 items-center">
@@ -2859,29 +3012,39 @@ function viewPatients() {
             }).join('')}
           </div>` : ''}
         </div>
-        <label class="block font-semibold">1. Loại bệnh / Chuyên khoa<select id="pf-group" onchange="onFormGroupChange(this.value)" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
+        <label class="block font-semibold">1. Nhóm bệnh / Chuyên khoa<select id="pf-group" onchange="onFormGroupChange(this.value)" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
           ${CONDITION_GROUPS.map(g => `<option value="${g.id}" ${pfDraft.groupId===g.id?'selected':''}>${g.name}</option>`).join('')}
         </select></label>
         <div class="space-y-1">
-          <label class="block font-semibold">2. Bệnh cụ thể (nhập hoặc chọn gợi ý)<input id="pf-cond-text" value="${esc(pfDraft.conditionText||'')}" onfocus="pfDraft.showCondSug=true; var b=document.getElementById('pf-cond-sug-box'); if(b) b.innerHTML=renderCondTextSuggestions();" oninput="onCondTextInput(this.value)" placeholder="VD: Khớp gối, Đột quỵ, hoặc kết hợp nhiều bệnh..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
+          <label class="block font-semibold">2. Bệnh cụ thể (nhập hoặc chọn gợi ý)<input id="pf-cond-text" value="${esc(pfDraft.conditionText||'')}" onfocus="pfDraft.showCondSug=true; var b=document.getElementById('pf-cond-sug-box'); if(b) b.innerHTML=renderCondTextSuggestions();" oninput="onCondTextInput(this.value)" placeholder="VD: Khớp gối, Đột quỵ, Gãy xương..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
           <div id="pf-cond-sug-box">${renderCondTextSuggestions()}</div>
         </div>
+        <div class="sm:col-span-2 space-y-1">
+          <label class="block font-semibold">Ngày hẹn test lại / tái khám</label>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <input id="pf-retest" type="date" value="${esc(pfDraft.retestDate)}" oninput="pfDraft.retestDate=this.value" class="phcn-input tap px-2.5 text-sm font-normal flex-1 min-w-[130px]" />
+            <button type="button" onclick="pfDraft.retestDate=addDaysStr(7); render();" class="px-2.5 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+7 ngày</button>
+            <button type="button" onclick="pfDraft.retestDate=addDaysStr(14); render();" class="px-2.5 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+14 ngày</button>
+            <button type="button" onclick="pfDraft.retestDate=addDaysStr(30); render();" class="px-2.5 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+30 ngày</button>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2 pt-1">
+          <button type="button" onclick="pfDraft.showMore=!pfDraft.showMore; render();" class="w-full py-2 px-3 rounded-xl phcn-btn-outline text-xs font-bold flex items-center justify-between">
+            <span>${showMoreBox ? 'Thu gọn thông tin chi tiết ▲' : '+ Thêm thông tin chi tiết (Địa chỉ, Chẩn đoán, Gãy xương...) ▾'}</span>
+            <span class="text-[11px] font-normal" style="color:var(--g-muted)">Tùy chọn</span>
+          </button>
+        </div>
+
+        ${showMoreBox ? `
+        <label class="block font-semibold">Địa chỉ bệnh nhân<input id="pf-address" value="${esc(pfDraft.address||'')}" oninput="pfDraft.address=this.value" placeholder="VD: Phường/Xã, Quận/Huyện..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
         <label class="block font-semibold">Trạng thái<select id="pf-status" onchange="pfDraft.status=this.value" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
           <option value="new" ${pfDraft.status==='new'||pfDraft.status==='tested'?'selected':''}>Mới vào</option>
           <option value="due" ${pfDraft.status==='due'?'selected':''}>Đến lúc test lại</option>
           <option value="discharged" ${pfDraft.status==='discharged'?'selected':''}>Đã ra viện</option>
         </select></label>
-        <div class="space-y-1">
-          <label class="block font-semibold">Ngày hẹn test lại / tái khám</label>
-          <div class="flex flex-wrap gap-1.5 items-center">
-            <input id="pf-retest" type="date" value="${esc(pfDraft.retestDate)}" oninput="pfDraft.retestDate=this.value" class="phcn-input tap px-2.5 text-sm font-normal flex-1 min-w-[130px]" />
-            <button type="button" onclick="pfDraft.retestDate=addDaysStr(7); render();" class="px-2 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+7</button>
-            <button type="button" onclick="pfDraft.retestDate=addDaysStr(14); render();" class="px-2 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+14</button>
-            <button type="button" onclick="pfDraft.retestDate=addDaysStr(30); render();" class="px-2 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+30</button>
-          </div>
-        </div>
         <div class="sm:col-span-2 space-y-1.5">
-          <label class="block font-semibold">Chẩn đoán chi tiết<input id="pf-dx" value="${esc(pfDraft.dx)}" oninput="pfDraft.dx=this.value" placeholder="Tự nhập hoặc bấm nút gợi ý bên dưới (kết hợp nhiều mặt bệnh)..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
+          <label class="block font-semibold">Chẩn đoán chi tiết<input id="pf-dx" value="${esc(pfDraft.dx)}" oninput="pfDraft.dx=this.value" placeholder="Tự nhập hoặc bấm nút gợi ý bên dưới..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" onclick="pfDraft.showDxSug=!pfDraft.showDxSug; if(pfDraft.showDxSug && !pfDraft.dxSugCondId) pfDraft.dxSugCondId=pfDraft.conditionId; render();" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">
               ${pfDraft.showDxSug ? 'Ẩn gợi ý chẩn đoán ▲' : '+ Chọn gợi ý chẩn đoán ▾'}
@@ -2916,8 +3079,14 @@ function viewPatients() {
             </div>
           `).join('')}
         </div>`}
+        ` : ''}
       </div>
-      <button onclick="savePatient()" class="w-full tap rounded-xl phcn-btn-primary text-sm font-bold">${editPt ? 'Lưu cập nhật' : 'Lưu bệnh nhân'}</button>
+      <button onclick="savePatient()" class="w-full tap rounded-xl phcn-btn-primary text-sm font-bold">${editPt ? 'Lưu cập nhật' : '✓ Lưu bệnh nhân'}</button>
+    </div>` : ''}
+
+    ${state.patients.length ? `<div class="flex items-center gap-1.5">
+      <input id="pt-search" type="search" value="${esc(ptSearch)}" oninput="ptSearch=this.value; render(); setTimeout(function(){var el=document.getElementById('pt-search'); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);}},0);" placeholder="🔎 Tìm bệnh nhân theo tên, khoa, KTV, bệnh lý..." class="phcn-input flex-1 min-w-0 tap px-3 text-sm" />
+      ${ptSearch ? `<button type="button" onclick="ptSearch=''; render();" class="px-2.5 tap rounded-xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
     </div>` : ''}
 
     <div class="space-y-1.5">
@@ -3265,10 +3434,21 @@ function viewTest() {
           <option value="">-- Chọn bệnh nhân để lưu --</option>
           ${state.patients.map(p => `<option value="${p.id}" ${p.id===selectedPtId?'selected':''}>${esc(p.name)} (${esc(p.conditionText||getCondition(p.conditionId).short)})</option>`).join('')}
         </select>
-        <label class="block font-semibold">Hẹn test lại sau lần này:
-          <input id="save-retest" type="date" value="${esc(addDaysStr(14))}" class="phcn-input w-full tap px-2.5 mt-1 font-normal" />
-        </label>
-        <input placeholder="Người đánh giá (KTV)..." value="${esc(evaluator)}" oninput="evaluator=this.value; state.evaluator=this.value; saveState();" class="phcn-input w-full tap px-2.5" />
+        <div class="space-y-1">
+          <label class="block font-semibold">Hẹn test lại sau lần này:</label>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <input id="save-retest" type="date" value="${esc(addDaysStr(14))}" class="phcn-input flex-1 min-w-[130px] tap px-2.5 font-normal" />
+            <button type="button" onclick="var el=document.getElementById('save-retest'); if(el) el.value=addDaysStr(7);" class="px-2.5 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+7</button>
+            <button type="button" onclick="var el=document.getElementById('save-retest'); if(el) el.value=addDaysStr(14);" class="px-2.5 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+14</button>
+            <button type="button" onclick="var el=document.getElementById('save-retest'); if(el) el.value=addDaysStr(30);" class="px-2.5 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+30</button>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <input placeholder="Người đánh giá (KTV)..." value="${esc(evaluator)}" oninput="evaluator=this.value; state.evaluator=this.value; saveState();" class="phcn-input w-full tap px-2.5" />
+          ${getAllTherapists().length ? `<div class="flex flex-wrap gap-1">
+            ${getAllTherapists().slice(0, 6).map(k => `<button type="button" onclick="evaluator='${esc(k).replace(/'/g,"\\'")}'; state.evaluator=evaluator; saveState(); render();" class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${evaluator===k?'phcn-chip-active':'phcn-btn-soft'}">${esc(k)}</button>`).join('')}
+          </div>` : ''}
+        </div>
         <textarea placeholder="Ghi chú lâm sàng..." oninput="notes=this.value" rows="2" class="phcn-input w-full p-2.5">${esc(notes)}</textarea>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="saveRecord()" class="tap rounded-xl phcn-btn-primary font-bold">Lưu kết quả</button>
@@ -3742,16 +3922,16 @@ function savePatient() {
   const obj = {
     id: editingPtId || ('pt_'+now),
     name,
-    age: Number(pfDraft?.age ?? document.getElementById('pf-age').value)||undefined,
-    gender: pfDraft?.gender ?? document.getElementById('pf-gender').value,
+    age: Number(pfDraft?.age ?? document.getElementById('pf-age')?.value)||undefined,
+    gender: pfDraft?.gender ?? document.getElementById('pf-gender')?.value ?? 'male',
     address: address || undefined,
     department: department || undefined,
     assignedTherapist: assignedTherapist || undefined,
     conditionId,
     conditionText: conditionText || undefined,
-    status: pfDraft?.status ?? document.getElementById('pf-status').value,
-    dx: (pfDraft?.dx ?? document.getElementById('pf-dx').value).trim(),
-    retestDate: (pfDraft?.retestDate ?? document.getElementById('pf-retest').value) || '',
+    status: pfDraft?.status ?? document.getElementById('pf-status')?.value ?? 'new',
+    dx: (pfDraft?.dx ?? document.getElementById('pf-dx')?.value ?? '').trim(),
+    retestDate: (pfDraft?.retestDate ?? document.getElementById('pf-retest')?.value) || '',
     fracture: fx,
     updatedAt: now,
   };

@@ -2245,12 +2245,20 @@ function postponeRetest(pid, days) {
   render();
 }
 
+function startQuickTestForPatient(pid, cid, tid) {
+  selectedPtId = pid;
+  condId = cid;
+  go('test', tid);
+}
+
 function renderHomePatientCard(p, mode) {
   const eff = getEffectiveStatus(p);
   const cond = getCondition(p.conditionId);
+  const tests = cond.testIds.map(getTest).filter(Boolean);
   const logCnt = (state.dailyLogs?.[p.id] || []).length;
   const todayLog = getPatientDayLog(p.id, todayStr());
   const dLeft = eff !== 'discharged' ? daysUntilStr(p.retestDate) : null;
+  const firstTest = tests[0];
   return `<div class="p-3 rounded-xl border bg-white space-y-2" style="border-color:${mode==='due'?'#fcd34d':'var(--g-border)'}">
     <div class="flex items-start justify-between gap-2">
       <div class="min-w-0">
@@ -2265,10 +2273,17 @@ function renderHomePatientCard(p, mode) {
         ${p.address ? `<div class="text-[11px] truncate" style="color:var(--g-muted)">📍 ${esc(p.address)}</div>` : ''}
         ${p.retestDate && eff!=='discharged' ? `<div class="text-[11px] font-semibold mt-0.5" style="color:${eff==='due'?'#b45309':'var(--g-muted)'}">Hẹn test lại: ${esc(p.retestDate)}${dLeft!==null?(dLeft>0?` (còn ${dLeft} ngày)`:dLeft===0?' (hôm nay)':` (quá ${Math.abs(dLeft)} ngày)`):''}</div>` : ''}
       </div>
+      ${firstTest && eff!=='discharged' ? `<button type="button" onclick="startQuickTestForPatient('${p.id}','${cond.id}','${firstTest.id}')" class="px-3 py-2 rounded-xl phcn-btn-primary text-xs font-extrabold shrink-0 shadow-sm active:scale-95 transition">▶ Test ngay</button>` : ''}
     </div>
+    ${tests.length && eff!=='discharged' ? `<div class="p-2 rounded-xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
+      <div class="text-[11px] font-bold" style="color:var(--g-primary)">▶ Test ngay (chạm 1 lần để chấm):</div>
+      <div class="flex flex-wrap gap-1.5">
+        ${tests.map(t => `<button type="button" onclick="startQuickTestForPatient('${p.id}','${cond.id}','${t.id}')" class="px-2.5 py-1.5 rounded-lg phcn-btn-primary text-[11px] font-bold active:scale-95 transition">${esc(t.abbr)}</button>`).join('')}
+      </div>
+    </div>` : ''}
     <div class="flex flex-wrap gap-1.5">
       <button onclick="selectedPtId='${p.id}'; condTab='icf'; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">1. ICF</button>
-      <button onclick="selectedPtId='${p.id}'; condTab='tests'; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-primary text-[11px] font-bold">2. Test</button>
+      <button onclick="selectedPtId='${p.id}'; condTab='tests'; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">2. Test</button>
       <button onclick="selectedPtId='${p.id}'; condTab='goals'; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">3. Mục tiêu</button>
       <button onclick="selectedPtId='${p.id}'; condTab='logs'; logDraft=null; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-bold">Nhật ký (${logCnt})</button>
       ${eff==='due' ? `

@@ -266,67 +266,77 @@
   </nav>
 
   <!-- Quick Help Modal -->
-  <div id="help-modal" onclick="if(event.target===this) closeHelpModal();" class="no-print fixed inset-0 z-50 hidden bg-black/50 p-3 flex items-end sm:items-center justify-center">
-    <div class="w-full max-w-lg bg-white border border-[var(--g-border)] rounded-2xl overflow-hidden shadow-2xl max-h-[88vh] flex flex-col">
-      <div class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0" style="background:var(--g-soft);border-color:var(--g-border)">
-        <strong class="text-sm" style="color:var(--g-text)">❓ Hướng dẫn sử dụng nhanh</strong>
-        <button onclick="closeHelpModal()" class="px-3 py-1.5 rounded-lg bg-white border border-[var(--g-border)] text-xs font-bold" style="color:var(--g-text)">Đóng</button>
+  <div id="help-modal" onclick="if(event.target===this) closeHelpModal();" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs p-3 flex items-end sm:items-center justify-center">
+    <div class="w-full max-w-lg bg-white border border-[var(--g-border)] rounded-3xl overflow-hidden shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2 shrink-0" style="background:var(--g-soft);border-color:var(--g-border)">
+        <strong class="text-sm inline-flex items-center gap-2" style="color:var(--g-text)">
+          <span class="w-7 h-7 rounded-xl inline-flex items-center justify-center text-white" style="background:var(--g-primary)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span>
+          <span>Hướng dẫn sử dụng nhanh</span>
+        </strong>
+        <button onclick="closeHelpModal()" class="px-3 py-1.5 rounded-xl bg-white border border-[var(--g-border)] text-xs font-bold" style="color:var(--g-text)">Đóng</button>
       </div>
-      <div class="p-4 overflow-y-auto space-y-3 text-xs leading-relaxed">
-        <div class="p-3 rounded-xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-2.5 text-xs leading-relaxed">
+        <div class="p-3.5 rounded-2xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
           <div class="font-extrabold text-sm" style="color:var(--g-primary)">1. Thêm bệnh nhân (10 giây)</div>
-          <div>Vào <strong>👤 Bệnh nhân → + Thêm bệnh nhân</strong>, chỉ cần nhập Tên, Tuổi, Khoa, Bệnh lý rồi bấm <strong>Lưu bệnh nhân</strong>.</div>
+          <div style="color:var(--g-text-2)">Bấm <strong>Thêm bệnh nhân</strong> ngay trên Trang chủ, chỉ cần điền Tên và Bệnh lý rồi lưu.</div>
         </div>
-        <div class="p-3 rounded-xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
-          <div class="font-extrabold text-sm" style="color:var(--g-primary)">2. Chấm test, ICF &amp; Mục tiêu</div>
-          <div>Trên thẻ bệnh nhân, bấm <strong>1. Khung ICF</strong>, <strong>2. Test phù hợp</strong> hoặc <strong>3. Mục tiêu</strong>. Chấm xong bấm <strong>Lưu kết quả</strong>, hệ thống tự tính điểm và gợi ý bài test tiếp theo ngay bên dưới.</div>
+        <div class="p-3.5 rounded-2xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
+          <div class="font-extrabold text-sm" style="color:var(--g-primary)">2. Chấm Test, ICF &amp; Mục tiêu</div>
+          <div style="color:var(--g-text-2)">Bấm <strong>Test ngay</strong> trên thẻ bệnh nhân để chấm luôn, hoặc bấm <strong>⋯</strong> để mở đầy đủ ICF, Mục tiêu, Nghiệm pháp, Bài tập và lịch sử PDF.</div>
         </div>
-        <div class="p-3 rounded-xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
-          <div class="font-extrabold text-sm" style="color:var(--g-primary)">3. Chấm tập theo ngày &amp; KTV</div>
-          <div>Vào <strong>📅 Lịch tập</strong> ở thanh dưới cùng: chọn tên KTV của bạn, rồi chỉ cần <strong>1 chạm</strong> vào <strong>✓ Chấm đã tập</strong> cho từng bệnh nhân. Bấm <strong>+ Thêm / Xóa KTV</strong> để quản lý danh sách KTV trong khoa.</div>
+        <div class="p-3.5 rounded-2xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
+          <div class="font-extrabold text-sm" style="color:var(--g-primary)">3. Chấm tập ngày &amp; quản lý KTV</div>
+          <div style="color:var(--g-text-2)">Mở <strong>Lịch tập</strong>, chọn tên KTV rồi chạm <strong>Chấm đã tập</strong> (nút đổi xanh ngay lập tức). Bấm <strong>+ Thêm / Xóa KTV</strong> để quản lý danh sách KTV trong khoa.</div>
         </div>
-        <div class="p-3 rounded-xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
-          <div class="font-extrabold text-sm" style="color:var(--g-primary)">4. Chữ lớn &amp; Đồng bộ nhiều máy</div>
-          <div>• Bấm nút <strong>A+</strong> trên góc phải để phóng to chữ cho dễ đọc.<br/>• Bấm nút <strong>☁️ Đồng bộ</strong> để liên kết dữ liệu giữa điện thoại, máy tính bảng và các KTV khác.</div>
+        <div class="p-3.5 rounded-2xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
+          <div class="font-extrabold text-sm" style="color:var(--g-primary)">4. Đồng bộ nhiều máy &amp; Chữ lớn</div>
+          <div style="color:var(--g-text-2)">Bấm nút <strong>Đồng bộ</strong> trên góc phải để chuyển/gộp dữ liệu qua Zalo (không cần tài khoản) hoặc bật Cloud dùng chung cả khoa. Bấm <strong>A+</strong> để phóng to chữ.</div>
         </div>
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button type="button" onclick="closeHelpModal(); openNewPatientForm();" class="tap rounded-xl phcn-btn-primary text-xs font-bold">+ Thêm bệnh nhân</button>
-          <button type="button" onclick="closeHelpModal(); dailyDate=todayStr(); go('daily');" class="tap rounded-xl phcn-btn-soft text-xs font-bold">📅 Mở lịch tập hôm nay</button>
+          <button type="button" onclick="closeHelpModal(); openNewPatientForm();" class="tap rounded-2xl phcn-btn-primary text-xs font-bold">+ Thêm bệnh nhân</button>
+          <button type="button" onclick="closeHelpModal(); dailyDate=todayStr(); go('daily');" class="tap rounded-2xl phcn-btn-soft text-xs font-bold">Mở lịch tập hôm nay</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Cloud Sync & Backup Modal -->
-  <div id="sync-modal" onclick="if(event.target===this) closeSyncModal();" class="no-print fixed inset-0 z-50 hidden bg-black/50 p-3 flex items-end sm:items-center justify-center">
-    <div class="w-full max-w-lg bg-white border border-[var(--g-border)] rounded-2xl overflow-hidden shadow-2xl max-h-[88vh] flex flex-col">
-      <div class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0" style="background:var(--g-soft);border-color:var(--g-border)">
-        <strong class="text-sm" style="color:var(--g-text)">☁️ Liên kết &amp; Đồng bộ dữ liệu nhiều máy</strong>
-        <button onclick="closeSyncModal()" class="px-3 py-1.5 rounded-lg bg-white border border-[var(--g-border)] text-xs font-bold" style="color:var(--g-text)">Đóng</button>
+  <div id="sync-modal" onclick="if(event.target===this) closeSyncModal();" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs p-3 flex items-end sm:items-center justify-center">
+    <div class="w-full max-w-lg bg-white border border-[var(--g-border)] rounded-3xl overflow-hidden shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2 shrink-0" style="background:var(--g-soft);border-color:var(--g-border)">
+        <strong class="text-sm inline-flex items-center gap-2" style="color:var(--g-text)">
+          <span class="w-7 h-7 rounded-xl inline-flex items-center justify-center text-white" style="background:var(--g-primary)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          </span>
+          <span>Đồng bộ dữ liệu nhiều máy</span>
+        </strong>
+        <button onclick="closeSyncModal()" class="px-3 py-1.5 rounded-xl bg-white border border-[var(--g-border)] text-xs font-bold" style="color:var(--g-text)">Đóng</button>
       </div>
-      <div id="sync-modal-body" class="p-4 overflow-y-auto space-y-3.5 text-xs"></div>
+      <div id="sync-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-xs"></div>
     </div>
   </div>
 
   <!-- Due Retest Modal -->
-  <div id="due-modal" onclick="if(event.target===this) closeDueModal();" class="no-print fixed inset-0 z-50 hidden bg-black/50 p-3 flex items-end sm:items-center justify-center">
-    <div class="w-full max-w-lg bg-white border border-[var(--g-border)] rounded-2xl overflow-hidden shadow-2xl max-h-[85vh] flex flex-col">
-      <div class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0" style="background:#fffbeb;border-color:#fcd34d">
-        <strong id="due-modal-title" class="text-sm" style="color:#92400e">⏰ Bệnh nhân cần test lại</strong>
-        <button onclick="closeDueModal()" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-bold" style="color:#92400e">Đóng</button>
+  <div id="due-modal" onclick="if(event.target===this) closeDueModal();" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs p-3 flex items-end sm:items-center justify-center">
+    <div class="w-full max-w-lg bg-white border border-[var(--g-border)] rounded-3xl overflow-hidden shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2 shrink-0" style="background:#fffbeb;border-color:#fde68a">
+        <strong id="due-modal-title" class="text-sm inline-flex items-center gap-2" style="color:#92400e">Bệnh nhân cần test lại</strong>
+        <button onclick="closeDueModal()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-bold" style="color:#92400e">Đóng</button>
       </div>
-      <div id="due-modal-body" class="p-3.5 overflow-y-auto space-y-2.5 text-xs"></div>
+      <div id="due-modal-body" class="p-4 overflow-y-auto space-y-2.5 text-xs"></div>
     </div>
   </div>
 
   <!-- Report Modal -->
-  <div id="report-modal" class="fixed inset-0 z-50 hidden bg-black/50 p-3 overflow-y-auto">
-    <div class="max-w-2xl mx-auto bg-white border border-[var(--g-border)] rounded-2xl overflow-hidden my-4 shadow-xl">
-      <div class="no-print px-4 py-3 border-b border-[var(--g-border)] flex items-center justify-between gap-2" style="background:var(--g-soft)">
+  <div id="report-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs p-3 overflow-y-auto">
+    <div class="max-w-2xl mx-auto bg-white border border-[var(--g-border)] rounded-3xl overflow-hidden my-4 shadow-2xl">
+      <div class="no-print px-5 py-3.5 border-b border-[var(--g-border)] flex items-center justify-between gap-2" style="background:var(--g-soft)">
         <strong class="text-sm" style="color:var(--g-text)">Phiếu Kết quả Lượng giá PHCN</strong>
         <div class="flex gap-2">
-          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg phcn-btn-primary text-xs font-semibold">In / Lưu PDF</button>
-          <button onclick="closeReport()" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">Đóng</button>
+          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl phcn-btn-primary text-xs font-bold">In / Lưu PDF</button>
+          <button onclick="closeReport()" class="px-3 py-1.5 rounded-xl phcn-btn-outline text-xs font-bold">Đóng</button>
         </div>
       </div>
       <div id="report-body" class="p-4 sm:p-6 print-sheet text-sm space-y-4"></div>
@@ -334,7 +344,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg" style="background:var(--g-text);color:#fff"></div>
+  <div id="toast" class="no-print fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl text-xs font-bold shadow-xl max-w-[92vw] text-center" style="background:#0f172a;color:#fff"></div>
 
 <script>
 const STATUS_META = {
@@ -1907,8 +1917,58 @@ function checkUrlSyncHash() {
     toast('Link kết nối đồng bộ không hợp lệ.');
   }
 }
+let syncModalTab = '';
+let quickSyncInput = '';
+function encodeQuickSyncCode() {
+  const payload = JSON.stringify({ app: 'TEST_PHCN', v: 1, state: normalizeStateShape(state) });
+  return 'PHCN1:' + btoa(unescape(encodeURIComponent(payload)));
+}
+function decodeQuickSyncCode(raw) {
+  const clean = String(raw || '').trim().replace(/\s+/g, '');
+  if (!clean) throw new Error('empty');
+  const b64 = clean.startsWith('PHCN1:') ? clean.slice(6) : clean;
+  const json = decodeURIComponent(escape(atob(b64)));
+  const parsed = JSON.parse(json);
+  return parsed?.state || parsed;
+}
+function copyQuickSyncCode() {
+  try {
+    const code = encodeQuickSyncCode();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(() => {
+        toast('Đã sao chép mã đồng bộ! Dán gửi qua Zalo sang máy khác.');
+      }).catch(() => {
+        prompt('Sao chép mã đồng bộ bên dưới để gửi sang máy khác:', code);
+      });
+    } else {
+      prompt('Sao chép mã đồng bộ bên dưới để gửi sang máy khác:', code);
+    }
+  } catch {
+    toast('Không tạo được mã đồng bộ — hãy dùng nút Xuất file (.json).');
+  }
+}
+function importQuickSyncCode() {
+  const raw = (quickSyncInput || document.getElementById('quick-sync-input')?.value || '').trim();
+  if (!raw) return toast('Hãy dán mã đồng bộ từ máy khác vào ô trước.');
+  try {
+    const incoming = decodeQuickSyncCode(raw);
+    if (!incoming || !Array.isArray(incoming.patients)) {
+      return toast('Mã đồng bộ không đúng định dạng TEST PHCN.');
+    }
+    const prevCnt = state.patients.length;
+    state = smartMergeState(state, incoming);
+    quickSyncInput = '';
+    saveState();
+    toast(`Đã gộp dữ liệu xong! Tổng ${state.patients.length} bệnh nhân (trước đó: ${prevCnt}).`);
+    renderSyncModalBody();
+    render();
+  } catch {
+    toast('Mã đồng bộ không hợp lệ hoặc bị cắt thiếu ký tự.');
+  }
+}
 function openSyncModal() {
   syncDraft = { ...syncCfg };
+  if (!syncModalTab) syncModalTab = syncCfg.enabled ? 'cloud' : 'quick';
   renderSyncModalBody();
   document.getElementById('sync-modal')?.classList.remove('hidden');
 }
@@ -1985,77 +2045,111 @@ function renderSyncModalBody() {
   const body = document.getElementById('sync-modal-body');
   if (!body) return;
   if (!syncDraft) syncDraft = { ...syncCfg };
+  const tab = syncModalTab || (syncCfg.enabled ? 'cloud' : 'quick');
   const totalLogs = Object.values(state.dailyLogs || {}).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
   const shareUrl = syncCfg.enabled ? buildSyncShareUrl() : '';
   body.innerHTML = `
-    <div class="p-3 rounded-xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
-      <div class="font-bold text-xs" style="color:var(--g-text)">Dữ liệu hiện có trên máy này</div>
-      <div class="flex flex-wrap gap-2 text-[11px]" style="color:var(--g-text-2)">
-        <span>👤 <strong>${state.patients.length}</strong> bệnh nhân</span>
-        <span>📋 <strong>${state.records.length}</strong> phiếu test</span>
-        <span>📅 <strong>${totalLogs}</strong> buổi tập</span>
-        <span>🩺 <strong>${getAllTherapists().length}</strong> KTV</span>
+    <div class="grid grid-cols-4 gap-2 text-center">
+      <div class="p-2.5 rounded-2xl border" style="background:var(--g-bg);border-color:var(--g-border)">
+        <div class="mono text-base font-extrabold" style="color:var(--g-primary)">${state.patients.length}</div>
+        <div class="text-[10px] font-semibold" style="color:var(--g-muted)">Bệnh nhân</div>
       </div>
-      ${syncCfg.enabled ? `<div class="pt-1 text-[11px] font-semibold" style="color:${syncStatus.state==='error'?'#b91c1c':'var(--g-primary)'}">
-        ${syncStatus.state==='syncing' ? '⏳ Đang đồng bộ với máy chủ...'
-          : syncStatus.state==='error' ? '⚠️ ' + esc(syncStatus.err)
-          : `✅ Đang liên kết phòng <strong>${esc(syncCfg.room)}</strong>${syncStatus.lastAt ? ` • Cập nhật lúc ${esc(syncStatus.lastAt)}` : ''}`}
-      </div>` : `<div class="pt-1 text-[11px]" style="color:var(--g-muted)">Hiện đang lưu cục bộ trên máy này. Kết nối đám mây bên dưới để điện thoại, máy tính bảng và các KTV dùng chung dữ liệu tức thì.</div>`}
+      <div class="p-2.5 rounded-2xl border" style="background:var(--g-bg);border-color:var(--g-border)">
+        <div class="mono text-base font-extrabold" style="color:var(--g-text)">${state.records.length}</div>
+        <div class="text-[10px] font-semibold" style="color:var(--g-muted)">Phiếu test</div>
+      </div>
+      <div class="p-2.5 rounded-2xl border" style="background:var(--g-bg);border-color:var(--g-border)">
+        <div class="mono text-base font-extrabold" style="color:var(--g-text)">${totalLogs}</div>
+        <div class="text-[10px] font-semibold" style="color:var(--g-muted)">Buổi tập</div>
+      </div>
+      <div class="p-2.5 rounded-2xl border" style="background:var(--g-bg);border-color:var(--g-border)">
+        <div class="mono text-base font-extrabold" style="color:var(--g-text)">${getAllTherapists().length}</div>
+        <div class="text-[10px] font-semibold" style="color:var(--g-muted)">KTV</div>
+      </div>
     </div>
 
-    <div class="p-3.5 rounded-xl border space-y-2.5 bg-white" style="border-color:var(--g-border-strong)">
-      <div class="flex items-center justify-between gap-2">
-        <strong class="text-xs" style="color:var(--g-primary)">1. Đồng bộ nhiều máy tự động (Supabase miễn phí)</strong>
-        ${syncCfg.enabled ? `<button type="button" onclick="syncWithCloud({silent:false,push:true})" class="px-2.5 py-1 rounded-lg phcn-btn-primary text-[11px] font-bold">↻ Đồng bộ ngay</button>` : ''}
-      </div>
-      <div class="space-y-2">
-        <label class="block font-semibold">Supabase Project URL
-          <input value="${esc(syncDraft.url||'')}" oninput="syncDraft.url=this.value" placeholder="https://xxxxxxxx.supabase.co" class="phcn-input w-full h-10 px-2.5 mt-1 text-xs font-normal" /></label>
-        <label class="block font-semibold">Supabase Anon Public Key
-          <input value="${esc(syncDraft.key||'')}" oninput="syncDraft.key=this.value" placeholder="eyJhbGciOiJIUzI1NiIs..." class="phcn-input w-full h-10 px-2.5 mt-1 text-xs font-normal mono" /></label>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <label class="block font-semibold">Mã khoa / phòng dùng chung *
-            <input value="${esc(syncDraft.room||'')}" oninput="syncDraft.room=this.value" placeholder="VD: PHCN-BV108-2026" class="phcn-input w-full h-10 px-2.5 mt-1 text-xs font-normal" /></label>
-          <label class="block font-semibold">Tên KTV / Máy này
-            <input value="${esc(syncDraft.deviceName||evaluator||'')}" oninput="syncDraft.deviceName=this.value" placeholder="VD: KTV An (iPhone)" class="phcn-input w-full h-10 px-2.5 mt-1 text-xs font-normal" /></label>
+    <div class="grid grid-cols-2 p-1 rounded-2xl border gap-1" style="background:var(--g-bg);border-color:var(--g-border)">
+      <button type="button" onclick="syncModalTab='quick'; renderSyncModalBody();" class="h-10 rounded-xl text-xs font-bold transition ${tab==='quick'?'phcn-btn-primary':'text-[var(--g-text-2)]'}">Chuyển nhanh (Zalo / File)</button>
+      <button type="button" onclick="syncModalTab='cloud'; renderSyncModalBody();" class="h-10 rounded-xl text-xs font-bold transition ${tab==='cloud'?'phcn-btn-primary':'text-[var(--g-text-2)]'}">Cloud tự động cả khoa</button>
+    </div>
+
+    ${tab === 'quick' ? `
+      <div class="p-4 rounded-2xl border space-y-3 bg-white" style="border-color:var(--g-border-strong)">
+        <div>
+          <div class="font-extrabold text-sm" style="color:var(--g-text)">Cách 1: Gửi file qua Zalo / AirDrop (Dễ nhất)</div>
+          <div class="text-[11px] mt-0.5" style="color:var(--g-muted)">Không cần tài khoản. Máy nhận chọn <strong>Nhập &amp; Gộp</strong> sẽ tự hợp nhất dữ liệu của cả 2 máy mà không mất bệnh nhân cũ.</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="exportBackupJson()" class="tap rounded-2xl phcn-btn-primary text-xs font-bold">Xuất file (.json)</button>
+          <label class="tap rounded-2xl phcn-btn-soft text-xs font-bold flex items-center justify-center cursor-pointer">
+            Nhập &amp; Gộp file
+            <input type="file" accept=".json,application/json" onchange="importBackupJson(this)" class="hidden" />
+          </label>
         </div>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="saveSyncConfig()" class="flex-1 min-w-[140px] tap rounded-xl phcn-btn-primary text-xs font-bold">${syncCfg.enabled ? 'Lưu & Đồng bộ lại' : '🔗 Kết nối & Đồng bộ ngay'}</button>
-        ${syncCfg.enabled ? `<button type="button" onclick="disconnectSync()" class="px-3 tap rounded-xl phcn-btn-outline text-xs font-semibold">Ngắt kết nối</button>` : ''}
+
+      <div class="p-4 rounded-2xl border space-y-2.5 bg-white" style="border-color:var(--g-border)">
+        <div>
+          <div class="font-extrabold text-sm" style="color:var(--g-text)">Cách 2: Copy &amp; Dán mã đồng bộ qua Zalo</div>
+          <div class="text-[11px] mt-0.5" style="color:var(--g-muted)">Phù hợp khi muốn gửi nhanh dạng tin nhắn sang điện thoại khác trong nhóm nội bộ.</div>
+        </div>
+        <button type="button" onclick="copyQuickSyncCode()" class="w-full h-10 rounded-xl phcn-btn-soft text-xs font-bold">Sao chép mã đồng bộ của máy này</button>
+        <div class="space-y-1.5 pt-1">
+          <textarea id="quick-sync-input" rows="2" oninput="quickSyncInput=this.value" placeholder="Dán mã PHCN1:... nhận từ máy khác vào đây..." class="phcn-input w-full p-2.5 text-xs mono">${esc(quickSyncInput)}</textarea>
+          <button type="button" onclick="importQuickSyncCode()" class="w-full h-10 rounded-xl phcn-btn-outline text-xs font-bold" style="color:var(--g-primary)">Gộp dữ liệu từ mã đã dán</button>
+        </div>
       </div>
-
-      ${shareUrl ? `<div class="p-2.5 rounded-xl border space-y-1.5" style="background:var(--g-soft);border-color:var(--g-border)">
-        <div class="font-bold text-[11px]" style="color:var(--g-primary)">📲 Kết nối nhanh cho máy khác (không cần nhập lại)</div>
-        <div class="text-[11px]" style="color:var(--g-text-2)">Bấm sao chép link dưới rồi gửi qua Zalo cho điện thoại / máy tính bảng khác trong khoa. Mở link là tự động đồng bộ chung ngay!</div>
-        <button type="button" onclick="copySyncShareUrl()" class="w-full py-2 rounded-lg bg-white border border-[var(--g-primary)] text-xs font-bold" style="color:var(--g-primary)">📋 Sao chép link kết nối cho máy khác</button>
-      </div>` : ''}
-
-      <div class="pt-1 border-t border-[var(--g-border)]">
-        <button type="button" onclick="showSyncSql=!showSyncSql; renderSyncModalBody();" class="text-[11px] font-bold underline" style="color:var(--g-primary)">
-          ${showSyncSql ? 'Ẩn hướng dẫn tạo bảng Supabase (1 phút) ▲' : 'Chưa có Supabase? Xem hướng dẫn cài 3 bước (miễn phí) ▾'}
-        </button>
-        ${showSyncSql ? `<div class="mt-2 p-2.5 rounded-xl space-y-2 text-[11px]" style="background:var(--g-bg);color:var(--g-text-2)">
-          <div><strong>Bước 1:</strong> Tạo dự án miễn phí tại <strong>supabase.com</strong> → vào mục <strong>SQL Editor</strong> → dán đoạn lệnh dưới rồi bấm <strong>Run</strong>:</div>
-          <pre class="p-2 rounded-lg bg-white border border-[var(--g-border)] overflow-x-auto mono text-[10px] leading-relaxed">${esc(SUPABASE_SETUP_SQL)}</pre>
-          <button type="button" onclick="copySyncSql()" class="px-3 py-1.5 rounded-lg phcn-btn-soft font-bold text-[11px]">📋 Sao chép lệnh SQL</button>
-          <div><strong>Bước 2:</strong> Vào <strong>Project Settings → API</strong>, copy <strong>Project URL</strong> và <strong>anon public key</strong> dán vào 2 ô ở trên.</div>
-          <div><strong>Bước 3:</strong> Đặt <strong>Mã khoa / phòng</strong> khó đoán (VD: <code>PHCN-KHOA-8392</code>) để bảo mật nội bộ, bấm <strong>Kết nối</strong> rồi sao chép link gửi cho các máy khác trong khoa.</div>
+    ` : `
+      <div class="p-4 rounded-2xl border space-y-3 bg-white" style="border-color:var(--g-border-strong)">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="font-extrabold text-sm" style="color:var(--g-text)">Cloud tự động real-time (Miễn phí)</div>
+            <div class="text-[11px] mt-0.5" style="color:var(--g-muted)">Cài 1 lần duy nhất, các KTV khác chỉ cần bấm link là dùng chung tức thì.</div>
+          </div>
+          ${syncCfg.enabled ? `<button type="button" onclick="syncWithCloud({silent:false,push:true})" class="px-3 h-8 rounded-xl phcn-btn-primary text-[11px] font-bold shrink-0">Đồng bộ ngay</button>` : ''}
+        </div>
+        ${syncCfg.enabled ? `<div class="p-2.5 rounded-xl text-[11px] font-semibold" style="background:${syncStatus.state==='error'?'#fef2f2':'var(--g-soft)'};color:${syncStatus.state==='error'?'#b91c1c':'var(--g-primary)'}">
+          ${syncStatus.state==='syncing' ? 'Đang đồng bộ với máy chủ...'
+            : syncStatus.state==='error' ? 'Lỗi: ' + esc(syncStatus.err)
+            : `Đang kết nối phòng <strong>${esc(syncCfg.room)}</strong>${syncStatus.lastAt ? ` · Cập nhật lúc ${esc(syncStatus.lastAt)}` : ''}`}
         </div>` : ''}
-      </div>
-    </div>
+        <div class="space-y-2">
+          <label class="block font-bold" style="color:var(--g-text)">Supabase Project URL
+            <input value="${esc(syncDraft.url||'')}" oninput="syncDraft.url=this.value" placeholder="https://xxxxxxxx.supabase.co" class="phcn-input w-full h-10 px-3 mt-1 text-xs font-normal" /></label>
+          <label class="block font-bold" style="color:var(--g-text)">Supabase Anon Public Key
+            <input value="${esc(syncDraft.key||'')}" oninput="syncDraft.key=this.value" placeholder="eyJhbGciOiJIUzI1NiIs..." class="phcn-input w-full h-10 px-3 mt-1 text-xs font-normal mono" /></label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="block font-bold" style="color:var(--g-text)">Mã khoa / phòng dùng chung *
+              <input value="${esc(syncDraft.room||'')}" oninput="syncDraft.room=this.value" placeholder="VD: PHCN-KHOA-2026" class="phcn-input w-full h-10 px-3 mt-1 text-xs font-normal" /></label>
+            <label class="block font-bold" style="color:var(--g-text)">Tên KTV / Máy này
+              <input value="${esc(syncDraft.deviceName||evaluator||'')}" oninput="syncDraft.deviceName=this.value" placeholder="VD: KTV An (iPhone)" class="phcn-input w-full h-10 px-3 mt-1 text-xs font-normal" /></label>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="saveSyncConfig()" class="flex-1 min-w-[140px] tap rounded-2xl phcn-btn-primary text-xs font-bold">${syncCfg.enabled ? 'Lưu & Đồng bộ lại' : 'Kết nối & Đồng bộ ngay'}</button>
+          ${syncCfg.enabled ? `<button type="button" onclick="disconnectSync()" class="px-3.5 tap rounded-2xl phcn-btn-outline text-xs font-semibold">Ngắt kết nối</button>` : ''}
+        </div>
 
-    <div class="p-3.5 rounded-xl border space-y-2 bg-white" style="border-color:var(--g-border)">
-      <strong class="block text-xs" style="color:var(--g-text)">2. Gộp &amp; Sao lưu nhanh bằng file (không cần tài khoản)</strong>
-      <div class="text-[11px]" style="color:var(--g-muted)">Xuất file <code>.json</code> gửi qua Zalo sang máy khác, máy kia chọn <strong>Nhập &amp; Gộp</strong> sẽ tự hợp nhất bệnh nhân, kết quả test và lịch tập của cả 2 máy mà không làm mất dữ liệu cũ.</div>
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="exportBackupJson()" class="tap rounded-xl phcn-btn-soft text-xs font-bold">⬇️ Xuất file (.json)</button>
-        <label class="tap rounded-xl phcn-btn-outline text-xs font-bold flex items-center justify-center cursor-pointer">
-          ⬆️ Nhập &amp; Gộp (.json)
-          <input type="file" accept=".json,application/json" onchange="importBackupJson(this)" class="hidden" />
-        </label>
+        ${shareUrl ? `<div class="p-3 rounded-2xl border space-y-2" style="background:var(--g-soft);border-color:var(--g-border-strong)">
+          <div class="font-bold text-xs" style="color:var(--g-primary)">Mời máy khác trong khoa (1 chạm)</div>
+          <div class="text-[11px]" style="color:var(--g-text-2)">Gửi link này qua Zalo nội bộ — KTV khác bấm mở là tự đồng bộ chung ngay, không cần nhập lại.</div>
+          <button type="button" onclick="copySyncShareUrl()" class="w-full h-10 rounded-xl bg-white border border-[var(--g-primary)] text-xs font-bold" style="color:var(--g-primary)">Sao chép link kết nối cho máy khác</button>
+        </div>` : ''}
+
+        <div class="pt-2 border-t border-[var(--g-border)]">
+          <button type="button" onclick="showSyncSql=!showSyncSql; renderSyncModalBody();" class="text-xs font-bold" style="color:var(--g-primary)">
+            ${showSyncSql ? 'Ẩn hướng dẫn tạo Supabase miễn phí ▲' : 'Chưa có Supabase? Xem hướng dẫn 3 bước (1 phút) ▾'}
+          </button>
+          ${showSyncSql ? `<div class="mt-2.5 p-3 rounded-2xl space-y-2 text-[11px]" style="background:var(--g-bg);color:var(--g-text-2)">
+            <div><strong>Bước 1:</strong> Tạo dự án miễn phí tại <strong>supabase.com</strong> → vào <strong>SQL Editor</strong> → dán lệnh dưới rồi bấm <strong>Run</strong>:</div>
+            <pre class="p-2.5 rounded-xl bg-white border border-[var(--g-border)] overflow-x-auto mono text-[10px] leading-relaxed">${esc(SUPABASE_SETUP_SQL)}</pre>
+            <button type="button" onclick="copySyncSql()" class="px-3 py-1.5 rounded-xl phcn-btn-soft font-bold text-[11px]">Sao chép lệnh SQL</button>
+            <div><strong>Bước 2:</strong> Vào <strong>Project Settings → API</strong>, copy <strong>Project URL</strong> và <strong>anon public key</strong> dán vào 2 ô trên.</div>
+            <div><strong>Bước 3:</strong> Đặt <strong>Mã khoa</strong> nội bộ → bấm <strong>Kết nối</strong> → gửi link mời cho các máy khác trong khoa.</div>
+          </div>` : ''}
+        </div>
       </div>
-    </div>
+    `}
   `;
 }
 function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.add('hidden'), 2600); }
@@ -3444,34 +3538,34 @@ function viewConditions() {
   const icf = (pt && state.icf && state.icf[pt.id]) || {};
   const goals = (pt && state.goals && state.goals[pt.id]) || {};
   const logs = (pt && state.dailyLogs && state.dailyLogs[pt.id]) || [];
-  const visibleConds = condGroupFilter === 'all'
-    ? CONDITIONS
-    : (CONDITION_GROUPS.find(g => g.id === condGroupFilter)?.condIds || []).map(getCondition);
 
   return `<div class="space-y-4">
     <div class="flex items-center justify-between gap-2">
-      <button onclick="go('patients')" class="text-xs font-bold" style="color:var(--g-primary)">← Quay lại Bệnh nhân</button>
-      <button onclick="go('home')" class="text-xs font-semibold" style="color:var(--g-muted)">Trang chủ</button>
+      <button onclick="go('patients')" class="h-9 px-3 rounded-xl phcn-btn-soft text-xs font-bold inline-flex items-center gap-1">← Quay lại Bệnh nhân</button>
+      ${pt && tests.length ? `<button type="button" onclick="startQuickTestForPatient('${pt.id}')" class="h-9 px-3.5 rounded-xl phcn-btn-primary text-xs font-bold inline-flex items-center gap-1.5">${ICONS.play}<span>Test ngay</span></button>` : `<button onclick="go('home')" class="h-9 px-3 rounded-xl phcn-btn-outline text-xs font-semibold">Trang chủ</button>`}
     </div>
 
-    <div class="phcn-card p-4 space-y-2.5" style="background:var(--g-soft)">
-      <div>
-        <div class="font-extrabold text-base">${esc(pt?.conditionText || c.name)}</div>
-        ${pt ? `<div class="text-xs font-semibold mt-0.5" style="color:var(--g-primary)">BN: ${esc(pt.name)}${pt.department?` • Khoa ${esc(pt.department)}`:''} <button onclick="selectedPtId=''; render();" class="underline ml-1" style="color:var(--g-muted)">(bỏ gắn)</button></div>` : ''}
-        ${pt?.address ? `<div class="text-[11px]" style="color:var(--g-muted)">📍 ${esc(pt.address)}</div>` : ''}
+    <div class="phcn-card p-4 sm:p-5 space-y-3.5">
+      <div class="flex items-center gap-3">
+        ${pt ? `<div class="pt-avatar shrink-0">${esc(ptInitials(pt.name))}</div>` : `<span class="icon-badge shrink-0" style="background:var(--g-soft);color:var(--g-primary)">${ICONS.clipboard}</span>`}
+        <div class="min-w-0 flex-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-primary)">${pt ? `${esc(pt.name)}${pt.department ? ' · Khoa ' + esc(pt.department) : ''}` : 'Hồ sơ bệnh lý PHCN'}</div>
+          <h1 class="font-extrabold text-base sm:text-lg leading-snug truncate" style="color:var(--g-text)">${esc(pt?.conditionText || c.name)}</h1>
+          ${pt?.address ? `<div class="inline-flex items-center gap-1 text-[11px] mt-0.5" style="color:var(--g-muted)">${ICONS.mapPin}<span>${esc(pt.address)}</span></div>` : ''}
+        </div>
+        ${pt ? `<button onclick="selectedPtId=''; render();" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg phcn-btn-outline shrink-0">Bỏ gắn</button>` : ''}
       </div>
 
-      <div class="space-y-1.5 pt-1">
-        <div class="text-[11px] font-bold uppercase tracking-wide" style="color:var(--g-muted)">3 phần chính</div>
-        <div class="grid grid-cols-3 gap-1.5">
-          <button onclick="condTab='icf'; render();" class="px-2 py-2.5 rounded-xl text-xs font-extrabold ${condTab==='icf'?'phcn-btn-primary':'bg-white border border-[var(--g-border-strong)]'}" style="${condTab==='icf'?'':'color:var(--g-primary)'}">1. Khung ICF</button>
-          <button onclick="condTab='tests'; render();" class="px-2 py-2.5 rounded-xl text-xs font-extrabold ${condTab==='tests'?'phcn-btn-primary':'bg-white border border-[var(--g-border-strong)]'}" style="${condTab==='tests'?'':'color:var(--g-primary)'}">2. Test (${tests.length})</button>
-          <button onclick="condTab='goals'; render();" class="px-2 py-2.5 rounded-xl text-xs font-extrabold ${condTab==='goals'?'phcn-btn-primary':'bg-white border border-[var(--g-border-strong)]'}" style="${condTab==='goals'?'':'color:var(--g-primary)'}">3. Mục tiêu</button>
+      <div class="space-y-2 pt-1">
+        <div class="grid grid-cols-3 p-1 rounded-2xl border gap-1" style="background:var(--g-bg);border-color:var(--g-border)">
+          <button onclick="condTab='icf'; render();" class="h-10 px-2 rounded-xl text-xs font-extrabold transition ${condTab==='icf'?'phcn-btn-primary':'text-[var(--g-text-2)]'}">1. Khung ICF</button>
+          <button onclick="condTab='tests'; render();" class="h-10 px-2 rounded-xl text-xs font-extrabold transition ${condTab==='tests'?'phcn-btn-primary':'text-[var(--g-text-2)]'}">2. Test (${tests.length})</button>
+          <button onclick="condTab='goals'; render();" class="h-10 px-2 rounded-xl text-xs font-extrabold transition ${condTab==='goals'?'phcn-btn-primary':'text-[var(--g-text-2)]'}">3. Mục tiêu</button>
         </div>
-        <div class="flex flex-wrap gap-1.5 pt-0.5">
-          <button onclick="condTab='exams'; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='exams'?'phcn-btn-primary':'phcn-btn-outline'}">Nghiệm pháp (${c.clinicalTests.length})</button>
-          <button onclick="condTab='exercises'; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='exercises'?'phcn-btn-primary':'phcn-btn-outline'}">Bài tập (${c.exercises.length})</button>
-          <button onclick="condTab='logs'; logDraft=null; render();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${condTab==='logs'?'phcn-btn-primary':'phcn-btn-outline'}">Nhật ký tập (${logs.length})</button>
+        <div class="tab-strip flex gap-1.5">
+          <button onclick="condTab='exams'; render();" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition ${condTab==='exams'?'phcn-chip-active':'phcn-chip'}">Nghiệm pháp (${c.clinicalTests.length})</button>
+          <button onclick="condTab='exercises'; render();" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition ${condTab==='exercises'?'phcn-chip-active':'phcn-chip'}">Bài tập (${c.exercises.length})</button>
+          <button onclick="condTab='logs'; logDraft=null; render();" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition ${condTab==='logs'?'phcn-chip-active':'phcn-chip'}">Nhật ký tập (${logs.length})</button>
         </div>
       </div>
     </div>
@@ -3479,16 +3573,16 @@ function viewConditions() {
     ${condTab==='tests' ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${tests.map(renderTestCard).join('')}</div>` : ''}
 
     ${condTab==='exams' ? `<div class="space-y-2.5">
-      ${!pt ? `<div class="p-3 rounded-xl text-xs border" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">Chọn bệnh nhân từ mục <strong>Bệnh nhân → Nghiệm pháp</strong> để lưu kết quả Âm tính / Dương tính vào hồ sơ.</div>` : ''}
+      ${!pt ? `<div class="p-3.5 rounded-2xl text-xs border" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">Chọn bệnh nhân từ mục <strong>Bệnh nhân → Nghiệm pháp</strong> để lưu kết quả Âm tính / Dương tính vào hồ sơ.</div>` : ''}
       ${c.clinicalTests.map(ex => {
         const cur = ptChecks[ex.id] || '';
-        return `<div class="phcn-card p-3.5 space-y-2">
-          <div class="font-bold text-sm">${esc(ex.name)}</div>
-          <div class="text-xs" style="color:var(--g-text-2)"><strong>Cách làm:</strong> ${esc(ex.how)}</div>
-          <div class="text-xs" style="color:var(--g-primary)"><strong>Dương tính khi:</strong> ${esc(ex.pos)}</div>
-          ${pt ? `<div class="flex gap-1.5 pt-1">
+        return `<div class="phcn-card p-4 space-y-2">
+          <div class="font-extrabold text-sm" style="color:var(--g-text)">${esc(ex.name)}</div>
+          <div class="text-xs leading-relaxed" style="color:var(--g-text-2)"><strong>Cách làm:</strong> ${esc(ex.how)}</div>
+          <div class="text-xs leading-relaxed" style="color:var(--g-primary)"><strong>Dương tính khi:</strong> ${esc(ex.pos)}</div>
+          ${pt ? `<div class="flex flex-wrap gap-1.5 pt-1.5">
             ${[['neg','Âm tính (-)'],['pos','Dương tính (+)'],['eq','Nghi ngờ (?)']].map(([k,lbl]) =>
-              `<button onclick="setExam('${pt.id}','${ex.id}','${k}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${cur===k?(k==='pos'?'st-due':k==='neg'?'st-tested':'st-new'):'phcn-btn-outline'}">${lbl}</button>`
+              `<button onclick="setExam('${pt.id}','${ex.id}','${k}')" class="h-9 px-3 rounded-xl text-xs font-bold border transition ${cur===k?(k==='pos'?'st-due':k==='neg'?'st-tested':'st-new'):'phcn-btn-outline'}">${lbl}</button>`
             ).join('')}
           </div>` : ''}
         </div>`;
@@ -3496,36 +3590,36 @@ function viewConditions() {
     </div>` : ''}
 
     ${condTab==='exercises' ? `<div class="space-y-2.5">
-      <div class="p-3 rounded-xl text-xs border" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">Bài tập tham khảo chung theo bệnh lý; cần cá thể hóa theo chỉ định của bác sĩ/KTV và dừng nếu đau nhói, tê lan, chóng mặt hoặc khó thở tăng.</div>
-      ${c.exercises.map((e, i) => `<div class="phcn-card p-3.5 space-y-1.5">
+      <div class="p-3.5 rounded-2xl text-xs border" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">Bài tập tham khảo chung theo bệnh lý; cần cá thể hóa theo chỉ định của bác sĩ/KTV và dừng nếu đau nhói, tê lan, chóng mặt hoặc khó thở tăng.</div>
+      ${c.exercises.map((e, i) => `<div class="phcn-card p-4 space-y-1.5">
         <div class="flex items-start justify-between gap-2">
-          <div class="font-bold text-sm">${i+1}. ${esc(e.name)}</div>
-          <span class="text-xs px-2 py-0.5 rounded-full font-semibold shrink-0" style="background:var(--g-soft);color:var(--g-primary)">${esc(e.stage)}</span>
+          <div class="font-extrabold text-sm" style="color:var(--g-text)"><span class="mono mr-1.5" style="color:var(--g-primary)">${i+1}.</span>${esc(e.name)}</div>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full font-bold shrink-0" style="background:var(--g-soft);color:var(--g-primary)">${esc(e.stage)}</span>
         </div>
         <div class="text-xs leading-relaxed" style="color:var(--g-text-2)">${esc(e.detail)}</div>
       </div>`).join('')}
     </div>` : ''}
 
-    ${condTab==='icf' ? `<div class="phcn-card p-4 space-y-3 text-xs">
-      <div class="font-bold text-sm">Tóm tắt Lượng giá theo Khung ICF (WHO)</div>
-      ${!pt ? `<div class="p-2.5 rounded-lg border" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → Khung ICF</strong> để hệ thống tự lấy kết quả test và gợi ý điền.</div>` : (() => {
+    ${condTab==='icf' ? `<div class="phcn-card p-4 sm:p-5 space-y-3.5 text-xs">
+      <div class="font-extrabold text-sm sm:text-base" style="color:var(--g-text)">Tóm tắt Lượng giá theo Khung ICF (WHO)</div>
+      ${!pt ? `<div class="p-3 rounded-2xl border" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → 1. ICF</strong> để hệ thống tự lấy kết quả test và gợi ý điền.</div>` : (() => {
         const ins = buildPatientIcfInsights(pt);
         const hasAny = ins.summaryRows.length > 0;
         return `
-        <div class="p-3 rounded-xl space-y-2 border" style="background:var(--g-soft);border-color:var(--g-border-strong);">
+        <div class="p-3.5 rounded-2xl space-y-2.5 border" style="background:var(--g-soft);border-color:var(--g-border-strong);">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <strong class="text-xs" style="color:var(--g-primary)">📊 Thông số đã lượng giá của ${esc(pt.name)}</strong>
-            ${hasAny ? `<button type="button" onclick="applyAllIcfInsights('${pt.id}')" class="px-2.5 py-1 rounded-lg phcn-btn-primary text-xs font-bold">+ Điền tất cả gợi ý vào ICF</button>` : ''}
+            <strong class="text-xs inline-flex items-center gap-1.5" style="color:var(--g-primary)">${ICONS.clipboard}<span>Thông số đã lượng giá của ${esc(pt.name)}</span></strong>
+            ${hasAny ? `<button type="button" onclick="applyAllIcfInsights('${pt.id}')" class="px-3 py-1.5 rounded-xl phcn-btn-primary text-xs font-bold">+ Điền tất cả vào ICF</button>` : ''}
           </div>
           ${!hasAny
-            ? `<div class="text-xs" style="color:var(--g-text-2)">Chưa có kết quả test hay nghiệm pháp nào được lưu cho bệnh nhân này. Hãy thực hiện test ở tab <strong>Test</strong> / <strong>Nghiệm pháp</strong> rồi quay lại đây để tự động tổng hợp thông số.</div>`
-            : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                ${ins.summaryRows.map(r => `<div class="bg-white border border-[var(--g-border)] rounded-lg p-2 flex items-start justify-between gap-2">
+            ? `<div class="text-xs" style="color:var(--g-text-2)">Chưa có kết quả test hay nghiệm pháp nào được lưu cho bệnh nhân này. Hãy thực hiện test ở tab <strong>2. Test</strong> rồi quay lại đây để tự động tổng hợp.</div>`
+            : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${ins.summaryRows.map(r => `<div class="bg-white border border-[var(--g-border)] rounded-xl p-2.5 flex items-start justify-between gap-2">
                   <div class="min-w-0">
                     <div class="font-bold" style="color:var(--g-text)">${esc(r.label)}</div>
                     <div class="text-xs" style="color:var(--g-text-2)">${esc(r.value)}</div>
                   </div>
-                  <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--g-soft)] shrink-0" style="color:var(--g-primary)">${esc(r.bucketLabel)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--g-soft)] shrink-0" style="color:var(--g-primary)">${esc(r.bucketLabel)}</span>
                 </div>`).join('')}
               </div>`}
         </div>
@@ -3534,46 +3628,46 @@ function viewConditions() {
           const baseChips = ICF_SUGGESTIONS[k] || [];
           return `
           <div class="space-y-1.5">
-            <label class="block font-semibold">${lbl}
+            <label class="block font-bold" style="color:var(--g-text)">${lbl}
               <textarea rows="${rows}" oninput="setIcf('${pt.id}','${k}',this.value)" class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(icf[k]||'')}</textarea></label>
-            ${autoChips.length ? `<div class="flex flex-wrap gap-1">
-              <span class="text-xs font-bold self-center mr-0.5" style="color:var(--g-primary)">Từ kết quả BN:</span>
-              ${autoChips.map(s => `<button type="button" onclick="appendIcfSuggestion('${pt.id}','${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs font-bold border" style="background:#dcfce7;color:#15803d;border-color:#86efac;">+ ${esc(s)}</button>`).join('')}
+            ${autoChips.length ? `<div class="flex flex-wrap gap-1.5">
+              <span class="text-[11px] font-bold self-center mr-0.5" style="color:var(--g-primary)">Từ kết quả BN:</span>
+              ${autoChips.map(s => `<button type="button" onclick="appendIcfSuggestion('${pt.id}','${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-xs font-bold border" style="background:var(--g-soft);color:var(--g-primary);border-color:var(--g-border-strong);">+ ${esc(s)}</button>`).join('')}
             </div>` : ''}
-            <div class="flex flex-wrap gap-1">
-              ${baseChips.map(s => `<button type="button" onclick="appendIcfSuggestion('${pt.id}','${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+            <div class="flex flex-wrap gap-1.5">
+              ${baseChips.map(s => `<button type="button" onclick="appendIcfSuggestion('${pt.id}','${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold phcn-btn-outline">+ ${esc(s)}</button>`).join('')}
             </div>
           </div>`;
         }).join('')}
-        <div class="text-xs" style="color:var(--g-primary)">✓ Tự động lưu ngay khi gõ hoặc chạm gợi ý. Gợi ý chỉ hỗ trợ soạn thảo, KTV cần rà soát lại theo thực tế lâm sàng.</div>`;
+        <div class="text-[11px] font-medium" style="color:var(--g-primary)">Tự động lưu ngay khi gõ hoặc chạm gợi ý. KTV cần rà soát lại theo thực tế lâm sàng.</div>`;
       })()}
     </div>` : ''}
 
-    ${condTab==='goals' ? `<div class="phcn-card p-4 space-y-3 text-xs">
-      <div class="font-bold text-sm">🎯 Mục tiêu Phục hồi chức năng (PHCN)</div>
-      ${!pt ? `<div class="p-2.5 rounded-lg border" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → 3. Mục tiêu PHCN</strong> để lưu mục tiêu riêng cho người bệnh.</div>` : `
+    ${condTab==='goals' ? `<div class="phcn-card p-4 sm:p-5 space-y-3.5 text-xs">
+      <div class="font-extrabold text-sm sm:text-base" style="color:var(--g-text)">Mục tiêu Phục hồi chức năng (PHCN)</div>
+      ${!pt ? `<div class="p-3 rounded-2xl border" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → 3. Mục tiêu</strong> để lưu mục tiêu riêng cho người bệnh.</div>` : `
         <div class="space-y-1.5">
-          <label class="block font-semibold">Mục tiêu ngắn hạn (1–2 tuần / đến lần test lại)
+          <label class="block font-bold" style="color:var(--g-text)">Mục tiêu ngắn hạn (1–2 tuần / đến lần test lại)
             <textarea rows="3" oninput="setGoal('${pt.id}','shortTerm',this.value)" placeholder="VD: Giảm đau khi vận động xuống ≤ 3/10, gập gối đạt ≥ 90°..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(goals.shortTerm||'')}</textarea></label>
-          <div class="flex flex-wrap gap-1">
-            ${GOAL_SUGGESTIONS.short.map(s => `<button type="button" onclick="appendGoalSuggestion('${pt.id}','shortTerm','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+          <div class="flex flex-wrap gap-1.5">
+            ${GOAL_SUGGESTIONS.short.map(s => `<button type="button" onclick="appendGoalSuggestion('${pt.id}','shortTerm','${esc(s).replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
           </div>
         </div>
         <div class="space-y-1.5">
-          <label class="block font-semibold">Mục tiêu dài hạn (ra viện / quay lại sinh hoạt)
+          <label class="block font-bold" style="color:var(--g-text)">Mục tiêu dài hạn (ra viện / quay lại sinh hoạt)
             <textarea rows="3" oninput="setGoal('${pt.id}','longTerm',this.value)" placeholder="VD: Đi lại độc lập, lên xuống cầu thang an toàn..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(goals.longTerm||'')}</textarea></label>
-          <div class="flex flex-wrap gap-1">
-            ${GOAL_SUGGESTIONS.long.map(s => `<button type="button" onclick="appendGoalSuggestion('${pt.id}','longTerm','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+          <div class="flex flex-wrap gap-1.5">
+            ${GOAL_SUGGESTIONS.long.map(s => `<button type="button" onclick="appendGoalSuggestion('${pt.id}','longTerm','${esc(s).replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
           </div>
         </div>
-        <label class="block font-semibold">Kế hoạch can thiệp / Lưu ý cho KTV
+        <label class="block font-bold" style="color:var(--g-text)">Kế hoạch can thiệp / Lưu ý cho KTV
           <textarea rows="2" oninput="setGoal('${pt.id}','plan',this.value)" placeholder="Tần suất tập, bài tập ưu tiên, chống chỉ định cần nhớ..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(goals.plan||'')}</textarea></label>
-        <div class="text-xs" style="color:var(--g-primary)">✓ Tự động lưu ngay khi gõ hoặc chạm gợi ý. Mục tiêu sẽ hiển thị kèm trên phiếu kết quả PDF.</div>
+        <div class="text-[11px] font-medium" style="color:var(--g-primary)">Tự động lưu ngay khi gõ hoặc chạm gợi ý. Mục tiêu sẽ hiển thị kèm trên phiếu kết quả PDF.</div>
       `}
     </div>` : ''}
 
     ${condTab==='logs' ? `<div class="space-y-3 text-xs">
-      ${!pt ? `<div class="phcn-card p-4 border" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → Nhật ký tập</strong> để ghi nhận từng ngày tập cho đến lần test lại.</div>` : (() => {
+      ${!pt ? `<div class="phcn-card p-4 border" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → Nhật ký</strong> để ghi nhận từng ngày tập cho đến lần test lại.</div>` : (() => {
         if (!logDraft || logDraft.pid !== pt.id) {
           logDraft = { pid: pt.id, date: todayStr(), status: 'done', therapist: evaluator || '', content: '', painAfter: '', note: '' };
         }
@@ -3582,60 +3676,60 @@ function viewConditions() {
         const restCnt = logs.filter(l => l.status === 'rest').length;
         const dLeft = daysUntilStr(pt.retestDate);
         return `
-        <div class="phcn-card p-3.5 grid grid-cols-3 gap-2 text-center" style="background:var(--g-soft)">
-          <div class="bg-white rounded-xl p-2 border border-[var(--g-border)]">
-            <div class="text-[11px]" style="color:var(--g-muted)">Buổi đã tập</div>
-            <div class="mono text-xl font-extrabold" style="color:var(--g-primary)">${doneCnt}</div>
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="phcn-card p-3">
+            <div class="text-[11px] font-semibold" style="color:var(--g-muted)">Buổi đã tập</div>
+            <div class="mono text-xl font-extrabold mt-0.5" style="color:#059669">${doneCnt}</div>
           </div>
-          <div class="bg-white rounded-xl p-2 border border-[var(--g-border)]">
-            <div class="text-[11px]" style="color:var(--g-muted)">Buổi nghỉ</div>
-            <div class="mono text-xl font-extrabold" style="color:#b45309">${restCnt}</div>
+          <div class="phcn-card p-3">
+            <div class="text-[11px] font-semibold" style="color:var(--g-muted)">Buổi nghỉ</div>
+            <div class="mono text-xl font-extrabold mt-0.5" style="color:#d97706">${restCnt}</div>
           </div>
-          <div class="bg-white rounded-xl p-2 border border-[var(--g-border)]">
-            <div class="text-[11px]" style="color:var(--g-muted)">Đến test lại</div>
-            <div class="mono text-sm font-extrabold mt-1" style="color:${dLeft!==null&&dLeft<=0?'#b45309':'var(--g-text)'}">${dLeft===null?'Chưa hẹn':dLeft>0?`Còn ${dLeft} ngày`:dLeft===0?'Hôm nay':`Quá ${Math.abs(dLeft)} ngày`}</div>
+          <div class="phcn-card p-3">
+            <div class="text-[11px] font-semibold" style="color:var(--g-muted)">Đến test lại</div>
+            <div class="mono text-sm font-extrabold mt-1.5" style="color:${dLeft!==null&&dLeft<=0?'#d97706':'var(--g-primary)'}">${dLeft===null?'Chưa hẹn':dLeft>0?`Còn ${dLeft} ngày`:dLeft===0?'Hôm nay':`Quá ${Math.abs(dLeft)} ngày`}</div>
           </div>
         </div>
 
-        <div class="phcn-card p-4 space-y-2.5">
-          <div class="font-bold text-sm">Ghi nhật ký tập hằng ngày</div>
-          <div class="grid grid-cols-2 gap-2">
-            <label class="block font-semibold">Ngày tập<input type="date" value="${esc(logDraft.date)}" oninput="logDraft.date=this.value" class="phcn-input w-full tap px-2.5 mt-1 font-normal" /></label>
-            <label class="block font-semibold">Tình trạng<select onchange="logDraft.status=this.value" class="phcn-input w-full tap px-2.5 mt-1 font-normal">
+        <div class="phcn-card p-4 space-y-3">
+          <div class="font-extrabold text-sm" style="color:var(--g-text)">Ghi nhật ký tập hằng ngày</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="block font-bold" style="color:var(--g-text)">Ngày tập<input type="date" value="${esc(logDraft.date)}" oninput="logDraft.date=this.value" class="phcn-input w-full tap px-2.5 mt-1 font-normal" /></label>
+            <label class="block font-bold" style="color:var(--g-text)">Tình trạng<select onchange="logDraft.status=this.value" class="phcn-input w-full tap px-2.5 mt-1 font-normal">
               <option value="done" ${logDraft.status==='done'?'selected':''}>Có tập</option>
               <option value="rest" ${logDraft.status==='rest'?'selected':''}>Nghỉ tập</option>
             </select></label>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <label class="block font-semibold">KTV / Người tập cùng<input value="${esc(logDraft.therapist)}" oninput="logDraft.therapist=this.value" placeholder="VD: KTV An / Gia đình hỗ trợ" class="phcn-input w-full tap px-3 mt-1 font-normal" /></label>
-            <label class="block font-semibold">Đau sau tập (0–10, tùy chọn)<input type="number" min="0" max="10" value="${esc(logDraft.painAfter)}" oninput="logDraft.painAfter=this.value" placeholder="0–10" class="phcn-input w-full tap px-3 mt-1 font-normal" /></label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="block font-bold" style="color:var(--g-text)">KTV / Người tập cùng<input value="${esc(logDraft.therapist)}" oninput="logDraft.therapist=this.value" placeholder="VD: KTV An / Gia đình hỗ trợ" class="phcn-input w-full tap px-3 mt-1 font-normal" /></label>
+            <label class="block font-bold" style="color:var(--g-text)">Đau sau tập (0–10, tùy chọn)<input type="number" min="0" max="10" value="${esc(logDraft.painAfter)}" oninput="logDraft.painAfter=this.value" placeholder="0–10" class="phcn-input w-full tap px-3 mt-1 font-normal" /></label>
           </div>
-          <div class="space-y-1">
-            <label class="block font-semibold">Nội dung bài tập trong buổi
+          <div class="space-y-1.5">
+            <label class="block font-bold" style="color:var(--g-text)">Nội dung bài tập trong buổi
               <textarea rows="2" oninput="logDraft.content=this.value" placeholder="Ghi hoặc chạm gợi ý bài tập bên dưới..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(logDraft.content)}</textarea></label>
-            <div class="flex flex-wrap gap-1">
-              ${c.exercises.map(e => `<button type="button" onclick="appendLogContent('${esc(e.name).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-[11px] phcn-btn-soft">+ ${esc(e.name)}</button>`).join('')}
+            <div class="flex flex-wrap gap-1.5">
+              ${c.exercises.map(e => `<button type="button" onclick="appendLogContent('${esc(e.name).replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold phcn-btn-soft">+ ${esc(e.name)}</button>`).join('')}
             </div>
           </div>
-          <label class="block font-semibold">Ghi chú tiến triển / phản hồi BN<input value="${esc(logDraft.note)}" oninput="logDraft.note=this.value" placeholder="VD: Tập tốt, không sưng tăng, đi vững hơn..." class="phcn-input w-full tap px-3 mt-1 font-normal" /></label>
-          <button type="button" onclick="addDailyLog('${pt.id}')" class="w-full tap rounded-xl phcn-btn-primary text-sm font-bold">+ Lưu buổi tập</button>
+          <label class="block font-bold" style="color:var(--g-text)">Ghi chú tiến triển / phản hồi BN<input value="${esc(logDraft.note)}" oninput="logDraft.note=this.value" placeholder="VD: Tập tốt, không sưng tăng, đi vững hơn..." class="phcn-input w-full tap px-3 mt-1 font-normal" /></label>
+          <button type="button" onclick="addDailyLog('${pt.id}')" class="w-full tap rounded-2xl phcn-btn-primary text-sm font-bold">+ Lưu buổi tập</button>
         </div>
 
         <div class="space-y-2">
-          <div class="font-bold text-sm">Lịch sử tập luyện (${sortedLogs.length} ghi nhận)</div>
-          ${sortedLogs.length ? sortedLogs.map(l => `<div class="phcn-card p-3 space-y-1">
+          <div class="font-extrabold text-sm px-1" style="color:var(--g-text)">Lịch sử tập luyện (${sortedLogs.length})</div>
+          ${sortedLogs.length ? sortedLogs.map(l => `<div class="phcn-card p-3.5 space-y-1.5">
             <div class="flex items-start justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="font-extrabold mono">${esc(l.date)}</span>
+                <span class="font-extrabold mono" style="color:var(--g-text)">${esc(l.date)}</span>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${l.status==='rest'?'st-due':'st-tested'}">${l.status==='rest'?'Nghỉ tập':'Có tập'}</span>
-                ${l.therapist ? `<span class="text-[11px] font-semibold" style="color:var(--g-primary)">KTV/Người tập: ${esc(l.therapist)}</span>` : ''}
-                ${l.painAfter!=='' && l.painAfter!==undefined ? `<span class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--g-bg)]">Đau: ${esc(l.painAfter)}/10</span>` : ''}
+                ${l.therapist ? `<span class="text-[11px] font-semibold" style="color:var(--g-primary)">${esc(l.therapist)}</span>` : ''}
+                ${l.painAfter!=='' && l.painAfter!==undefined ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:var(--g-bg);color:var(--g-text-2)">Đau ${esc(l.painAfter)}/10</span>` : ''}
               </div>
-              <button type="button" onclick="delDailyLog('${pt.id}','${l.id}')" class="text-[11px] px-2 py-0.5 rounded" style="background:#fee2e2;color:#b91c1c;">Xóa</button>
+              <button type="button" onclick="delDailyLog('${pt.id}','${l.id}')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg" style="background:#fef2f2;color:#b91c1c;">Xóa</button>
             </div>
             ${l.content ? `<div style="color:var(--g-text)">${esc(l.content)}</div>` : ''}
             ${l.note ? `<div class="text-[11px]" style="color:var(--g-muted)">Ghi chú: ${esc(l.note)}</div>` : ''}
-          </div>`).join('') : `<div class="phcn-card p-5 text-center" style="color:var(--g-muted)">Chưa có buổi tập nào được ghi nhận.</div>`}
+          </div>`).join('') : `<div class="phcn-card p-6 text-center" style="color:var(--g-muted)">Chưa có buổi tập nào được ghi nhận.</div>`}
         </div>`;
       })()}
     </div>` : ''}

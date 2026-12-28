@@ -193,6 +193,70 @@
       box-shadow: 0 0 12px rgba(45, 212, 191, 0.45);
       transition: width 260ms ease;
     }
+    .stage-seg-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 16px;
+      background: rgba(11, 19, 36, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .stage-seg-btn {
+      height: 38px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      transition: all 140ms ease;
+    }
+    .stage-seg-btn.is-active {
+      background: linear-gradient(135deg, #10b981 0%, #2dd4bf 100%);
+      color: #042f2e;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32);
+    }
+    .stage-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12px;
+    }
+    .stage-table thead th {
+      background: rgba(16, 185, 129, 0.14);
+      color: #5eead4;
+      font-weight: 800;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 10px;
+      text-align: left;
+      border-bottom: 1.5px solid rgba(45, 212, 191, 0.35);
+      border-right: 1px solid rgba(148, 163, 184, 0.14);
+      white-space: nowrap;
+    }
+    .stage-table thead th:last-child { border-right: none; }
+    .stage-table tbody td {
+      vertical-align: top;
+      padding: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      border-right: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(13, 22, 40, 0.72);
+      color: #e2e8f0;
+    }
+    .stage-table tbody td:last-child { border-right: none; }
+    .stage-table tbody tr.stage-sep td { border-top: 2px solid rgba(45, 212, 191, 0.28); }
+    .stage-table tbody td.stage-meta-cell { background: rgba(17, 27, 46, 0.9); }
+    .stage-table tbody td.stage-day-cell { padding: 7px 9px; vertical-align: middle; }
+    .print-sheet .stage-table thead th {
+      background: #ecfdf5 !important;
+      color: #065f46 !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+    .print-sheet .stage-table tbody td {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+    }
     html.text-lg-mode { font-size: 18px; }
     .bottom-nav {
       position: fixed;
@@ -1376,13 +1440,21 @@ let dailySearch = '';
 let dailyTherapistFilter = 'all';
 let dailyDeptFilter = 'all';
 let dailyStatusFilter = 'all';
-let dailyViewMode = 'list';
+let dailyViewMode = 'by_patient';
 let dailyActiveTherapist = state.evaluator || '';
 let dailyShowDischarged = false;
 let dailyShowFilters = false;
 let dailyExpandedPtId = '';
 let dailyAddingTherapist = false;
 let dailyNewTherapist = '';
+let dailySelectedPtId = '';
+let dailyPtSearch = '';
+let dailyPtRange = '14';
+let dailyPtExpandedDate = '';
+let dailyPtCustomDate = '';
+let dailyEditingStageId = '';
+let dailyStageAddDate = {};
+let dailyPtTableWide = false;
 let largeText = (() => { try { return localStorage.getItem('phcn_large_text') === '1'; } catch { return false; } })();
 let swTimer = null, swMs = 0, swStart = 0;
 let cdTimer = null, cdMs = 360000, cdEnd = 0;
@@ -2635,6 +2707,7 @@ function renderHomePatientCard(p, mode) {
       <div class="flex flex-wrap items-center gap-1.5">
         <button type="button" onclick="selectedPtId='${p.id}'; condTab='icf'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-xl phcn-btn-outline text-xs font-semibold">1. Khung ICF</button>
         <button type="button" onclick="selectedPtId='${p.id}'; condTab='goals'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-xl phcn-btn-outline text-xs font-semibold">3. Mục tiêu</button>
+        <button type="button" onclick="openPatientDailySchedule('${p.id}')" class="px-3 py-1.5 rounded-xl phcn-btn-soft text-xs font-bold">Bảng lịch tập</button>
         <button type="button" onclick="selectedPtId='${p.id}'; condTab='logs'; logDraft=null; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-xl phcn-btn-outline text-xs font-semibold">Nhật ký (${logCnt})</button>
         ${eff === 'due' ? `<button type="button" onclick="postponeRetest('${p.id}', 7)" class="px-3 py-1.5 rounded-xl phcn-btn-outline text-xs font-semibold">Dời +7n</button>` : ''}
         ${eff !== 'discharged'
@@ -2911,6 +2984,341 @@ function appendDailyExercise(pid, text) {
   saveState();
   render();
 }
+function fmtShortViDate(dateStr) {
+  const [y, m, d] = (dateStr || todayStr()).split('-').map(Number);
+  const dt = new Date(y, (m || 1) - 1, d || 1);
+  const wd = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][dt.getDay()];
+  return `${wd}, ${String(d || 1).padStart(2, '0')}/${String(m || 1).padStart(2, '0')}/${y}`;
+}
+function openPatientDailySchedule(pid) {
+  dailySelectedPtId = pid || '';
+  dailyViewMode = 'by_patient';
+  dailyPtExpandedDate = '';
+  dailyEditingStageId = '';
+  go('daily');
+}
+function buildDefaultStagesForPatient(pt) {
+  const cond = getCondition(pt.conditionId);
+  const g = (state.goals && state.goals[pt.id]) || {};
+  const fx = pt.fracture || {};
+  const fxParts = [fx.site, fx.type, fx.callus, fx.time, fx.fixation].filter(Boolean);
+  const firstStageLbl = cond.exercises?.[0]?.stage;
+  const cautionParts = [
+    (g.plan || '').trim(),
+    fxParts.length ? `Gãy xương: ${fxParts.join(' · ')}` : '',
+    pt.note ? `Ghi chú BN: ${pt.note}` : '',
+  ].filter(Boolean);
+  return {
+    id: 'st_1',
+    name: firstStageLbl ? `Giai đoạn 1 (${firstStageLbl})` : 'Giai đoạn 1',
+    goal: (g.shortTerm || g.longTerm || '').trim(),
+    exercises: cond.exercises?.length ? cond.exercises.slice(0, 3).map(e => `- ${e.name}`).join('\n') : '',
+    caution: cautionParts.join('\n'),
+  };
+}
+function getPatientStages(pt) {
+  if (!pt) return [];
+  const saved = state.goals?.[pt.id]?.stages;
+  if (Array.isArray(saved) && saved.length) return saved;
+  return [buildDefaultStagesForPatient(pt)];
+}
+function ensurePatientStages(pid) {
+  const pt = state.patients.find(x => x.id === pid);
+  if (!pt) return [];
+  state.goals = state.goals || {};
+  state.goals[pid] = state.goals[pid] || {};
+  if (!Array.isArray(state.goals[pid].stages) || !state.goals[pid].stages.length) {
+    state.goals[pid].stages = [buildDefaultStagesForPatient(pt)];
+    state.goals[pid]._updatedAt = Date.now();
+  }
+  return state.goals[pid].stages;
+}
+function addPatientStage(pid, presetName, presetEx) {
+  const stages = ensurePatientStages(pid);
+  const idx = stages.length + 1;
+  const id = 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+  stages.push({
+    id,
+    name: presetName ? `Giai đoạn ${idx} (${presetName})` : `Giai đoạn ${idx}`,
+    goal: '',
+    exercises: presetEx ? `- ${presetEx}` : '',
+    caution: '',
+  });
+  state.goals[pid]._updatedAt = Date.now();
+  dailyEditingStageId = id;
+  saveState();
+  toast(`Đã thêm Giai đoạn ${idx}!`);
+  render();
+}
+function autoPopulateStagesFromCondition(pid) {
+  const pt = state.patients.find(x => x.id === pid);
+  if (!pt) return;
+  const cond = getCondition(pt.conditionId);
+  if (!cond.exercises?.length) return toast('Bệnh lý này chưa có phác đồ giai đoạn mẫu.');
+  const cur = ensurePatientStages(pid);
+  const existingNames = new Set(cur.map(s => norm(s.name)));
+  let added = 0;
+  cond.exercises.forEach((ex, i) => {
+    const label = ex.stage || `Bước ${i + 1}`;
+    const fullName = `Giai đoạn ${cur.length + 1} (${label})`;
+    if (i === 0 && cur.length === 1 && !cur[0].exercises) {
+      cur[0].name = `Giai đoạn 1 (${label})`;
+      cur[0].exercises = `- ${ex.name}`;
+      if (!cur[0].caution && ex.detail) cur[0].caution = ex.detail;
+      return;
+    }
+    if (!existingNames.has(norm(fullName)) && !cur.some(s => norm(s.name).includes(norm(label)))) {
+      cur.push({
+        id: 'st_' + Date.now() + '_' + i,
+        name: fullName,
+        goal: '',
+        exercises: `- ${ex.name}`,
+        caution: ex.detail || '',
+      });
+      added++;
+    }
+  });
+  state.goals[pid]._updatedAt = Date.now();
+  saveState();
+  toast(added ? `Đã tạo thêm ${added} giai đoạn theo phác đồ ${cond.short}!` : 'Các giai đoạn theo phác đồ đã có sẵn.');
+  render();
+}
+function updatePatientStage(pid, stageId, field, val) {
+  const stages = ensurePatientStages(pid);
+  const st = stages.find(s => s.id === stageId);
+  if (!st) return;
+  st[field] = val;
+  if (stages[0]?.id === stageId) {
+    if (field === 'goal') state.goals[pid].shortTerm = val;
+    if (field === 'caution') state.goals[pid].plan = val;
+  }
+  state.goals[pid]._updatedAt = Date.now();
+  saveState();
+}
+function appendPatientStageText(pid, stageId, field, text) {
+  const stages = ensurePatientStages(pid);
+  const st = stages.find(s => s.id === stageId);
+  if (!st) return;
+  const cur = (st[field] || '').trim();
+  if (!cur) st[field] = '- ' + text;
+  else if (!cur.includes(text)) st[field] = cur + '\n- ' + text;
+  if (stages[0]?.id === stageId) {
+    if (field === 'goal') state.goals[pid].shortTerm = st[field];
+    if (field === 'caution') state.goals[pid].plan = st[field];
+  }
+  state.goals[pid]._updatedAt = Date.now();
+  saveState();
+  render();
+}
+function deletePatientStage(pid, stageId) {
+  const stages = ensurePatientStages(pid);
+  if (stages.length <= 1) return toast('Cần giữ lại ít nhất 1 giai đoạn.');
+  const target = stages.find(s => s.id === stageId);
+  if (!confirm(`Xóa "${target?.name || 'giai đoạn này'}"? Các ngày tập thuộc giai đoạn này sẽ được giữ lại và chuyển về Giai đoạn 1.`)) return;
+  const nextStages = stages.filter(s => s.id !== stageId);
+  state.goals[pid].stages = nextStages;
+  state.goals[pid]._updatedAt = Date.now();
+  const fallbackId = nextStages[0].id;
+  if (state.dailyLogs?.[pid]) {
+    const now = Date.now();
+    state.dailyLogs[pid].forEach(l => {
+      if (l.stageId === stageId) { l.stageId = fallbackId; l.updatedAt = now; }
+    });
+  }
+  if (dailyEditingStageId === stageId) dailyEditingStageId = '';
+  saveState();
+  toast('Đã xóa giai đoạn.');
+  render();
+}
+function getLogsForPatientStage(pt, stages, stageId) {
+  const validIds = new Set(stages.map(s => s.id));
+  const firstId = stages[0]?.id || 'st_1';
+  const all = (state.dailyLogs?.[pt.id] || []).filter(l => {
+    const sid = l.stageId && validIds.has(l.stageId) ? l.stageId : firstId;
+    if (sid !== stageId) return false;
+    if (dailyStatusFilter === 'done' && l.status === 'rest') return false;
+    if (dailyStatusFilter === 'rest' && l.status !== 'rest') return false;
+    if (dailyTherapistFilter === '__none__' && (l.therapist || '').trim()) return false;
+    if (dailyTherapistFilter !== 'all' && dailyTherapistFilter !== '__none__' && norm(l.therapist || '') !== norm(dailyTherapistFilter)) return false;
+    return true;
+  });
+  return all.sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || Number(a.updatedAt || 0) - Number(b.updatedAt || 0));
+}
+function ensurePatientDateLog(pid, dateStr, stageId) {
+  const pt = state.patients.find(x => x.id === pid);
+  const d = dateStr || todayStr();
+  state.dailyLogs = state.dailyLogs || {};
+  state.dailyLogs[pid] = state.dailyLogs[pid] || [];
+  let idx = state.dailyLogs[pid].findIndex(l => l.date === d);
+  if (idx < 0) {
+    const stages = getPatientStages(pt);
+    const therapist = (dailyActiveTherapist || pt?.assignedTherapist || evaluator || '').trim();
+    state.dailyLogs[pid].unshift({
+      id: 'l_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      date: d,
+      status: 'done',
+      therapist,
+      stageId: stageId || stages[0]?.id || 'st_1',
+      content: '',
+      painAfter: '',
+      note: '',
+      updatedAt: Date.now(),
+    });
+    idx = 0;
+  } else if (stageId && !state.dailyLogs[pid][idx].stageId) {
+    state.dailyLogs[pid][idx].stageId = stageId;
+  }
+  return idx;
+}
+function quickMarkPatientOnDate(pid, dateStr, targetStatus, stageId) {
+  const pt = state.patients.find(x => x.id === pid);
+  if (!pt) return;
+  const d = dateStr || todayStr();
+  state.dailyLogs = state.dailyLogs || {};
+  state.dailyLogs[pid] = state.dailyLogs[pid] || [];
+  const idx = state.dailyLogs[pid].findIndex(l => l.date === d);
+
+  if (targetStatus === 'pending') {
+    if (idx >= 0) {
+      const removed = state.dailyLogs[pid][idx];
+      state.dailyLogs[pid].splice(idx, 1);
+      state.deleted = state.deleted || { patients: {}, records: {}, logs: {} };
+      state.deleted.logs[removed.id] = Date.now();
+      if (dailyPtExpandedDate === d) dailyPtExpandedDate = '';
+      saveState();
+      toast(`Đã xóa ngày tập ${d} của ${pt.name}.`);
+      render();
+    }
+    return;
+  }
+
+  const selEl = document.getElementById(`ptday-ktv-${pid}-${d}`);
+  const pickedKtv = (selEl && selEl.value && selEl.value !== '__add__' ? selEl.value : '').trim();
+  const existing = idx >= 0 ? state.dailyLogs[pid][idx] : null;
+  const therapist = pickedKtv || (existing?.therapist || '').trim() || (dailyActiveTherapist || pt.assignedTherapist || evaluator || '').trim();
+  if (therapist) {
+    addTherapistName(therapist);
+    if (!evaluator) { evaluator = therapist; state.evaluator = therapist; }
+  }
+  const stages = getPatientStages(pt);
+  const resolvedStageId = stageId || existing?.stageId || stages[0]?.id || 'st_1';
+  const now = Date.now();
+  if (existing) {
+    state.dailyLogs[pid][idx] = { ...existing, status: targetStatus, therapist, stageId: resolvedStageId, updatedAt: now };
+  } else {
+    state.dailyLogs[pid].unshift({
+      id: 'l_' + now + '_' + Math.random().toString(36).slice(2, 6),
+      date: d,
+      status: targetStatus,
+      therapist,
+      stageId: resolvedStageId,
+      content: '',
+      painAfter: '',
+      note: '',
+      updatedAt: now,
+    });
+  }
+  saveState();
+  toast(targetStatus === 'rest'
+    ? `Đã ghi Nghỉ tập (${d})${therapist ? ' • ' + therapist : ''}`
+    : `✓ Đã tập (${d})${therapist ? ' • ' + therapist : ''}`);
+  render();
+}
+function setPatientDayTherapist(pid, dateStr, val, stageId) {
+  if (val === '__add__') {
+    dailyAddingTherapist = true;
+    render();
+    setTimeout(() => { const el = document.getElementById('daily-new-ktv'); if (el) el.focus(); }, 20);
+    return;
+  }
+  const pt = state.patients.find(x => x.id === pid);
+  if (!pt) return;
+  const d = dateStr || todayStr();
+  const clean = (val || '').trim();
+  if (clean) addTherapistName(clean);
+  const now = Date.now();
+  state.dailyLogs = state.dailyLogs || {};
+  state.dailyLogs[pid] = state.dailyLogs[pid] || [];
+  const idx = state.dailyLogs[pid].findIndex(l => l.date === d);
+  const stages = getPatientStages(pt);
+  const resolvedStageId = stageId || (idx >= 0 ? state.dailyLogs[pid][idx].stageId : '') || stages[0]?.id || 'st_1';
+  if (idx >= 0) {
+    state.dailyLogs[pid][idx] = { ...state.dailyLogs[pid][idx], therapist: clean, stageId: resolvedStageId, updatedAt: now };
+  } else {
+    state.dailyLogs[pid].unshift({
+      id: 'l_' + now + '_' + Math.random().toString(36).slice(2, 6),
+      date: d,
+      status: 'done',
+      therapist: clean,
+      stageId: resolvedStageId,
+      content: '',
+      painAfter: '',
+      note: '',
+      updatedAt: now,
+    });
+  }
+  saveState();
+  toast(clean ? `Ngày ${d}: KTV ${clean}` : `Ngày ${d}: đã bỏ chọn KTV.`);
+  render();
+}
+function addDateToPatientStage(pid, stageId, explicitDate) {
+  const pt = state.patients.find(x => x.id === pid);
+  if (!pt) return;
+  const d = (explicitDate || dailyStageAddDate[stageId] || todayStr()).trim();
+  if (!d) return toast('Vui lòng chọn ngày tập.');
+  ensurePatientStages(pid);
+  state.dailyLogs = state.dailyLogs || {};
+  state.dailyLogs[pid] = state.dailyLogs[pid] || [];
+  const idx = state.dailyLogs[pid].findIndex(l => l.date === d);
+  const now = Date.now();
+  const ktv = (dailyActiveTherapist || pt.assignedTherapist || evaluator || '').trim();
+  if (ktv) addTherapistName(ktv);
+  if (idx >= 0) {
+    state.dailyLogs[pid][idx] = { ...state.dailyLogs[pid][idx], stageId, updatedAt: now };
+    toast(`Đã chuyển ngày ${d} vào giai đoạn này.`);
+  } else {
+    state.dailyLogs[pid].unshift({
+      id: 'l_' + now + '_' + Math.random().toString(36).slice(2, 6),
+      date: d,
+      status: 'done',
+      therapist: ktv,
+      stageId,
+      content: '',
+      painAfter: '',
+      note: '',
+      updatedAt: now,
+    });
+    toast(`✓ Đã thêm ngày tập ${d}${ktv ? ' • ' + ktv : ''}`);
+  }
+  dailyStageAddDate[stageId] = '';
+  saveState();
+  render();
+}
+function updatePatientDateDetail(pid, dateStr, field, val) {
+  const idx = ensurePatientDateLog(pid, dateStr);
+  const entry = state.dailyLogs[pid][idx];
+  entry[field] = field === 'painAfter' ? (val === '' ? '' : Number(val)) : val;
+  entry.updatedAt = Date.now();
+  saveState();
+}
+function appendPatientDateExercise(pid, dateStr, text) {
+  const idx = ensurePatientDateLog(pid, dateStr);
+  const entry = state.dailyLogs[pid][idx];
+  const cur = (entry.content || '').trim();
+  if (!cur) entry.content = text;
+  else if (!cur.includes(text)) entry.content = cur + ', ' + text;
+  entry.updatedAt = Date.now();
+  saveState();
+  render();
+}
+function movePatientDateToStage(pid, dateStr, newStageId) {
+  const idx = ensurePatientDateLog(pid, dateStr, newStageId);
+  state.dailyLogs[pid][idx].stageId = newStageId;
+  state.dailyLogs[pid][idx].updatedAt = Date.now();
+  saveState();
+  toast('Đã chuyển ngày tập sang giai đoạn mới.');
+  render();
+}
 function renderDailyCard(row, therapists) {
   const { p, log, dayStatus, therapist, cond, eff } = row;
   const shownTherapist = therapist || dailyActiveTherapist || '';
@@ -2978,13 +3386,488 @@ function renderDailyCard(row, therapists) {
         <button type="button" onclick="selectedPtId='${p.id}'; condTab='icf'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-xl phcn-btn-soft text-[11px] font-semibold">1. ICF</button>
         <button type="button" onclick="selectedPtId='${p.id}'; condTab='tests'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-xl phcn-btn-outline text-[11px] font-semibold">2. Test</button>
         <button type="button" onclick="selectedPtId='${p.id}'; condTab='goals'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-xl phcn-btn-outline text-[11px] font-semibold">3. Mục tiêu</button>
+        <button type="button" onclick="openPatientDailySchedule('${p.id}')" class="px-2.5 py-1.5 rounded-xl phcn-btn-soft text-[11px] font-bold">Bảng theo BN</button>
         <button type="button" onclick="selectedPtId='${p.id}'; condTab='logs'; logDraft=null; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-xl phcn-btn-outline text-[11px] font-semibold">Nhật ký (${logCnt})</button>
         ${dayStatus !== 'pending' ? `<button type="button" onclick="quickMarkDaily('${p.id}','pending')" class="px-2.5 py-1.5 rounded-xl phcn-btn-outline text-[11px] font-semibold ml-auto" style="color:var(--g-muted)">Hoàn tác</button>` : ''}
       </div>
     </div>` : ''}
   </div>`;
 }
+function getDailyFilteredPatients() {
+  const q = norm((dailyPtSearch || '').trim());
+  return state.patients.filter(p => {
+    const eff = getEffectiveStatus(p);
+    if (eff === 'discharged' && !dailyShowDischarged && p.id !== dailySelectedPtId) return false;
+    if (dailyDeptFilter !== 'all' && (p.department || '') !== dailyDeptFilter) return false;
+    if (q) {
+      const cond = getCondition(p.conditionId);
+      const hay = norm(`${p.name} ${p.address||''} ${p.department||''} ${p.conditionText||''} ${p.dx||''} ${cond.name} ${p.assignedTherapist||''}`);
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function getSelectedDailyPatient(list) {
+  const pool = list || getDailyFilteredPatients();
+  if (!pool.length) return null;
+  const found = pool.find(p => p.id === dailySelectedPtId);
+  if (found) return found;
+  dailySelectedPtId = pool[0].id;
+  return pool[0];
+}
+function fmtMultilineHtml(text, emptyText) {
+  const clean = (text || '').trim();
+  if (!clean) return `<span style="color:var(--g-muted);font-style:italic">${esc(emptyText || 'Chưa ghi')}</span>`;
+  return esc(clean).replace(/\n/g, '<br/>');
+}
+function renderPatientStageEditor(pt, st, cond, stages) {
+  const cautionSuggestions = [
+    'Theo dõi đau ≤ 3/10 trong và sau tập',
+    'Không chịu lực / chống chỉ định tì nén',
+    'Chịu lực một phần theo chỉ định BS',
+    'Tránh gập quá 90° / tránh xoay vặn mạnh',
+    'Chườm lạnh 15 phút sau tập nếu sưng nóng',
+    'Ngừng tập ngay nếu chóng mặt, khó thở hoặc tê tăng',
+  ];
+  const safeId = esc(st.id);
+  return `<div class="phcn-card p-4 space-y-3 text-xs" style="border-color:rgba(45,212,191,0.55);box-shadow:0 0 24px rgba(16,185,129,0.12)">
+    <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--g-border)]">
+      <div class="font-extrabold text-sm" style="color:#5eead4">Chỉnh sửa giai đoạn: ${esc(st.name)}</div>
+      <div class="flex items-center gap-1.5">
+        ${stages.length > 1 ? `<button type="button" onclick="deletePatientStage('${pt.id}','${safeId}')" class="px-2.5 h-8 rounded-xl phcn-danger-btn text-[11px] font-bold">Xóa giai đoạn</button>` : ''}
+        <button type="button" onclick="dailyEditingStageId=''; render();" class="px-3 h-8 rounded-xl phcn-btn-primary text-[11px] font-extrabold">Xong</button>
+      </div>
+    </div>
+
+    <div class="space-y-1">
+      <label class="block font-bold" style="color:var(--g-text)">Tên giai đoạn
+        <input value="${esc(st.name || '')}" oninput="updatePatientStage('${pt.id}','${safeId}','name',this.value)" placeholder="VD: Giai đoạn 1 (Tuần 1–2: Giảm đau & bảo vệ)" class="phcn-input w-full h-10 px-3 mt-1 font-semibold" /></label>
+      ${cond.exercises?.length ? `<div class="flex flex-wrap gap-1 pt-0.5">
+        ${cond.exercises.map((e, i) => `<button type="button" onclick="updatePatientStage('${pt.id}','${safeId}','name','Giai đoạn ${i+1} (${esc(e.stage||('Bước '+(i+1))).replace(/'/g,"\\'")})'); render();" class="px-2 py-0.5 rounded-full text-[10px] font-semibold phcn-btn-outline">${esc(e.stage || e.name)}</button>`).join('')}
+      </div>` : ''}
+    </div>
+
+    <div class="space-y-1.5">
+      <label class="block font-bold" style="color:var(--g-text)">1. Tóm tắt mục tiêu giai đoạn
+        <textarea rows="2" oninput="updatePatientStage('${pt.id}','${safeId}','goal',this.value)" placeholder="VD: Giảm đau ≤ 3/10, giảm sưng, đạt duỗi gối 0° và gập ≥ 90°..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(st.goal || '')}</textarea></label>
+      <div class="flex flex-wrap gap-1">
+        ${GOAL_SUGGESTIONS.short.slice(0, 8).map(s => `<button type="button" onclick="appendPatientStageText('${pt.id}','${safeId}','goal','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-1 rounded-full text-[11px] font-semibold phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+      </div>
+    </div>
+
+    <div class="space-y-1.5">
+      <label class="block font-bold" style="color:var(--g-text)">2. Bài tập của giai đoạn
+        <textarea rows="3" oninput="updatePatientStage('${pt.id}','${safeId}','exercises',this.value)" placeholder="Ghi bài tập hoặc chạm gợi ý bên dưới..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(st.exercises || '')}</textarea></label>
+      ${cond.exercises?.length ? `<div class="flex flex-wrap gap-1">
+        ${cond.exercises.map(e => `<button type="button" onclick="appendPatientStageText('${pt.id}','${safeId}','exercises','${esc(e.name).replace(/'/g,"\\'")}')" class="px-2 py-1 rounded-full text-[11px] font-semibold phcn-btn-soft">+ ${esc(e.name)}</button>`).join('')}
+      </div>` : ''}
+    </div>
+
+    <div class="space-y-1.5">
+      <label class="block font-bold" style="color:var(--g-text)">3. Lưu ý / Chống chỉ định trong giai đoạn
+        <textarea rows="2" oninput="updatePatientStage('${pt.id}','${safeId}','caution',this.value)" placeholder="Lưu ý an toàn, chống chỉ định, mức chịu lực, dấu hiệu cần dừng..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(st.caution || '')}</textarea></label>
+      <div class="flex flex-wrap gap-1">
+        ${cautionSuggestions.map(s => `<button type="button" onclick="appendPatientStageText('${pt.id}','${safeId}','caution','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-1 rounded-full text-[11px] font-semibold phcn-btn-outline">+ ${esc(s)}</button>`).join('')}
+      </div>
+    </div>
+    <div class="text-[11px]" style="color:var(--g-primary)">Tự động lưu ngay khi nhập.</div>
+  </div>`;
+}
+function renderPatientDayDetailPanel(pt, log, cond, stages) {
+  if (!log) return '';
+  const d = log.date;
+  const curStageId = (log.stageId && stages.some(s => s.id === log.stageId)) ? log.stageId : stages[0]?.id;
+  return `<div class="phcn-card p-4 space-y-3 text-xs" style="border-color:rgba(56,189,248,0.5)">
+    <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--g-border)]">
+      <div class="font-extrabold text-sm" style="color:#38bdf8">Chi tiết buổi tập • ${esc(fmtShortViDate(d))}</div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="quickMarkPatientOnDate('${pt.id}','${d}','pending')" class="px-2.5 h-8 rounded-xl phcn-danger-btn text-[11px] font-bold">Xóa ngày</button>
+        <button type="button" onclick="dailyPtExpandedDate=''; render();" class="px-3 h-8 rounded-xl phcn-btn-primary text-[11px] font-extrabold">Đóng</button>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+      <label class="block font-bold" style="color:var(--g-text)">Trạng thái
+        <select onchange="quickMarkPatientOnDate('${pt.id}','${d}',this.value,'${esc(curStageId)}')" class="phcn-input w-full h-10 px-2.5 mt-1 font-semibold">
+          <option value="done" ${log.status!=='rest'?'selected':''}>✓ Đã tập</option>
+          <option value="rest" ${log.status==='rest'?'selected':''}>⏸ Nghỉ tập</option>
+        </select></label>
+      <label class="block font-bold" style="color:var(--g-text)">Đau sau tập (0–10)
+        <input type="number" min="0" max="10" value="${esc(log.painAfter ?? '')}" oninput="updatePatientDateDetail('${pt.id}','${d}','painAfter',this.value)" placeholder="0–10" class="phcn-input w-full h-10 px-2.5 mt-1 font-normal" /></label>
+      ${stages.length > 1 ? `<label class="block font-bold" style="color:var(--g-text)">Thuộc giai đoạn
+        <select onchange="movePatientDateToStage('${pt.id}','${d}',this.value)" class="phcn-input w-full h-10 px-2.5 mt-1 font-semibold">
+          ${stages.map(s => `<option value="${esc(s.id)}" ${curStageId===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}
+        </select></label>` : `<div class="block font-bold" style="color:var(--g-text)">KTV tập<div class="h-10 px-2.5 mt-1 rounded-xl flex items-center border" style="background:var(--g-bg);border-color:var(--g-border);color:#5eead4">${esc(log.therapist || 'Chưa chọn')}</div></div>`}
+    </div>
+    <div class="space-y-1.5">
+      <label class="block font-bold" style="color:var(--g-text)">Bài tập thực hiện trong buổi
+        <textarea rows="2" oninput="updatePatientDateDetail('${pt.id}','${d}','content',this.value)" placeholder="Ghi bài tập thực hiện trong ngày hoặc chạm gợi ý..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(log.content || '')}</textarea></label>
+      ${cond.exercises?.length ? `<div class="flex flex-wrap gap-1">
+        ${cond.exercises.slice(0, 6).map(e => `<button type="button" onclick="appendPatientDateExercise('${pt.id}','${d}','${esc(e.name).replace(/'/g,"\\'")}')" class="px-2 py-1 rounded-full text-[11px] font-semibold phcn-btn-soft">+ ${esc(e.name)}</button>`).join('')}
+      </div>` : ''}
+    </div>
+    <label class="block font-bold" style="color:var(--g-text)">Ghi chú tiến triển buổi tập
+      <input value="${esc(log.note || '')}" oninput="updatePatientDateDetail('${pt.id}','${d}','note',this.value)" placeholder="VD: Hợp tác tốt, không sưng tăng, ROM tăng..." class="phcn-input w-full h-10 px-3 mt-1 font-normal" /></label>
+  </div>`;
+}
+function renderKtvSelectForDay(pt, log, stageId, therapists) {
+  const curKtv = (log?.therapist || '').trim();
+  const d = log.date;
+  return `<div class="flex items-center gap-1">
+    <select id="ptday-ktv-${pt.id}-${d}" onchange="setPatientDayTherapist('${pt.id}','${d}',this.value,'${esc(stageId)}')" class="phcn-input h-8 px-2 text-[11px] font-bold flex-1 min-w-[112px]">
+      <option value="" ${!curKtv ? 'selected' : ''}>— Chọn KTV —</option>
+      ${therapists.map(k => `<option value="${esc(k)}" ${curKtv === k ? 'selected' : ''}>${esc(k)}</option>`).join('')}
+      ${curKtv && !therapists.includes(curKtv) ? `<option value="${esc(curKtv)}" selected>${esc(curKtv)}</option>` : ''}
+      <option value="__add__">+ Thêm KTV...</option>
+    </select>
+    <button type="button" onclick="quickMarkPatientOnDate('${pt.id}','${d}','pending')" title="Xóa ngày ${esc(d)}" class="h-8 w-7 rounded-lg phcn-danger-btn text-xs font-extrabold shrink-0">✕</button>
+  </div>`;
+}
+function renderPatientStageTable(pt, stages, therapists) {
+  const today = todayStr();
+  const stageRows = stages.map((st, sIdx) => ({
+    st,
+    sIdx,
+    logs: getLogsForPatientStage(pt, stages, st.id),
+  }));
+
+  const desktopTable = `<div class="${dailyPtTableWide ? 'block' : 'hidden md:block'} phcn-card overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="stage-table" style="min-width:780px">
+        <thead>
+          <tr>
+            <th style="width:20%">Mục tiêu giai đoạn</th>
+            <th style="width:22%">Bài tập</th>
+            <th style="width:19%">Lưu ý</th>
+            <th style="width:21%">Ngày tập</th>
+            <th style="width:18%">KTV tập</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${stageRows.map(({ st, sIdx, logs }) => {
+            const span = logs.length + 1;
+            const sepCls = sIdx > 0 ? 'stage-sep' : '';
+            const safeSid = esc(st.id);
+            const metaCells = `
+              <td rowspan="${span}" class="stage-meta-cell">
+                <div class="flex items-start justify-between gap-1.5 mb-1.5">
+                  <span class="font-extrabold text-xs" style="color:#5eead4">${esc(st.name)}</span>
+                  <button type="button" onclick="dailyEditingStageId = dailyEditingStageId==='${safeSid}' ? '' : '${safeSid}'; render();" class="px-2 py-0.5 rounded-lg phcn-btn-soft text-[10px] font-bold shrink-0">Sửa</button>
+                </div>
+                <div class="leading-relaxed text-[12px]" style="color:var(--g-text)">${fmtMultilineHtml(st.goal, 'Chưa ghi mục tiêu')}</div>
+              </td>
+              <td rowspan="${span}" class="stage-meta-cell">
+                <div class="leading-relaxed text-[12px]" style="color:var(--g-text)">${fmtMultilineHtml(st.exercises, 'Chưa ghi bài tập')}</div>
+              </td>
+              <td rowspan="${span}" class="stage-meta-cell">
+                <div class="leading-relaxed text-[12px]" style="color:#fde68a">${fmtMultilineHtml(st.caution, 'Không có lưu ý riêng')}</div>
+              </td>`;
+
+            const dayTrs = logs.map((l, lIdx) => {
+              const isToday = l.date === today;
+              const isRest = l.status === 'rest';
+              const isExp = dailyPtExpandedDate === l.date;
+              const subInfo = [l.content, (l.painAfter !== '' && l.painAfter !== undefined) ? `Đau ${l.painAfter}/10` : '', l.note].filter(Boolean).join(' · ');
+              return `<tr class="${lIdx === 0 ? sepCls : ''}">
+                ${lIdx === 0 ? metaCells : ''}
+                <td class="stage-day-cell">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1 flex-wrap">
+                        <span class="mono font-extrabold text-xs" style="color:var(--g-text)">${esc(fmtShortViDate(l.date))}</span>
+                        ${isToday ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full st-new">Hôm nay</span>` : ''}
+                      </div>
+                      ${subInfo ? `<div class="text-[11px] truncate max-w-[190px] mt-0.5" style="color:var(--g-muted)" title="${esc(subInfo)}">${esc(subInfo)}</div>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" onclick="quickMarkPatientOnDate('${pt.id}','${l.date}','${isRest?'done':'rest'}','${safeSid}')" class="px-2 py-1 rounded-lg text-[10px] font-bold ${isRest?'st-due':'st-tested'}">${isRest ? 'Nghỉ' : '✓ Tập'}</button>
+                      <button type="button" onclick="dailyPtExpandedDate = dailyPtExpandedDate==='${l.date}' ? '' : '${l.date}'; render();" class="px-1.5 py-1 rounded-lg text-[10px] font-bold ${isExp?'phcn-btn-primary':'phcn-btn-outline'}">${isExp ? '▲' : 'Chi tiết'}</button>
+                    </div>
+                  </div>
+                </td>
+                <td class="stage-day-cell">
+                  ${renderKtvSelectForDay(pt, l, st.id, therapists)}
+                </td>
+              </tr>`;
+            }).join('');
+
+            const addRow = `<tr class="${logs.length === 0 ? sepCls : ''}">
+              ${logs.length === 0 ? metaCells : ''}
+              <td class="stage-day-cell">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="addDateToPatientStage('${pt.id}','${safeSid}','${today}')" class="h-8 px-2.5 rounded-lg phcn-btn-primary text-[11px] font-extrabold">+ Hôm nay</button>
+                  <input type="date" value="${esc(dailyStageAddDate[st.id] || '')}" onchange="dailyStageAddDate['${safeSid}']=this.value;" class="phcn-input h-8 px-1.5 text-[11px] w-[118px]" />
+                  <button type="button" onclick="addDateToPatientStage('${pt.id}','${safeSid}')" class="h-8 px-2 rounded-lg phcn-btn-soft text-[11px] font-bold">+ Thêm ngày</button>
+                </div>
+              </td>
+              <td class="stage-day-cell text-[11px]" style="color:var(--g-muted)">
+                ${dailyActiveTherapist ? `Mặc định: <strong style="color:#5eead4">${esc(dailyActiveTherapist)}</strong>` : 'Chọn KTV từng ngày'}
+              </td>
+            </tr>`;
+
+            return dayTrs + addRow;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+
+  const mobileStack = `<div class="${dailyPtTableWide ? 'hidden' : 'md:hidden'} space-y-3">
+    ${stageRows.map(({ st, logs }) => {
+      const safeSid = esc(st.id);
+      return `<div class="phcn-card overflow-hidden">
+        <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b border-[var(--g-border)]" style="background:rgba(16,185,129,0.12)">
+          <span class="font-extrabold text-xs" style="color:#5eead4">${esc(st.name)}</span>
+          <button type="button" onclick="dailyEditingStageId = dailyEditingStageId==='${safeSid}' ? '' : '${safeSid}'; render();" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">Sửa giai đoạn</button>
+        </div>
+        <div class="p-3.5 space-y-2.5 text-xs">
+          <div class="p-2.5 rounded-xl border" style="background:var(--g-bg);border-color:var(--g-border)">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider mb-1" style="color:#5eead4">1. Mục tiêu giai đoạn</div>
+            <div class="leading-relaxed" style="color:var(--g-text)">${fmtMultilineHtml(st.goal, 'Chưa ghi mục tiêu — bấm "Sửa giai đoạn" để nhập')}</div>
+          </div>
+          <div class="p-2.5 rounded-xl border" style="background:var(--g-bg);border-color:var(--g-border)">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider mb-1" style="color:#38bdf8">2. Bài tập</div>
+            <div class="leading-relaxed" style="color:var(--g-text)">${fmtMultilineHtml(st.exercises, 'Chưa ghi bài tập')}</div>
+          </div>
+          <div class="p-2.5 rounded-xl border" style="background:rgba(245,158,11,0.08);border-color:rgba(251,191,36,0.28)">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider mb-1" style="color:#fbbf24">3. Lưu ý</div>
+            <div class="leading-relaxed" style="color:#fde68a">${fmtMultilineHtml(st.caution, 'Không có lưu ý riêng')}</div>
+          </div>
+
+          <div class="rounded-xl border overflow-hidden" style="border-color:var(--g-border)">
+            <div class="grid grid-cols-12 px-2.5 py-2 text-[10px] font-extrabold uppercase tracking-wider" style="background:rgba(16,185,129,0.14);color:#5eead4">
+              <div class="col-span-6">4. Ngày tập</div>
+              <div class="col-span-6">5. KTV tập</div>
+            </div>
+            <div class="divide-y divide-[var(--g-border)]">
+              ${logs.length ? logs.map(l => {
+                const isToday = l.date === today;
+                const isRest = l.status === 'rest';
+                const isExp = dailyPtExpandedDate === l.date;
+                const subInfo = [l.content, (l.painAfter !== '' && l.painAfter !== undefined) ? `Đau ${l.painAfter}/10` : '', l.note].filter(Boolean).join(' · ');
+                return `<div class="grid grid-cols-12 gap-2 items-center px-2.5 py-2">
+                  <div class="col-span-6 min-w-0 space-y-1">
+                    <div class="flex items-center gap-1 flex-wrap">
+                      <span class="mono font-extrabold text-[11px]" style="color:var(--g-text)">${esc(fmtShortViDate(l.date))}</span>
+                      ${isToday ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full st-new">Hôm nay</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1 flex-wrap">
+                      <button type="button" onclick="quickMarkPatientOnDate('${pt.id}','${l.date}','${isRest?'done':'rest'}','${safeSid}')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${isRest?'st-due':'st-tested'}">${isRest ? 'Nghỉ' : '✓ Tập'}</button>
+                      <button type="button" onclick="dailyPtExpandedDate = dailyPtExpandedDate==='${l.date}' ? '' : '${l.date}'; render();" class="px-1.5 py-0.5 rounded-lg text-[10px] font-bold ${isExp?'phcn-btn-primary':'phcn-btn-outline'}">${isExp ? '▲' : 'Chi tiết'}</button>
+                    </div>
+                    ${subInfo ? `<div class="text-[10px] truncate" style="color:var(--g-muted)">${esc(subInfo)}</div>` : ''}
+                  </div>
+                  <div class="col-span-6">
+                    ${renderKtvSelectForDay(pt, l, st.id, therapists)}
+                  </div>
+                </div>`;
+              }).join('') : `<div class="px-3 py-3 text-center text-[11px]" style="color:var(--g-muted)">Chưa có ngày tập trong giai đoạn này.</div>`}
+              <div class="p-2.5 flex flex-wrap items-center gap-1.5" style="background:rgba(11,19,36,0.75)">
+                <button type="button" onclick="addDateToPatientStage('${pt.id}','${safeSid}','${today}')" class="h-8 px-2.5 rounded-lg phcn-btn-primary text-[11px] font-extrabold">+ Hôm nay</button>
+                <input type="date" value="${esc(dailyStageAddDate[st.id] || '')}" onchange="dailyStageAddDate['${safeSid}']=this.value;" class="phcn-input h-8 px-2 text-[11px] flex-1 min-w-[115px]" />
+                <button type="button" onclick="addDateToPatientStage('${pt.id}','${safeSid}')" class="h-8 px-2.5 rounded-lg phcn-btn-soft text-[11px] font-bold">+ Thêm ngày</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+
+  return desktopTable + mobileStack;
+}
+function renderDailyByPatient(therapists, depts) {
+  const pool = getDailyFilteredPatients();
+  const pt = getSelectedDailyPatient(pool);
+  const today = todayStr();
+
+  const pickerCard = `<div class="phcn-card p-3.5 sm:p-4 space-y-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="relative flex-1 min-w-[180px]">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color:var(--g-muted)">${ICONS.search}</span>
+        <input id="daily-pt-search" type="search" value="${esc(dailyPtSearch)}" oninput="dailyPtSearch=this.value; render(); setTimeout(function(){var el=document.getElementById('daily-pt-search'); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);}},0);" placeholder="Lọc tên bệnh nhân, khoa, chẩn đoán..." class="phcn-input w-full h-10 pl-9 pr-3 text-xs sm:text-sm" />
+      </div>
+      ${depts.length ? `<select onchange="dailyDeptFilter=this.value; render();" class="phcn-input h-10 px-2.5 text-xs font-semibold">
+        <option value="all" ${dailyDeptFilter==='all'?'selected':''}>Tất cả khoa</option>
+        ${depts.map(d => `<option value="${esc(d)}" ${dailyDeptFilter===d?'selected':''}>Khoa ${esc(d)}</option>`).join('')}
+      </select>` : ''}
+      <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold cursor-pointer px-2" style="color:var(--g-muted)">
+        <input type="checkbox" ${dailyShowDischarged ? 'checked' : ''} onchange="dailyShowDischarged=this.checked; render();" />
+        BN ra viện
+      </label>
+    </div>
+
+    ${pool.length ? `<div class="space-y-2">
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider shrink-0" style="color:var(--g-muted)">Bệnh nhân (${pool.length}):</span>
+        <select onchange="dailySelectedPtId=this.value; dailyEditingStageId=''; dailyPtExpandedDate=''; render();" class="phcn-input h-9 px-2.5 text-xs font-bold flex-1 min-w-0">
+          ${pool.map(p => `<option value="${esc(p.id)}" ${pt?.id===p.id?'selected':''}>${esc(p.name)}${p.department?` • ${esc(p.department)}`:''}</option>`).join('')}
+        </select>
+      </div>
+      <div class="flex gap-1.5 overflow-x-auto pb-1">
+        ${pool.map(p => {
+          const isSel = pt?.id === p.id;
+          const tLog = getPatientDayLog(p.id, today);
+          const dotCol = !tLog ? '#64748b' : tLog.status === 'rest' ? '#fbbf24' : '#34d399';
+          return `<button type="button" onclick="dailySelectedPtId='${p.id}'; dailyEditingStageId=''; dailyPtExpandedDate=''; render();" class="px-3 py-1.5 rounded-full text-xs font-bold shrink-0 inline-flex items-center gap-1.5 transition ${isSel ? 'phcn-chip-active' : 'phcn-chip'}">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:${dotCol}"></span>
+            <span>${esc(p.name)}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>` : `<div class="text-xs text-center py-3" style="color:var(--g-muted)">Không tìm thấy bệnh nhân phù hợp bộ lọc.</div>`}
+  </div>`;
+
+  if (!state.patients.length) {
+    return pickerCard + `<div class="phcn-card p-6 text-center space-y-3 text-xs" style="color:var(--g-muted)">
+      <div class="text-sm font-bold" style="color:var(--g-text)">Chưa có bệnh nhân nào</div>
+      <div class="flex justify-center gap-2">
+        <button type="button" onclick="openNewPatientForm()" class="px-4 h-10 rounded-xl phcn-btn-primary font-bold inline-flex items-center gap-1.5">${ICONS.userPlus}<span>Thêm bệnh nhân</span></button>
+        <button type="button" onclick="openSyncModal()" class="px-4 h-10 rounded-xl phcn-btn-soft font-bold inline-flex items-center gap-1.5">${ICONS.cloud}<span>Đồng bộ</span></button>
+      </div>
+    </div>`;
+  }
+  if (!pt) return pickerCard;
+
+  const cond = getCondition(pt.conditionId);
+  const eff = getEffectiveStatus(pt);
+  const stages = getPatientStages(pt);
+  const allLogs = state.dailyLogs?.[pt.id] || [];
+  const doneLogs = allLogs.filter(l => l.status !== 'rest');
+  const restLogs = allLogs.filter(l => l.status === 'rest');
+  const ktvCountMap = {};
+  doneLogs.forEach(l => {
+    const k = (l.therapist || '').trim() || 'Chưa ghi KTV';
+    ktvCountMap[k] = (ktvCountMap[k] || 0) + 1;
+  });
+  const editingStage = stages.find(s => s.id === dailyEditingStageId) || null;
+  const expandedLog = allLogs.find(l => l.date === dailyPtExpandedDate) || null;
+  const dLeft = eff !== 'discharged' ? daysUntilStr(pt.retestDate) : null;
+  const metaParts = [
+    pt.conditionText || cond.name,
+    pt.department ? `Khoa ${pt.department}` : '',
+    pt.retestDate && eff !== 'discharged' ? `Hẹn test lại: ${pt.retestDate}${dLeft !== null && dLeft <= 0 ? ' (Đến hạn!)' : ''}` : '',
+  ].filter(Boolean);
+
+  return `<div class="space-y-3.5">
+    ${pickerCard}
+
+    <div class="phcn-card p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div class="pt-avatar shrink-0">${esc(ptInitials(pt.name))}</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-extrabold text-base text-white truncate">${esc(pt.name)}</span>
+              ${pt.age ? `<span class="text-xs font-medium" style="color:var(--g-muted)">${pt.age}t</span>` : ''}
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${STATUS_META[eff].cls}">${STATUS_META[eff].label}</span>
+            </div>
+            <div class="text-xs mt-0.5" style="color:var(--g-muted)">${esc(metaParts.join(' · '))}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="startQuickTestForPatient('${pt.id}')" class="h-9 px-3 rounded-xl phcn-btn-primary text-xs font-extrabold inline-flex items-center gap-1">${ICONS.play}<span>Test ngay</span></button>
+          <button type="button" onclick="selectedPtId='${pt.id}'; condId='${cond.id}'; condTab='goals'; go('conditions','${cond.id}');" class="h-9 px-3 rounded-xl phcn-btn-outline text-xs font-bold">Mục tiêu</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+        <span class="px-2.5 py-1 rounded-full font-bold st-tested">Đã tập: ${doneLogs.length} buổi</span>
+        ${restLogs.length ? `<span class="px-2.5 py-1 rounded-full font-bold st-due">Nghỉ: ${restLogs.length}</span>` : ''}
+        ${Object.entries(ktvCountMap).map(([k, cnt]) => `<span class="px-2.5 py-1 rounded-full font-semibold border" style="background:rgba(15,23,42,0.85);border-color:var(--g-border);color:#5eead4">${esc(k)}: <strong>${cnt}</strong></span>`).join('')}
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--g-border)]">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="addPatientStage('${pt.id}')" class="h-9 px-3 rounded-xl phcn-btn-primary text-xs font-extrabold">+ Thêm giai đoạn</button>
+          ${cond.exercises?.length > 1 ? `<button type="button" onclick="autoPopulateStagesFromCondition('${pt.id}')" class="h-9 px-3 rounded-xl phcn-btn-soft text-xs font-bold">Tạo theo phác đồ ${esc(cond.short)}</button>` : ''}
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <select onchange="dailyTherapistFilter=this.value; render();" class="phcn-input h-9 px-2.5 text-xs font-semibold">
+            <option value="all" ${dailyTherapistFilter==='all'?'selected':''}>Tất cả KTV</option>
+            <option value="__none__" ${dailyTherapistFilter==='__none__'?'selected':''}>Chưa ghi KTV</option>
+            ${therapists.map(k => `<option value="${esc(k)}" ${dailyTherapistFilter===k?'selected':''}>KTV: ${esc(k)}</option>`).join('')}
+          </select>
+          <button type="button" onclick="dailyPtTableWide=!dailyPtTableWide; render();" class="md:hidden h-9 px-2.5 rounded-xl text-xs font-bold ${dailyPtTableWide?'phcn-btn-primary':'phcn-btn-outline'}">${dailyPtTableWide ? 'Dạng gọn' : 'Bảng 5 cột'}</button>
+        </div>
+      </div>
+    </div>
+
+    ${editingStage ? renderPatientStageEditor(pt, editingStage, cond, stages) : ''}
+    ${expandedLog ? renderPatientDayDetailPanel(pt, expandedLog, cond, stages) : ''}
+    ${renderPatientStageTable(pt, stages, therapists)}
+  </div>`;
+}
 function openDailyReport() {
+  if (dailyViewMode === 'by_patient') {
+    const pt = getSelectedDailyPatient();
+    if (!pt) return toast('Chưa chọn bệnh nhân để in bảng theo dõi.');
+    const cond = getCondition(pt.conditionId);
+    const stages = getPatientStages(pt);
+    const allLogs = state.dailyLogs?.[pt.id] || [];
+    const doneLogs = allLogs.filter(l => l.status !== 'rest');
+    const restLogs = allLogs.filter(l => l.status === 'rest');
+    const byKtv = {};
+    doneLogs.forEach(l => {
+      const k = (l.therapist || '').trim() || 'Chưa ghi KTV';
+      byKtv[k] = (byKtv[k] || 0) + 1;
+    });
+
+    document.getElementById('report-body').innerHTML = `
+      <div class="pb-3 flex justify-between gap-2 flex-wrap" style="border-bottom:2px solid var(--g-primary)">
+        <div>
+          <div class="text-xs font-bold" style="color:var(--g-primary)">TEST PHCN</div>
+          <div class="text-lg font-extrabold">BẢNG THEO DÕI TẬP PHCN THEO TỪNG GIAI ĐOẠN</div>
+          <div class="text-xs font-semibold">Bệnh nhân: <strong>${esc(pt.name)}</strong>${pt.age ? ` (${pt.age} tuổi)` : ''}${pt.department ? ` • Khoa ${esc(pt.department)}` : ''}</div>
+          <div class="text-xs" style="color:var(--g-muted)">Bệnh lý / Chẩn đoán: ${esc(pt.conditionText || pt.dx || cond.name)}${pt.retestDate ? ` • Hẹn test lại: ${esc(pt.retestDate)}` : ''}</div>
+        </div>
+        <div class="text-xs" style="color:var(--g-muted)">In lúc: ${new Date().toLocaleString('vi-VN')}</div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center text-xs">
+        <div class="p-2 rounded-xl border" style="background:var(--g-bg);border-color:var(--g-border)"><div>Số giai đoạn</div><div class="mono text-lg font-extrabold">${stages.length}</div></div>
+        <div class="p-2 rounded-xl border" style="background:#dcfce7;border-color:#86efac;color:#15803d"><div>Buổi đã tập</div><div class="mono text-lg font-extrabold">${doneLogs.length}</div></div>
+        <div class="p-2 rounded-xl border" style="background:#fef3c7;border-color:#fcd34d;color:#b45309"><div>Buổi nghỉ</div><div class="mono text-lg font-extrabold">${restLogs.length}</div></div>
+      </div>
+      <div class="text-xs p-2.5 rounded-xl border" style="background:var(--g-bg);border-color:var(--g-border)">
+        <strong>Tổng hợp KTV tập cho bệnh nhân:</strong>
+        ${Object.entries(byKtv).map(([k, cnt]) => `<span class="inline-block mr-3 mt-1">• ${esc(k)}: <strong>${cnt}</strong> buổi</span>`).join('') || 'Chưa có buổi tập nào.'}
+      </div>
+      <table class="stage-table">
+        <thead>
+          <tr>
+            <th style="width:20%">Mục tiêu giai đoạn</th>
+            <th style="width:23%">Bài tập</th>
+            <th style="width:20%">Lưu ý</th>
+            <th style="width:21%">Ngày tập</th>
+            <th style="width:16%">KTV tập</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${stages.map(st => {
+            const logs = getLogsForPatientStage(pt, stages, st.id);
+            const span = Math.max(1, logs.length);
+            const metaTds = `
+              <td rowspan="${span}"><div style="font-weight:800;margin-bottom:4px">${esc(st.name)}</div><div>${fmtMultilineHtml(st.goal, '—')}</div></td>
+              <td rowspan="${span}">${fmtMultilineHtml(st.exercises, '—')}</td>
+              <td rowspan="${span}">${fmtMultilineHtml(st.caution, '—')}</td>`;
+            if (!logs.length) {
+              return `<tr>${metaTds}<td style="color:var(--g-muted)">Chưa có ngày tập</td><td>—</td></tr>`;
+            }
+            return logs.map((l, idx) => {
+              const extra = [l.content, (l.painAfter !== '' && l.painAfter !== undefined) ? `Đau: ${l.painAfter}/10` : '', l.note].filter(Boolean).join(' • ');
+              return `<tr>
+                ${idx === 0 ? metaTds : ''}
+                <td><strong>${esc(fmtShortViDate(l.date))}</strong> (${l.status === 'rest' ? 'Nghỉ' : 'Đã tập'})${extra ? `<div style="font-size:11px;color:#475569;margin-top:2px">${esc(extra)}</div>` : ''}</td>
+                <td style="font-weight:700">${esc(l.therapist || '—')}</td>
+              </tr>`;
+            }).join('');
+          }).join('')}
+        </tbody>
+      </table>
+    `;
+    document.getElementById('report-modal').classList.remove('hidden');
+    return;
+  }
+
   const dateStr = dailyDate || todayStr();
   const rows = getDailyRows();
   const filtered = filterDailyRows(rows);
@@ -3056,10 +3939,65 @@ function filterDailyRows(rows) {
     return true;
   });
 }
+function renderDailyKtvBar(therapists) {
+  return `<div class="phcn-card p-3 space-y-2.5">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="inline-flex items-center gap-1.5 text-xs font-bold shrink-0" style="color:var(--g-primary)">${ICONS.user}<span>KTV chấm nhanh:</span></span>
+      <select onchange="setDailyActiveTherapist(this.value)" class="phcn-input h-9 px-2.5 text-xs font-bold flex-1 min-w-[140px]">
+        <option value="" ${!dailyActiveTherapist ? 'selected' : ''}>— Chọn tên KTV của bạn —</option>
+        ${therapists.map(k => `<option value="${esc(k)}" ${dailyActiveTherapist === k ? 'selected' : ''}>${esc(k)}</option>`).join('')}
+        <option value="__add__">+ Thêm / Quản lý KTV...</option>
+      </select>
+      <button type="button" onclick="dailyAddingTherapist=!dailyAddingTherapist; render(); if(dailyAddingTherapist) setTimeout(function(){var el=document.getElementById('daily-new-ktv'); if(el) el.focus();},20);" class="px-3 h-9 rounded-xl text-xs font-bold shrink-0 ${dailyAddingTherapist?'phcn-btn-primary':'phcn-btn-soft'}">${dailyAddingTherapist ? 'Đóng QL KTV ▲' : '+ Thêm / Xóa KTV'}</button>
+    </div>
+    ${dailyAddingTherapist ? `<div class="p-3 rounded-xl border border-[var(--g-border)] space-y-2.5" style="background:rgba(11,19,36,0.9)">
+      <div class="flex gap-1.5 items-center">
+        <input id="daily-new-ktv" value="${esc(dailyNewTherapist)}" oninput="dailyNewTherapist=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddDailyTherapist();}" placeholder="Nhập tên KTV mới (VD: KTV An, KTV Lan...)" class="phcn-input flex-1 min-w-0 h-10 px-3 text-xs" />
+        <button type="button" onclick="confirmAddDailyTherapist()" class="px-3.5 h-10 rounded-xl phcn-btn-primary text-xs font-bold shrink-0">+ Thêm</button>
+      </div>
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-semibold" style="color:var(--g-muted)">Danh sách KTV hiện có (${therapists.length}) — chạm tên để chọn, bấm ✕ để xóa:</div>
+        ${therapists.length ? `<div class="flex flex-wrap gap-1.5">
+          ${therapists.map(k => {
+            const isAct = dailyActiveTherapist === k;
+            const safeK = esc(k).replace(/'/g, "\\'");
+            return `<span class="inline-flex items-center rounded-full border text-xs font-semibold overflow-hidden" style="background:${isAct?'rgba(16,185,129,0.22)':'rgba(15,23,42,0.85)'};border-color:${isAct?'#2dd4bf':'var(--g-border)'};color:${isAct?'#5eead4':'var(--g-text)'}">
+              <button type="button" onclick="setDailyActiveTherapist('${safeK}')" class="px-2.5 py-1.5 font-bold">${esc(k)}</button>
+              <button type="button" onclick="deleteTherapistName('${safeK}')" title="Xóa ${esc(k)}" class="px-2 py-1.5 font-extrabold border-l" style="border-color:rgba(148,163,184,0.22);color:#fb7185">✕</button>
+            </span>`;
+          }).join('')}
+        </div>` : `<div class="text-[11px]" style="color:var(--g-muted)">Chưa có tên KTV nào. Nhập tên ở ô trên rồi bấm <strong>+ Thêm</strong>.</div>`}
+      </div>
+    </div>` : ''}
+  </div>`;
+}
 function viewDaily() {
   const dateStr = dailyDate || todayStr();
   const therapists = getAllTherapists();
   const depts = getAllDepartments();
+  const isByPt = dailyViewMode === 'by_patient';
+
+  const topHeader = `<div class="flex flex-wrap items-center justify-between gap-2.5">
+    <div>
+      <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-primary)">${isByPt ? 'Bảng theo từng giai đoạn • Ngày tập & KTV' : `${esc(fmtViDate(dateStr))}${dateStr === todayStr() ? ' • Hôm nay' : ''}`}</div>
+      <h1 class="text-xl font-extrabold tracking-tight" style="color:var(--g-text)">${isByPt ? 'Lịch tập theo bệnh nhân' : 'Lịch tập theo ngày'}</h1>
+    </div>
+    <div class="flex flex-wrap gap-1.5">
+      <button type="button" onclick="openDailyReport()" class="h-9 px-3 rounded-xl phcn-btn-soft text-xs font-bold inline-flex items-center gap-1.5">${ICONS.printer}<span>In / PDF</span></button>
+      <button type="button" onclick="openSyncModal()" class="h-9 px-3 rounded-xl phcn-btn-outline text-xs font-bold inline-flex items-center gap-1.5">${ICONS.cloud}<span>${syncCfg.enabled ? 'Đã liên kết' : 'Liên kết'}</span></button>
+    </div>
+  </div>
+  <div class="stage-seg-bar">
+    <button type="button" onclick="dailyViewMode='by_patient'; render();" class="stage-seg-btn ${dailyViewMode==='by_patient'?'is-active':''}">Theo bệnh nhân</button>
+    <button type="button" onclick="dailyViewMode='list'; render();" class="stage-seg-btn ${dailyViewMode==='list'?'is-active':''}">Theo ngày</button>
+    <button type="button" onclick="dailyViewMode='by_therapist'; render();" class="stage-seg-btn ${dailyViewMode==='by_therapist'?'is-active':''}">Theo KTV</button>
+  </div>
+  ${renderDailyKtvBar(therapists)}`;
+
+  if (isByPt) {
+    return `<div class="space-y-3.5">${topHeader}${renderDailyByPatient(therapists, depts)}</div>`;
+  }
+
   const allRows = getDailyRows();
   const counts = {
     all: allRows.length,
@@ -3085,16 +4023,7 @@ function viewDaily() {
   }
 
   return `<div class="space-y-4">
-    <div class="flex flex-wrap items-center justify-between gap-2.5">
-      <div>
-        <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-primary)">${esc(fmtViDate(dateStr))}${dateStr === todayStr() ? ' • Hôm nay' : ''}</div>
-        <h1 class="text-xl font-extrabold tracking-tight" style="color:var(--g-text)">Lịch tập theo ngày</h1>
-      </div>
-      <div class="flex flex-wrap gap-1.5">
-        <button type="button" onclick="openDailyReport()" class="h-9 px-3 rounded-xl phcn-btn-soft text-xs font-bold inline-flex items-center gap-1.5">${ICONS.printer}<span>In / PDF</span></button>
-        <button type="button" onclick="openSyncModal()" class="h-9 px-3 rounded-xl phcn-btn-outline text-xs font-bold inline-flex items-center gap-1.5">${ICONS.cloud}<span>${syncCfg.enabled ? 'Đã liên kết' : 'Liên kết'}</span></button>
-      </div>
-    </div>
+    ${topHeader}
 
     <div class="phcn-card p-4 space-y-3.5">
       <div class="flex flex-wrap items-center gap-1.5">
@@ -3111,37 +4040,6 @@ function viewDaily() {
         </div>
         <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
       </div>` : ''}
-
-      <div class="p-3 rounded-xl border space-y-2.5" style="background:var(--g-bg);border-color:var(--g-border)">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold shrink-0" style="color:var(--g-primary)">${ICONS.user}<span>KTV chấm nhanh:</span></span>
-          <select onchange="setDailyActiveTherapist(this.value)" class="phcn-input h-10 px-2.5 text-xs font-bold flex-1 min-w-[150px] bg-white">
-            <option value="" ${!dailyActiveTherapist ? 'selected' : ''}>— Chọn tên KTV của bạn —</option>
-            ${therapists.map(k => `<option value="${esc(k)}" ${dailyActiveTherapist === k ? 'selected' : ''}>${esc(k)}</option>`).join('')}
-            <option value="__add__">+ Thêm / Quản lý KTV...</option>
-          </select>
-          <button type="button" onclick="dailyAddingTherapist=!dailyAddingTherapist; render(); if(dailyAddingTherapist) setTimeout(function(){var el=document.getElementById('daily-new-ktv'); if(el) el.focus();},20);" class="px-3 h-10 rounded-xl text-xs font-bold shrink-0 ${dailyAddingTherapist?'phcn-btn-primary':'phcn-btn-soft'}">${dailyAddingTherapist ? 'Đóng QL KTV ▲' : '+ Thêm / Xóa KTV'}</button>
-        </div>
-        ${dailyAddingTherapist ? `<div class="p-3 rounded-xl bg-white border border-[var(--g-border)] space-y-2.5">
-          <div class="flex gap-1.5 items-center">
-            <input id="daily-new-ktv" value="${esc(dailyNewTherapist)}" oninput="dailyNewTherapist=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddDailyTherapist();}" placeholder="Nhập tên KTV mới (VD: KTV An, KTV Lan...)" class="phcn-input flex-1 min-w-0 h-10 px-3 text-xs" />
-            <button type="button" onclick="confirmAddDailyTherapist()" class="px-3.5 h-10 rounded-xl phcn-btn-primary text-xs font-bold shrink-0">+ Thêm</button>
-          </div>
-          <div class="space-y-1.5">
-            <div class="text-[11px] font-semibold" style="color:var(--g-muted)">Danh sách KTV hiện có (${therapists.length}) — chạm tên để chọn, bấm ✕ để xóa:</div>
-            ${therapists.length ? `<div class="flex flex-wrap gap-1.5">
-              ${therapists.map(k => {
-                const isAct = dailyActiveTherapist === k;
-                const safeK = esc(k).replace(/'/g, "\\'");
-                return `<span class="inline-flex items-center rounded-full border text-xs font-semibold overflow-hidden" style="background:${isAct?'rgba(16,185,129,0.22)':'rgba(15,23,42,0.85)'};border-color:${isAct?'#2dd4bf':'var(--g-border)'};color:${isAct?'#5eead4':'var(--g-text)'}">
-                  <button type="button" onclick="setDailyActiveTherapist('${safeK}')" class="px-2.5 py-1.5 font-bold">${esc(k)}</button>
-                  <button type="button" onclick="deleteTherapistName('${safeK}')" title="Xóa ${esc(k)}" class="px-2 py-1.5 font-extrabold border-l" style="border-color:rgba(148,163,184,0.22);color:#fb7185">✕</button>
-                </span>`;
-              }).join('')}
-            </div>` : `<div class="text-[11px]" style="color:var(--g-muted)">Chưa có tên KTV nào. Nhập tên ở ô trên rồi bấm <strong>+ Thêm</strong>.</div>`}
-          </div>
-        </div>` : ''}
-      </div>
 
       <div class="grid grid-cols-4 gap-2">
         ${[
@@ -3160,7 +4058,7 @@ function viewDaily() {
 
       <div class="space-y-2">
         ${(() => {
-          const activeFilterCnt = (dailyTherapistFilter !== 'all' ? 1 : 0) + (dailyDeptFilter !== 'all' ? 1 : 0) + (dailyViewMode === 'by_therapist' ? 1 : 0) + (dailyShowDischarged ? 1 : 0);
+          const activeFilterCnt = (dailyTherapistFilter !== 'all' ? 1 : 0) + (dailyDeptFilter !== 'all' ? 1 : 0) + (dailyShowDischarged ? 1 : 0);
           return `
         <div class="flex items-center gap-2">
           <div class="relative flex-1 min-w-0">
@@ -3171,32 +4069,28 @@ function viewDaily() {
           <button type="button" onclick="dailyShowFilters=!dailyShowFilters; render();" class="px-3 tap rounded-xl text-xs font-bold shrink-0 inline-flex items-center gap-1.5 ${(dailyShowFilters || activeFilterCnt)?'phcn-btn-soft':'phcn-btn-outline'}">${ICONS.sliders}<span>Lọc${activeFilterCnt?` (${activeFilterCnt})`:''}</span></button>
         </div>
         ${dailyShowFilters ? `<div class="p-3 rounded-xl border space-y-2.5 text-xs" style="background:var(--g-bg);border-color:var(--g-border)">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <select onchange="dailyTherapistFilter=this.value; render();" class="phcn-input h-10 px-2.5 font-semibold bg-white">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select onchange="dailyTherapistFilter=this.value; render();" class="phcn-input h-10 px-2.5 font-semibold">
               <option value="all" ${dailyTherapistFilter==='all'?'selected':''}>Tất cả KTV / Người tập</option>
               <option value="__none__" ${dailyTherapistFilter==='__none__'?'selected':''}>Chưa phân công KTV</option>
               ${therapists.map(k => `<option value="${esc(k)}" ${dailyTherapistFilter===k?'selected':''}>KTV: ${esc(k)}</option>`).join('')}
             </select>
-            <select onchange="dailyDeptFilter=this.value; render();" class="phcn-input h-10 px-2.5 font-semibold bg-white">
+            <select onchange="dailyDeptFilter=this.value; render();" class="phcn-input h-10 px-2.5 font-semibold">
               <option value="all" ${dailyDeptFilter==='all'?'selected':''}>Tất cả khoa</option>
               ${depts.map(d => `<option value="${esc(d)}" ${dailyDeptFilter===d?'selected':''}>Khoa ${esc(d)}</option>`).join('')}
             </select>
-            <div class="flex gap-1.5">
-              <button type="button" onclick="dailyViewMode='list'; render();" class="flex-1 h-10 rounded-xl text-xs font-bold ${dailyViewMode==='list'?'phcn-chip-active':'phcn-chip'}">Danh sách</button>
-              <button type="button" onclick="dailyViewMode='by_therapist'; render();" class="flex-1 h-10 rounded-xl text-xs font-bold ${dailyViewMode==='by_therapist'?'phcn-chip-active':'phcn-chip'}">Theo KTV</button>
-            </div>
           </div>
           <div class="flex items-center justify-between text-[11px]" style="color:var(--g-muted)">
             <label class="flex items-center gap-1.5 cursor-pointer font-semibold">
               <input type="checkbox" ${dailyShowDischarged ? 'checked' : ''} onchange="dailyShowDischarged=this.checked; render();" />
               Hiện cả BN đã ra viện
             </label>
-            ${activeFilterCnt ? `<button type="button" onclick="dailyTherapistFilter='all'; dailyDeptFilter='all'; dailyViewMode='list'; dailyShowDischarged=false; render();" class="font-bold underline" style="color:var(--g-primary)">Đặt lại bộ lọc</button>` : ''}
+            ${activeFilterCnt ? `<button type="button" onclick="dailyTherapistFilter='all'; dailyDeptFilter='all'; dailyShowDischarged=false; render();" class="font-bold underline" style="color:var(--g-primary)">Đặt lại bộ lọc</button>` : ''}
           </div>
         </div>` : ''}
         <div class="flex items-center justify-between text-[11px]" style="color:var(--g-muted)">
           <span>Hiển thị <strong style="color:var(--g-text)">${sorted.length}</strong> / ${allRows.length} bệnh nhân</span>
-          <button type="button" onclick="dailyViewMode = dailyViewMode==='by_therapist' ? 'list' : 'by_therapist'; render();" class="font-bold hover:underline" style="color:var(--g-primary)">${dailyViewMode==='by_therapist'?'Xem dạng danh sách':'Xem nhóm theo KTV'}</button>
+          <button type="button" onclick="dailyViewMode='by_patient'; render();" class="font-bold hover:underline" style="color:var(--g-primary)">Xem bảng theo từng bệnh nhân →</button>
         </div>`;
         })()}
       </div>
@@ -3214,7 +4108,7 @@ function viewDaily() {
       ${ktvGroups.map(g => `<section class="space-y-2.5">
         <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border" style="background:var(--g-soft);border-color:var(--g-border-strong)">
           <span class="inline-flex items-center gap-2 font-extrabold text-xs sm:text-sm" style="color:var(--g-primary)">${ICONS.user}<span>${esc(g.name)}</span></span>
-          <span class="mono text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white border border-[var(--g-border)]" style="color:var(--g-primary)">${g.done}/${g.items.length} đã tập</span>
+          <span class="mono text-xs font-extrabold px-2.5 py-0.5 rounded-full border border-[var(--g-border)]" style="background:rgba(15,23,42,0.85);color:var(--g-primary)">${g.done}/${g.items.length} đã tập</span>
         </div>
         <div class="space-y-2.5">${g.items.map(r => renderDailyCard(r, therapists)).join('')}</div>
       </section>`).join('')}
@@ -3547,6 +4441,7 @@ function viewPatients() {
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="openPatientDailySchedule('${p.id}')" class="h-8 px-3 rounded-xl phcn-btn-soft text-xs font-bold">Bảng lịch tập</button>
               <button type="button" onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='logs'; logDraft=null; go('conditions','${cond.id}');" class="h-8 px-3 rounded-xl phcn-btn-outline text-xs font-semibold">Nhật ký (${logCnt})</button>
               <button type="button" onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='exams'; go('conditions','${cond.id}');" class="h-8 px-3 rounded-xl phcn-btn-outline text-xs font-semibold">Nghiệm pháp</button>
               <button type="button" onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='exercises'; go('conditions','${cond.id}');" class="h-8 px-3 rounded-xl phcn-btn-outline text-xs font-semibold">Bài tập</button>

@@ -3253,6 +3253,7 @@ function buildDefaultStagesForPatient(pt) {
   const firstStageLbl = cond.exercises?.[0]?.stage;
   const cautionParts = [
     (g.plan || '').trim(),
+    pt.comorbidities ? `Bệnh nền: ${pt.comorbidities}` : '',
     fxParts.length ? `Gãy xương: ${fxParts.join(' · ')}` : '',
     pt.note ? `Ghi chú BN: ${pt.note}` : '',
   ].filter(Boolean);
@@ -4401,7 +4402,6 @@ function onCondTextInput(val) {
   const matched = matchConditionFromText(val, pfDraft.conditionId);
   pfDraft.conditionId = matched;
   pfDraft.groupId = getGroupIdOfCondition(matched);
-  if (matched === 'fracture') pfDraft.showFx = true;
   const box = document.getElementById('pf-cond-sug-box');
   if (box) box.innerHTML = renderCondTextSuggestions();
 }
@@ -4415,10 +4415,24 @@ function pickCondSuggestion(cid) {
   else if (!norm(cur).includes(norm(c.short)) && !norm(cur).includes(norm(c.name))) pfDraft.conditionText = cur + ' + ' + c.short;
   else pfDraft.conditionText = c.name;
   pfDraft.showCondSug = false;
-  if (cid === 'fracture') pfDraft.showFx = true;
   pfDraft.dxSugCondId = cid;
   render();
 }
+
+const COMORB_SUGGESTIONS = [
+  'Tăng huyết áp',
+  'Đái tháo đường type 2',
+  'Loãng xương',
+  'Rối loạn mỡ máu',
+  'Suy tim / Bệnh mạch vành',
+  'Hen phế quản / COPD',
+  'Thoái hóa khớp',
+  'Suy thận mạn',
+  'Viêm khớp dạng thấp',
+  'Tai biến mạch máu não cũ',
+  'Gút (Gout)',
+  'Béo phì',
+];
 
 function viewPatients() {
   const depts = getAllDepartments();
@@ -4430,7 +4444,7 @@ function viewPatients() {
     if (ptDeptFilter!=='all' && (p.department || '')!==ptDeptFilter) return false;
     if (qPt) {
       const cond = getCondition(p.conditionId);
-      const hay = norm(`${p.name} ${p.address||''} ${p.department||''} ${p.assignedTherapist||''} ${p.conditionText||''} ${p.dx||''} ${cond.name} ${cond.short}`);
+      const hay = norm(`${p.name} ${p.address||''} ${p.department||''} ${p.assignedTherapist||''} ${p.conditionText||''} ${p.dx||''} ${p.comorbidities||''} ${cond.name} ${cond.short}`);
       if (!hay.includes(qPt)) return false;
     }
     return true;
@@ -4438,7 +4452,7 @@ function viewPatients() {
   const editPt = editingPtId ? state.patients.find(p => p.id===editingPtId) : null;
   if (!pfDraft) {
     const cid = editPt?.conditionId || 'knee';
-    const hasExtra = Boolean(editPt?.address || editPt?.dx || (editPt?.fracture && Object.values(editPt.fracture).some(Boolean)) || cid === 'fracture');
+    const hasExtra = Boolean(editPt?.address || editPt?.dx || editPt?.comorbidities);
     pfDraft = {
       name: editPt?.name || '',
       age: editPt?.age ?? '',
@@ -4456,25 +4470,17 @@ function viewPatients() {
       showCondSug: false,
       status: editPt?.status || 'new',
       dx: editPt?.dx || '',
+      comorbidities: editPt?.comorbidities || '',
       showDxSug: false,
+      showComorbSug: false,
       dxSugCondId: cid,
       retestDate: editPt?.retestDate || '',
       showMore: hasExtra,
-      showFx: Boolean(editPt?.fracture && Object.values(editPt.fracture).some(Boolean)) || cid === 'fracture',
-      fxSugKey: '',
-      fx: {
-        site: editPt?.fracture?.site || '',
-        type: editPt?.fracture?.type || '',
-        callus: editPt?.fracture?.callus || '',
-        time: editPt?.fracture?.time || '',
-        fixation: editPt?.fracture?.fixation || '',
-      },
     };
   }
   const dxSugCid = pfDraft.dxSugCondId || pfDraft.conditionId || 'knee';
   const dxChips = DX_SUGGESTIONS[dxSugCid] || [];
-  const showFxBox = pfDraft.conditionId === 'fracture' || pfDraft.showFx;
-  const showMoreBox = pfDraft.showMore || showFxBox;
+  const showMoreBox = Boolean(pfDraft.showMore);
   const hasAnyDept = state.patients.some(p => (p.department || '').trim());
   const formOpen = Boolean(editPt) || showPtForm || state.patients.length === 0;
   const therapists = getAllTherapists();
@@ -4556,7 +4562,7 @@ function viewPatients() {
       </div>
 
       <button type="button" onclick="pfDraft.showMore=!pfDraft.showMore; render();" class="w-full h-9 px-3 rounded-xl phcn-btn-outline text-[11px] font-semibold flex items-center justify-between" style="color:var(--g-muted)">
-        <span>${showMoreBox ? 'Thu gọn chi tiết ▲' : '+ Địa chỉ · Chẩn đoán · Gãy xương ▾'}</span>
+        <span>${showMoreBox ? 'Thu gọn chi tiết ▲' : '+ Địa chỉ · Chẩn đoán bệnh chính · Bệnh nền ▾'}</span>
         <span>Tùy chọn</span>
       </button>
 
@@ -4573,7 +4579,7 @@ function viewPatients() {
         </div>
         <div class="col-span-12 space-y-1.5">
           <div class="flex gap-1.5">
-            <input id="pf-dx" value="${esc(pfDraft.dx)}" oninput="pfDraft.dx=this.value" placeholder="Chẩn đoán chi tiết..." class="phcn-input flex-1 min-w-0 h-9 px-2.5 text-xs" />
+            <input id="pf-dx" value="${esc(pfDraft.dx)}" oninput="pfDraft.dx=this.value" placeholder="Chẩn đoán bệnh chính..." class="phcn-input flex-1 min-w-0 h-9 px-2.5 text-xs" />
             <button type="button" onclick="pfDraft.showDxSug=!pfDraft.showDxSug; if(pfDraft.showDxSug && !pfDraft.dxSugCondId) pfDraft.dxSugCondId=pfDraft.conditionId; render();" class="px-2.5 h-9 rounded-xl phcn-btn-soft text-[11px] font-bold shrink-0">Gợi ý ${pfDraft.showDxSug?'▲':'▾'}</button>
           </div>
           ${pfDraft.showDxSug ? `<div class="p-2.5 rounded-xl border space-y-1.5" style="background:var(--g-bg);border-color:var(--g-border)">
@@ -4585,25 +4591,15 @@ function viewPatients() {
             </div>
           </div>` : ''}
         </div>
-
-        ${!showFxBox ? `<div class="col-span-12">
-          <button type="button" onclick="pfDraft.showFx=true; render();" class="px-2.5 h-8 rounded-lg phcn-btn-outline text-[11px] font-semibold">+ Thêm gãy xương</button>
-        </div>` : `<div class="col-span-12 p-3 rounded-xl space-y-2 border" style="background:var(--g-soft);border-color:var(--g-border-strong);">
-          <div class="flex items-center justify-between">
-            <strong class="text-[11px]" style="color:var(--g-primary)">Thông tin gãy xương</strong>
-            ${pfDraft.conditionId!=='fracture' ? `<button type="button" onclick="pfDraft.showFx=false; render();" class="text-[11px] underline" style="color:var(--g-muted)">Ẩn</button>` : ''}
+        <div class="col-span-12 space-y-1.5">
+          <div class="flex gap-1.5">
+            <input id="pf-comorb" value="${esc(pfDraft.comorbidities||'')}" oninput="pfDraft.comorbidities=this.value" placeholder="Trên nền bệnh gì / Bệnh kèm theo..." class="phcn-input flex-1 min-w-0 h-9 px-2.5 text-xs" />
+            <button type="button" onclick="pfDraft.showComorbSug=!pfDraft.showComorbSug; render();" class="px-2.5 h-9 rounded-xl phcn-btn-soft text-[11px] font-bold shrink-0">Gợi ý ${pfDraft.showComorbSug?'▲':'▾'}</button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-            ${[['site','Vị trí gãy'],['type','Kiểu gãy'],['callus','Mức độ can'],['time','Thời gian'],['fixation','Kết hợp xương']].map(([k, lbl]) => `
-              <div class="${k==='fixation'?'sm:col-span-2':''} space-y-1">
-                <input value="${esc(pfDraft.fx[k]||'')}" onfocus="pfDraft.fxSugKey='${k}'; render();" oninput="pfDraft.fx.${k}=this.value" placeholder="${lbl}..." class="phcn-input w-full h-9 px-2.5 text-xs" />
-                ${pfDraft.fxSugKey === k ? `<div class="flex flex-wrap gap-1">
-                  ${(FRACTURE_SUGGESTIONS[k]||[]).slice(0, 10).map(s => `<button type="button" onmousedown="event.preventDefault(); appendFx('${k}','${esc(s).replace(/'/g,"\\'")}');" onclick="appendFx('${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-[10px] phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
-                </div>` : ''}
-              </div>
-            `).join('')}
-          </div>
-        </div>`}
+          ${pfDraft.showComorbSug ? `<div class="p-2.5 rounded-xl border flex flex-wrap gap-1" style="background:var(--g-bg);border-color:var(--g-border)">
+            ${COMORB_SUGGESTIONS.map(s => `<button type="button" onclick="appendComorbSuggestion('${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-[11px] phcn-btn-outline font-semibold">+ ${esc(s)}</button>`).join('')}
+          </div>` : ''}
+        </div>
       </div>` : ''}
 
       <button onclick="savePatient()" class="w-full h-11 rounded-xl phcn-btn-primary text-sm font-extrabold">${editPt ? 'Lưu cập nhật' : 'Lưu bệnh nhân'}</button>
@@ -4694,7 +4690,8 @@ function viewPatients() {
           ${expanded ? `<div class="pt-3 border-t border-[var(--g-border)] space-y-3 text-xs">
             <div class="space-y-1" style="color:var(--g-text-2)">
               ${grp?.name ? `<div><span style="color:var(--g-muted)">Nhóm bệnh:</span> <strong class="text-white">${esc(grp.name)}</strong></div>` : ''}
-              ${p.dx ? `<div><span style="color:var(--g-muted)">Chẩn đoán:</span> ${esc(p.dx)}</div>` : ''}
+              ${p.dx ? `<div><span style="color:var(--g-muted)">Chẩn đoán bệnh chính:</span> <strong class="text-white">${esc(p.dx)}</strong></div>` : ''}
+              ${p.comorbidities ? `<div><span style="color:var(--g-muted)">Trên nền / Bệnh kèm theo:</span> <span style="color:#fde68a">${esc(p.comorbidities)}</span></div>` : ''}
               ${p.address ? `<div class="inline-flex items-center gap-1">${ICONS.mapPin}<span>${esc(p.address)}</span></div>` : ''}
               ${fxParts.length ? `<div class="mt-1 px-2.5 py-1.5 rounded-xl" style="background:var(--g-soft)"><strong>Gãy xương:</strong> ${esc(fxParts.join(' · '))}</div>` : ''}
               ${p.retestDate && eff !== 'discharged' ? `<div class="font-semibold" style="color:${eff==='due'?'#fbbf24':'var(--g-muted)'}">Hẹn test lại: <span class="mono">${esc(p.retestDate)}</span>${dLeft!==null?(dLeft>0?` (còn ${dLeft} ngày)`:dLeft===0?' (hôm nay)':` (quá ${Math.abs(dLeft)} ngày)`):''}</div>` : ''}
@@ -4726,6 +4723,54 @@ function viewPatients() {
   </div>`;
 }
 
+let condFxOpen = false;
+let condFxSugKey = '';
+function updatePtFracture(pid, field, val) {
+  const now = Date.now();
+  state.patients = state.patients.map(p => {
+    if (p.id !== pid) return p;
+    const nextFx = { ...(p.fracture || {}), [field]: val };
+    const hasAny = Object.values(nextFx).some(v => String(v || '').trim());
+    return { ...p, fracture: hasAny ? nextFx : undefined, updatedAt: now };
+  });
+  saveState();
+}
+function appendPtFracture(pid, field, text) {
+  const pt = state.patients.find(p => p.id === pid);
+  if (!pt) return;
+  const cur = (pt.fracture?.[field] || '').trim();
+  const next = !cur ? text : (!cur.includes(text) ? cur + ', ' + text : cur);
+  updatePtFracture(pid, field, next);
+  render();
+}
+function renderFractureAssessmentBox(pt, c) {
+  if (!pt) return '';
+  const hasFx = Boolean(pt.fracture && Object.values(pt.fracture).some(v => String(v || '').trim()));
+  const isFractureCond = c.id === 'fracture' || pt.conditionId === 'fracture';
+  const isTraumaGroup = getGroupIdOfCondition(c.id) === 'trauma_msk';
+  if (!isFractureCond && !hasFx && !condFxOpen) {
+    if (!isTraumaGroup) return '';
+    return `<div class="flex justify-end"><button type="button" onclick="condFxOpen=true; render();" class="px-3 h-8 rounded-xl phcn-btn-outline text-[11px] font-semibold">+ Đánh giá gãy xương kèm theo</button></div>`;
+  }
+  const fx = pt.fracture || {};
+  return `<div class="phcn-card p-3.5 sm:p-4 space-y-2.5 text-xs" style="border-color:rgba(45,212,191,0.42)">
+    <div class="flex items-center justify-between gap-2">
+      <strong class="text-xs sm:text-sm" style="color:#5eead4">Đánh giá Gãy xương / Kết hợp xương</strong>
+      ${!isFractureCond ? `<button type="button" onclick="condFxOpen=false; condFxSugKey=''; render();" class="text-[11px] font-semibold px-2 py-0.5 rounded-lg phcn-btn-outline">Thu gọn</button>` : ''}
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      ${[['site','Vị trí gãy'],['type','Kiểu gãy'],['callus','Mức độ can xương'],['time','Thời gian từ khi gãy / mổ'],['fixation','Kiểu kết hợp xương / cố định']].map(([k, lbl]) => `
+        <div class="${k==='fixation'?'sm:col-span-2':''} space-y-1">
+          <input value="${esc(fx[k]||'')}" onfocus="condFxSugKey='${k}'; render();" oninput="updatePtFracture('${pt.id}','${k}',this.value)" placeholder="${lbl}..." class="phcn-input w-full h-9 px-2.5 text-xs" />
+          ${condFxSugKey === k ? `<div class="flex flex-wrap gap-1">
+            ${(FRACTURE_SUGGESTIONS[k]||[]).slice(0, 10).map(s => `<button type="button" onmousedown="event.preventDefault(); appendPtFracture('${pt.id}','${k}','${esc(s).replace(/'/g,"\\'")}');" onclick="appendPtFracture('${pt.id}','${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-[10px] phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+          </div>` : ''}
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
 function viewConditions() {
   const c = getCondition(condId);
   const pt = state.patients.find(p => p.id === selectedPtId) || null;
@@ -4747,6 +4792,8 @@ function viewConditions() {
         <div class="min-w-0 flex-1">
           <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-primary)">${pt ? `${esc(pt.name)}${pt.department ? ' · Khoa ' + esc(pt.department) : ''}` : 'Hồ sơ bệnh lý PHCN'}</div>
           <h1 class="font-extrabold text-base sm:text-lg leading-snug truncate" style="color:var(--g-text)">${esc(pt?.conditionText || c.name)}</h1>
+          ${pt?.dx ? `<div class="text-xs mt-0.5 truncate" style="color:var(--g-text-2)"><strong>Chẩn đoán chính:</strong> ${esc(pt.dx)}</div>` : ''}
+          ${pt?.comorbidities ? `<div class="text-[11px] mt-0.5 truncate" style="color:#fde68a"><strong>Trên nền:</strong> ${esc(pt.comorbidities)}</div>` : ''}
           ${pt?.address ? `<div class="inline-flex items-center gap-1 text-[11px] mt-0.5" style="color:var(--g-muted)">${ICONS.mapPin}<span>${esc(pt.address)}</span></div>` : ''}
         </div>
         ${pt ? `<button onclick="selectedPtId=''; render();" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg phcn-btn-outline shrink-0">Bỏ gắn</button>` : ''}
@@ -4765,6 +4812,8 @@ function viewConditions() {
         </div>
       </div>
     </div>
+
+    ${(condTab === 'icf' || condTab === 'tests') ? renderFractureAssessmentBox(pt, c) : ''}
 
     ${condTab==='tests' ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${tests.map(renderTestCard).join('')}</div>` : ''}
 
@@ -5352,7 +5401,6 @@ function onFormGroupChange(gid) {
     pfDraft.conditionId = g.condIds[0];
     pfDraft.dxSugCondId = g.condIds[0];
     pfDraft.showCondSug = true;
-    if (g.condIds[0] === 'fracture') pfDraft.showFx = true;
   }
   render();
 }
@@ -5361,6 +5409,13 @@ function appendDxSuggestion(text) {
   const cur = (pfDraft.dx || '').trim();
   if (!cur) pfDraft.dx = text;
   else if (!cur.includes(text)) pfDraft.dx = cur + ', ' + text;
+  render();
+}
+function appendComorbSuggestion(text) {
+  if (!pfDraft) return;
+  const cur = (pfDraft.comorbidities || '').trim();
+  if (!cur) pfDraft.comorbidities = text;
+  else if (!cur.includes(text)) pfDraft.comorbidities = cur + ', ' + text;
   render();
 }
 function appendNoteSuggestion(text) {
@@ -5577,18 +5632,14 @@ function savePatient() {
   if (!name) return toast('Vui lòng nhập Họ tên.');
   const deptSel = pfDraft?.department ?? document.getElementById('pf-dept')?.value ?? '';
   const department = deptSel === '__add__' ? '' : deptSel.trim();
-  const assignedTherapist = (pfDraft?.assignedTherapist ?? document.getElementById('pf-therapist')?.value ?? '').trim();
+  const ktvSel = pfDraft?.assignedTherapist ?? document.getElementById('pf-therapist')?.value ?? '';
+  const assignedTherapist = ktvSel === '__add__' ? '' : ktvSel.trim();
   if (assignedTherapist) addTherapistName(assignedTherapist);
   const address = (pfDraft?.address ?? document.getElementById('pf-address')?.value ?? '').trim();
   const conditionText = (pfDraft?.conditionText ?? document.getElementById('pf-cond-text')?.value ?? '').trim();
   const conditionId = conditionText ? matchConditionFromText(conditionText, pfDraft?.conditionId || 'knee') : (pfDraft?.conditionId || 'knee');
-  const fx = pfDraft?.fx && Object.values(pfDraft.fx).some(v => String(v||'').trim()) ? {
-    site: (pfDraft.fx.site||'').trim(),
-    type: (pfDraft.fx.type||'').trim(),
-    callus: (pfDraft.fx.callus||'').trim(),
-    time: (pfDraft.fx.time||'').trim(),
-    fixation: (pfDraft.fx.fixation||'').trim(),
-  } : undefined;
+  const existingPt = editingPtId ? state.patients.find(p => p.id === editingPtId) : null;
+  const comorbidities = (pfDraft?.comorbidities ?? document.getElementById('pf-comorb')?.value ?? '').trim();
   const now = Date.now();
   const obj = {
     id: editingPtId || ('pt_'+now),
@@ -5602,8 +5653,9 @@ function savePatient() {
     conditionText: conditionText || undefined,
     status: pfDraft?.status ?? document.getElementById('pf-status')?.value ?? 'new',
     dx: (pfDraft?.dx ?? document.getElementById('pf-dx')?.value ?? '').trim(),
+    comorbidities: comorbidities || undefined,
     retestDate: (pfDraft?.retestDate ?? document.getElementById('pf-retest')?.value) || '',
-    fracture: fx,
+    fracture: existingPt?.fracture,
     updatedAt: now,
   };
   if (editingPtId) { state.patients = state.patients.map(p => p.id===editingPtId ? obj : p); editingPtId=null; toast('Đã cập nhật!'); }
@@ -5747,7 +5799,8 @@ function openPreviewReport(recObj) {
       ${pt?.department ? `<div class="col-span-2"><strong>Khoa:</strong> ${esc(pt.department)}</div>` : ''}
       ${pt?.assignedTherapist ? `<div class="col-span-2"><strong>KTV phụ trách:</strong> ${esc(pt.assignedTherapist)}</div>` : ''}
       <div class="col-span-2"><strong>Bệnh lý:</strong> ${esc(pt?.conditionText||getCondition(pt?.conditionId).name||'—')}</div>
-      ${pt?.dx ? `<div class="col-span-2"><strong>Chẩn đoán:</strong> ${esc(pt.dx)}</div>` : ''}
+      ${pt?.dx ? `<div class="col-span-2"><strong>Chẩn đoán bệnh chính:</strong> ${esc(pt.dx)}</div>` : ''}
+      ${pt?.comorbidities ? `<div class="col-span-2"><strong>Trên nền / Bệnh kèm theo:</strong> ${esc(pt.comorbidities)}</div>` : ''}
       ${fxSummary ? `<div class="col-span-2"><strong>Gãy xương / KHX:</strong> ${esc(fxSummary)}</div>` : ''}
     </div>
     <div class="p-3.5 rounded-xl flex flex-wrap justify-between gap-2 items-center" style="background:var(--g-soft);border:1px solid var(--g-primary)">

@@ -15,16 +15,21 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --g-bg: #f2f9f4;
+      --g-bg: #f4f8f5;
       --g-card: #ffffff;
-      --g-soft: #e6f6ec;
-      --g-border: #c6e4d0;
-      --g-border-strong: #9fd0b1;
+      --g-soft: #ecf7f0;
+      --g-soft-2: #dff2e6;
+      --g-border: #dcebe1;
+      --g-border-strong: #b4d8c0;
       --g-primary: #15803d;
-      --g-primary-hover: #116832;
-      --g-text: #102a1d;
-      --g-text-2: #355446;
-      --g-muted: #587567;
+      --g-primary-hover: #166534;
+      --g-emerald: #10b981;
+      --g-text: #0f2419;
+      --g-text-2: #355042;
+      --g-muted: #607a6c;
+      --shadow-card: 0 1px 2px rgba(15, 36, 25, 0.04), 0 6px 20px rgba(15, 36, 25, 0.045);
+      --shadow-sm: 0 1px 3px rgba(15, 36, 25, 0.06);
+      --shadow-float: 0 12px 32px rgba(15, 36, 25, 0.14);
     }
     * { box-sizing: border-box; }
     html, body {
@@ -34,40 +39,139 @@
       background: var(--g-bg) !important;
       color: var(--g-text) !important;
       -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      line-height: 1.5;
     }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    h1, h2, h3 { letter-spacing: -0.02em; }
+    .mono { font-family: "Be Vietnam Pro", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
     .tap { min-height: 44px; }
     .tab-strip { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .tab-strip::-webkit-scrollbar { display: none; }
+    .glass-bar {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
     .phcn-card {
       background: var(--g-card);
       border: 1px solid var(--g-border);
-      border-radius: 14px;
-      box-shadow: 0 1px 3px rgba(16, 42, 29, 0.05);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
     }
-    .phcn-btn-primary { background: var(--g-primary); color: #ffffff; border: 1px solid var(--g-primary); }
-    .phcn-btn-primary:hover { background: var(--g-primary-hover); }
-    .phcn-btn-soft { background: var(--g-soft); color: var(--g-primary); border: 1px solid var(--g-border); }
-    .phcn-btn-outline { background: #ffffff; color: var(--g-text); border: 1px solid var(--g-border); }
-    .phcn-input { background: #ffffff; color: var(--g-text); border: 1px solid var(--g-border-strong); border-radius: 10px; outline: none; max-width: 100%; }
+    .phcn-btn-primary {
+      background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+      color: #ffffff;
+      border: 1px solid #15803d;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.22);
+      transition: opacity 140ms ease, filter 140ms ease, box-shadow 140ms ease;
+    }
+    .phcn-btn-primary:hover { filter: brightness(0.95); }
+    .phcn-btn-primary:active { opacity: 0.88; }
+    .phcn-btn-soft {
+      background: var(--g-soft);
+      color: var(--g-primary);
+      border: 1px solid var(--g-border);
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .phcn-btn-soft:hover { background: var(--g-soft-2); }
+    .phcn-btn-outline {
+      background: #ffffff;
+      color: var(--g-text);
+      border: 1px solid var(--g-border);
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .phcn-btn-outline:hover { background: #f8fbf9; border-color: var(--g-border-strong); }
+    .phcn-input {
+      background: #ffffff;
+      color: var(--g-text);
+      border: 1px solid var(--g-border-strong);
+      border-radius: 12px;
+      outline: none;
+      max-width: 100%;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
     input[type="date"].phcn-input { min-width: 0; width: 100%; -webkit-appearance: none; appearance: none; display: block; }
-    .phcn-input:focus { border-color: var(--g-primary); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
-    .phcn-chip { background: #ffffff; color: var(--g-text-2); border: 1px solid var(--g-border); }
-    .phcn-chip-active { background: var(--g-primary); color: #ffffff; border: 1px solid var(--g-primary); }
-    .st-new { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-    .st-tested { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
-    .st-due { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
-    .st-discharged { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
+    .phcn-input:focus { border-color: var(--g-primary); box-shadow: 0 0 0 3.5px rgba(21, 128, 61, 0.14); }
+    .phcn-chip {
+      background: #ffffff;
+      color: var(--g-text-2);
+      border: 1px solid var(--g-border);
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .phcn-chip:hover { border-color: var(--g-border-strong); }
+    .phcn-chip-active {
+      background: var(--g-primary);
+      color: #ffffff;
+      border: 1px solid var(--g-primary);
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.2);
+    }
+    .st-new { background: #eff8ff; color: #0369a1; border: 1px solid #bae6fd; }
+    .st-tested { background: #ecfdf3; color: #15803d; border: 1px solid #a7f3d0; }
+    .st-due { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .st-discharged { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .opt-card {
+      background: #ffffff;
+      color: var(--g-text);
+      border: 1.5px solid var(--g-border);
+      border-radius: 14px;
+      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .opt-card:hover { border-color: var(--g-border-strong); background: #fafdfb; }
+    .opt-card-sel {
+      background: var(--g-soft);
+      color: var(--g-text);
+      border: 1.5px solid var(--g-primary);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.1);
+    }
+    .pt-avatar {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px;
+      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+      color: #15803d;
+      border: 1px solid #a7f3d0;
+      flex-shrink: 0;
+    }
+    .icon-badge {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .prog-track {
+      width: 100%; height: 8px;
+      border-radius: 9999px;
+      background: #e2efe7;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #15803d 0%, #10b981 100%);
+      transition: width 260ms ease;
+    }
     html.text-lg-mode { font-size: 18px; }
     .bottom-nav {
       position: fixed;
       left: 0; right: 0; bottom: 0;
       z-index: 35;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--g-border);
-      box-shadow: 0 -2px 10px rgba(16, 42, 29, 0.08);
+      box-shadow: 0 -4px 20px rgba(15, 36, 25, 0.06);
       padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .bnav-tab { position: relative; transition: color 140ms ease, background-color 140ms ease; }
+    .bnav-tab.is-active::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 24px; height: 3px;
+      border-radius: 9999px;
+      background: var(--g-primary);
     }
     @media print {
       .no-print { display: none !important; }
@@ -77,43 +181,80 @@
   </style>
 </head>
 <body class="antialiased">
-  <div id="app" class="min-h-full max-w-5xl mx-auto px-3 sm:px-5 pb-24 sm:pb-16">
-    <header class="no-print sticky top-0 z-30 -mx-3 sm:-mx-5 px-3 sm:px-5 py-2.5 bg-white border-b border-[var(--g-border)] flex items-center justify-between gap-2 shadow-sm">
-      <button onclick="go('home')" class="flex items-center gap-2 text-left min-w-0">
-        <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:var(--g-primary);color:#fff;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
+  <div id="app" class="min-h-full max-w-5xl mx-auto px-3 sm:px-6 pb-24 sm:pb-16">
+    <header class="no-print glass-bar sticky top-0 z-30 -mx-3 sm:-mx-6 px-3 sm:px-6 py-2.5 border-b border-[var(--g-border)] flex items-center justify-between gap-2">
+      <button onclick="go('home')" class="flex items-center gap-2.5 text-left min-w-0 group">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm" style="background:linear-gradient(135deg,#15803d 0%,#10b981 100%);color:#fff;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
         </span>
         <span class="min-w-0 leading-tight">
-          <span class="block font-extrabold text-sm tracking-tight truncate" style="color:var(--g-text)">TEST PHCN</span>
-          <span class="block text-[11px] truncate" style="color:var(--g-muted)">Lượng giá • Tập hằng ngày</span>
+          <span class="block font-extrabold text-sm sm:text-base tracking-tight truncate" style="color:var(--g-text)">TEST PHCN</span>
+          <span class="block text-[11px] font-medium truncate" style="color:var(--g-muted)">Lượng giá &amp; Theo dõi PHCN</span>
         </span>
       </button>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="font-pill" onclick="toggleLargeText()" title="Bật/tắt chữ lớn dễ đọc" class="text-xs px-2.5 py-1.5 rounded-full font-extrabold shrink-0 phcn-btn-outline shadow-sm active:scale-95 transition">A+</button>
-        <button onclick="openHelpModal()" title="Hướng dẫn sử dụng nhanh" class="text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 phcn-btn-outline shadow-sm active:scale-95 transition">❓</button>
-        <button id="sync-pill" onclick="openSyncModal()" class="text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 phcn-btn-soft shadow-sm active:scale-95 transition">☁️ Đồng bộ</button>
-        <button id="due-pill" onclick="openDueModal()" class="hidden text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 st-due shadow-sm active:scale-95 transition"></button>
+        <button id="font-pill" onclick="toggleLargeText()" title="Bật/tắt chữ lớn dễ đọc" aria-label="Cỡ chữ lớn" class="h-9 px-2.5 rounded-full text-xs font-extrabold shrink-0 phcn-btn-outline flex items-center justify-center">A+</button>
+        <button onclick="openHelpModal()" title="Hướng dẫn sử dụng nhanh" aria-label="Hướng dẫn nhanh" class="h-9 w-9 rounded-full shrink-0 phcn-btn-outline flex items-center justify-center" style="color:var(--g-text-2)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+        <button id="sync-pill" onclick="openSyncModal()" class="h-9 px-3 rounded-full text-xs font-bold shrink-0 phcn-btn-soft flex items-center gap-1.5">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span>Đồng bộ</span>
+        </button>
+        <button id="due-pill" onclick="openDueModal()" class="hidden h-9 px-3 rounded-full text-xs font-bold shrink-0 st-due flex items-center gap-1"></button>
       </div>
     </header>
 
-    <nav class="no-print hidden sm:flex tab-strip gap-1.5 py-2.5 border-b border-[var(--g-border)] mb-4" aria-label="Điều hướng">
-      <button data-nav="home" onclick="go('home')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold">🏠 Trang chủ</button>
-      <button data-nav="patients" onclick="go('patients')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold">👤 Bệnh nhân</button>
-      <button data-nav="daily" onclick="go('daily')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold">📅 Lịch tập ngày</button>
-      <button data-nav="catalog" onclick="go('catalog')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold">📋 Tất cả test</button>
-      <button data-nav="compare" onclick="go('compare')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold">📈 So sánh</button>
+    <nav class="no-print hidden sm:flex items-center justify-between gap-2 py-3 mb-2" aria-label="Điều hướng">
+      <div class="inline-flex items-center gap-1 p-1 rounded-2xl bg-white border border-[var(--g-border)] shadow-sm">
+        <button data-nav="home" onclick="go('home')" class="nav-tab inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Trang chủ</span>
+        </button>
+        <button data-nav="patients" onclick="go('patients')" class="nav-tab inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Bệnh nhân</span>
+        </button>
+        <button data-nav="daily" onclick="go('daily')" class="nav-tab inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+          <span>Lịch tập ngày</span>
+        </button>
+        <button data-nav="catalog" onclick="go('catalog')" class="nav-tab inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+          <span>Tất cả test</span>
+        </button>
+        <button data-nav="compare" onclick="go('compare')" class="nav-tab inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <span>So sánh</span>
+        </button>
+      </div>
     </nav>
 
-    <main id="view" class="pt-3 sm:pt-0"></main>
+    <main id="view" class="pt-3.5 sm:pt-1"></main>
   </div>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="no-print bottom-nav sm:hidden grid grid-cols-5 px-1 py-1.5" aria-label="Điều hướng điện thoại">
-    <button data-nav="home" onclick="go('home')" class="bnav-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold gap-0.5"><span class="text-base leading-none">🏠</span><span>Trang chủ</span></button>
-    <button data-nav="patients" onclick="go('patients')" class="bnav-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold gap-0.5"><span class="text-base leading-none">👤</span><span>Bệnh nhân</span></button>
-    <button data-nav="daily" onclick="go('daily')" class="bnav-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold gap-0.5"><span class="text-base leading-none">📅</span><span>Lịch tập</span></button>
-    <button data-nav="catalog" onclick="go('catalog')" class="bnav-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold gap-0.5"><span class="text-base leading-none">📋</span><span>Test</span></button>
-    <button data-nav="compare" onclick="go('compare')" class="bnav-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold gap-0.5"><span class="text-base leading-none">📈</span><span>So sánh</span></button>
+  <nav class="no-print bottom-nav sm:hidden grid grid-cols-5 px-1.5 pt-1.5 pb-1.5" aria-label="Điều hướng điện thoại">
+    <button data-nav="home" onclick="go('home')" class="bnav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold gap-1">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Trang chủ</span>
+    </button>
+    <button data-nav="patients" onclick="go('patients')" class="bnav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold gap-1">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Bệnh nhân</span>
+    </button>
+    <button data-nav="daily" onclick="go('daily')" class="bnav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold gap-1">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+      <span>Lịch tập</span>
+    </button>
+    <button data-nav="catalog" onclick="go('catalog')" class="bnav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold gap-1">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+      <span>Test</span>
+    </button>
+    <button data-nav="compare" onclick="go('compare')" class="bnav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold gap-1">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      <span>So sánh</span>
+    </button>
   </nav>
 
   <!-- Quick Help Modal -->
@@ -1570,25 +1711,27 @@ function payloadFingerprint(s) {
 function updateSyncPill() {
   const pill = document.getElementById('sync-pill');
   if (!pill) return;
+  const baseCls = 'h-9 px-3 rounded-full text-xs font-bold shrink-0 inline-flex items-center gap-1.5 active:scale-95 transition';
   if (!syncCfg.enabled) {
-    pill.textContent = '☁️ Đồng bộ';
-    pill.className = 'text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 phcn-btn-soft shadow-sm active:scale-95 transition';
+    pill.style.background = ''; pill.style.color = ''; pill.style.border = '';
+    pill.innerHTML = `${ICONS.cloud}<span>Đồng bộ</span>`;
+    pill.className = `${baseCls} phcn-btn-soft`;
     return;
   }
   if (syncStatus.state === 'syncing') {
-    pill.textContent = '☁️ Đang đồng bộ...';
-    pill.className = 'text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 st-due shadow-sm active:scale-95 transition';
+    pill.style.background = ''; pill.style.color = ''; pill.style.border = '';
+    pill.innerHTML = `${ICONS.cloud}<span>Đang đồng bộ</span>`;
+    pill.className = `${baseCls} st-due`;
   } else if (syncStatus.state === 'error') {
-    pill.textContent = '☁️ Lỗi đồng bộ';
-    pill.className = 'text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 shadow-sm active:scale-95 transition';
-    pill.style.background = '#fee2e2'; pill.style.color = '#b91c1c'; pill.style.border = '1px solid #fca5a5';
+    pill.innerHTML = `${ICONS.cloud}<span>Lỗi đồng bộ</span>`;
+    pill.className = baseCls;
+    pill.style.background = '#fef2f2'; pill.style.color = '#b91c1c'; pill.style.border = '1px solid #fecaca';
     return;
   } else {
     pill.style.background = ''; pill.style.color = ''; pill.style.border = '';
-    pill.textContent = '☁️ Đã đồng bộ';
-    pill.className = 'text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 st-tested shadow-sm active:scale-95 transition';
+    pill.innerHTML = `${ICONS.cloud}<span>Đã đồng bộ</span>`;
+    pill.className = `${baseCls} st-tested`;
   }
-  pill.style.background = ''; pill.style.color = ''; pill.style.border = '';
 }
 function isTypingInField() {
   const el = document.activeElement;
@@ -2080,15 +2223,40 @@ function compute(t, resp) {
   return { complete:false, score:null, display:'—', cls:'', sev:'info', interp:'', ans:0, total:0, rows:[] };
 }
 
+const ICONS = {
+  search: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+  calendar: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>`,
+  userPlus: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>`,
+  clipboard: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>`,
+  trend: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
+  play: `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+  bell: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+  check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
+  pause: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`,
+  sliders: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>`,
+  printer: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
+  cloud: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
+  user: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+  chevronRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`,
+  mapPin: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+};
+function ptInitials(name) {
+  const clean = String(name || '').replace(/\[[^\]]*\]/g, '').trim();
+  const parts = clean.split(/\s+/).filter(Boolean);
+  if (!parts.length) return 'BN';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
 function renderTestCard(t) {
-  return `<button onclick="go('test','${t.id}')" class="phcn-card p-3.5 text-left flex flex-col gap-2 w-full">
+  return `<button onclick="go('test','${t.id}')" class="phcn-card p-4 text-left flex flex-col justify-between gap-3 w-full hover:border-[var(--g-border-strong)] transition group">
     <div class="flex items-center justify-between gap-2">
-      <span class="mono text-xs font-bold px-2 py-0.5 rounded-md" style="background:var(--g-soft);color:var(--g-primary)">${esc(t.abbr)}</span>
-      <span class="text-xs font-semibold" style="color:var(--g-primary)">Thực hiện →</span>
+      <span class="mono text-xs font-extrabold px-2.5 py-1 rounded-lg" style="background:var(--g-soft);color:var(--g-primary)">${esc(t.abbr)}</span>
+      <span class="inline-flex items-center gap-0.5 text-xs font-bold" style="color:var(--g-primary)">Chấm ${ICONS.chevronRight}</span>
     </div>
     <div>
       <div class="font-bold text-sm leading-snug" style="color:var(--g-text)">${esc(t.nameVi)}</div>
-      <div class="text-xs mt-0.5" style="color:var(--g-muted)">${esc(t.nameEn)}</div>
+      <div class="text-xs mt-0.5 line-clamp-1" style="color:var(--g-muted)">${esc(t.nameEn)}</div>
     </div>
   </button>`;
 }
@@ -2100,7 +2268,7 @@ function applyLargeText() {
   const btn = document.getElementById('font-pill');
   if (btn) {
     btn.textContent = largeText ? 'A-' : 'A+';
-    btn.className = `text-xs px-2.5 py-1.5 rounded-full font-extrabold shrink-0 shadow-sm active:scale-95 transition ${largeText ? 'phcn-btn-primary' : 'phcn-btn-outline'}`;
+    btn.className = `h-9 px-2.5 rounded-full text-xs font-extrabold shrink-0 flex items-center justify-center transition ${largeText ? 'phcn-btn-primary' : 'phcn-btn-outline'}`;
   }
 }
 function toggleLargeText() {
@@ -2136,14 +2304,20 @@ function render() {
     const active = b.dataset.nav === page
       || (b.dataset.nav === 'catalog' && page === 'test')
       || (b.dataset.nav === 'patients' && page === 'conditions');
+    b.classList.toggle('is-active', active);
     b.style.background = active ? 'var(--g-soft)' : 'transparent';
     b.style.color = active ? 'var(--g-primary)' : 'var(--g-muted)';
   });
   updateSyncPill();
   const due = getDuePatients();
   const pill = document.getElementById('due-pill');
-  if (due.length) { pill.textContent = `⏰ ${due.length} cần test lại`; pill.classList.remove('hidden'); }
-  else pill.classList.add('hidden');
+  if (due.length) {
+    pill.innerHTML = `${ICONS.bell}<span>${due.length}</span>`;
+    pill.title = `${due.length} bệnh nhân cần test lại`;
+    pill.classList.remove('hidden');
+  } else {
+    pill.classList.add('hidden');
+  }
 
   const v = document.getElementById('view');
   if (page === 'home') v.innerHTML = viewHome();
@@ -2166,7 +2340,7 @@ function renderHomeSearchResults() {
   if (!hits.length) {
     return `<div class="p-3 rounded-xl text-xs text-center" style="background:var(--g-bg);color:var(--g-muted)">Không tìm thấy bệnh nhân khớp “${esc(homeSearch)}”.</div>`;
   }
-  return `<div class="space-y-2">${hits.slice(0, 8).map(p => renderHomePatientCard(p, '')).join('')}</div>`;
+  return `<div class="space-y-2.5 pt-1">${hits.slice(0, 8).map(p => renderHomePatientCard(p, '')).join('')}</div>`;
 }
 
 function openDueModal() {
@@ -2196,10 +2370,10 @@ function renderDueModalBody() {
   const due = getDuePatients();
   const titleEl = document.getElementById('due-modal-title');
   const bodyEl = document.getElementById('due-modal-body');
-  if (titleEl) titleEl.textContent = `⏰ Cần test lại (${due.length} bệnh nhân)`;
+  if (titleEl) titleEl.textContent = `Cần test lại (${due.length} bệnh nhân)`;
   if (!bodyEl) return;
   if (!due.length) {
-    bodyEl.innerHTML = `<div class="p-6 text-center rounded-xl" style="background:var(--g-bg);color:var(--g-muted)">🎉 Tuyệt vời! Không còn bệnh nhân nào đến hạn test lại.</div>`;
+    bodyEl.innerHTML = `<div class="p-6 text-center rounded-xl" style="background:var(--g-bg);color:var(--g-muted)">Không còn bệnh nhân nào đến hạn test lại.</div>`;
     return;
   }
   bodyEl.innerHTML = due.map(p => {
@@ -2207,21 +2381,22 @@ function renderDueModalBody() {
     const tests = cond.testIds.map(getTest).filter(Boolean);
     const dLeft = daysUntilStr(p.retestDate);
     const dueLabel = dLeft === 0 ? 'Hôm nay' : dLeft < 0 ? `Quá hạn ${Math.abs(dLeft)} ngày` : (p.retestDate || 'Cần test lại');
-    return `<div class="p-3.5 rounded-xl border bg-white space-y-2.5" style="border-color:#fcd34d;background:#fffdf5">
-      <div class="flex items-start justify-between gap-2">
-        <div class="min-w-0">
+    return `<div class="p-3.5 rounded-2xl border bg-white space-y-2.5" style="border-color:#fde68a;background:#fffdf7">
+      <div class="flex items-start gap-2.5">
+        <div class="pt-avatar" style="background:#fef3c7;color:#b45309;border-color:#fde68a">${esc(ptInitials(p.name))}</div>
+        <div class="min-w-0 flex-1">
           <div class="font-extrabold text-sm" style="color:var(--g-text)">${esc(p.name)}${p.age?` <span class="text-xs font-normal" style="color:var(--g-muted)">(${p.age}t)</span>`:''}</div>
           <div class="text-xs mt-0.5" style="color:var(--g-text-2)">${esc(p.conditionText || p.dx || cond.name)}${p.department?` • Khoa ${esc(p.department)}`:''}</div>
           <div class="text-[11px] font-bold mt-0.5" style="color:#b45309">Hẹn: ${esc(p.retestDate||'—')} (${dueLabel})</div>
         </div>
       </div>
-      <div class="space-y-1">
+      <div class="space-y-1.5">
         <div class="text-[11px] font-bold" style="color:var(--g-muted)">Chạm vào bài test để làm ngay:</div>
         <div class="flex flex-wrap gap-1.5">
-          ${tests.map(t => `<button type="button" onclick="jumpDueTest('${p.id}','${t.id}')" class="px-3 py-1.5 rounded-lg phcn-btn-primary text-xs font-bold">${esc(t.abbr)}</button>`).join('')}
+          ${tests.map(t => `<button type="button" onclick="jumpDueTest('${p.id}','${t.id}')" class="px-3 py-1.5 rounded-xl phcn-btn-primary text-xs font-bold">${esc(t.abbr)}</button>`).join('')}
         </div>
       </div>
-      <div class="flex flex-wrap gap-1.5 pt-1 border-t border-amber-200/70">
+      <div class="flex flex-wrap gap-1.5 pt-2 border-t border-amber-200/60">
         <button type="button" onclick="jumpDueWorkspace('${p.id}','${cond.id}','icf')" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">1. ICF</button>
         <button type="button" onclick="jumpDueWorkspace('${p.id}','${cond.id}','goals')" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">3. Mục tiêu</button>
         <button type="button" onclick="jumpDueWorkspace('${p.id}','${cond.id}','logs')" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-bold">Nhật ký</button>
@@ -2246,9 +2421,13 @@ function postponeRetest(pid, days) {
 }
 
 function startQuickTestForPatient(pid, cid, tid) {
+  const pt = state.patients.find(x => x.id === pid);
+  const resolvedCid = cid || pt?.conditionId || 'knee';
+  const cond = getCondition(resolvedCid);
+  const resolvedTid = tid || cond.testIds[0] || TESTS[0].id;
   selectedPtId = pid;
-  condId = cid;
-  go('test', tid);
+  condId = cond.id;
+  go('test', resolvedTid);
 }
 
 function renderHomePatientCard(p, mode) {
@@ -2259,41 +2438,49 @@ function renderHomePatientCard(p, mode) {
   const todayLog = getPatientDayLog(p.id, todayStr());
   const dLeft = eff !== 'discharged' ? daysUntilStr(p.retestDate) : null;
   const firstTest = tests[0];
-  return `<div class="p-3 rounded-xl border bg-white space-y-2" style="border-color:${mode==='due'?'#fcd34d':'var(--g-border)'}">
-    <div class="flex items-start justify-between gap-2">
-      <div class="min-w-0">
-        <div class="flex flex-wrap items-center gap-1">
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${STATUS_META[eff].cls}">${STATUS_META[eff].label}</span>
-          ${p.department ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:var(--g-soft);color:var(--g-primary)">Khoa: ${esc(p.department)}</span>` : ''}
-          ${todayLog ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${todayLog.status==='rest'?'st-due':'st-tested'}">${todayLog.status==='rest'?'Nghỉ hôm nay':'✓ Tập hôm nay'}${todayLog.therapist?' • '+esc(todayLog.therapist):''}</span>`
-            : (p.assignedTherapist ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--g-bg)]" style="color:var(--g-text-2)">KTV: ${esc(p.assignedTherapist)}</span>` : '')}
+  const avStyle = eff === 'due'
+    ? 'background:#fef3c7;color:#b45309;border-color:#fde68a'
+    : eff === 'discharged'
+      ? 'background:#f1f5f9;color:#475569;border-color:#cbd5e1'
+      : '';
+  return `<div class="p-3.5 rounded-2xl border bg-white space-y-2.5" style="border-color:${mode==='due'?'#fde68a':'var(--g-border)'};box-shadow:0 1px 2px rgba(15,36,25,0.03)">
+    <div class="flex items-start justify-between gap-2.5">
+      <div class="flex items-start gap-2.5 min-w-0 flex-1">
+        <div class="pt-avatar" style="${avStyle}">${esc(ptInitials(p.name))}</div>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-1">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${STATUS_META[eff].cls}">${STATUS_META[eff].label}</span>
+            ${p.department ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:var(--g-soft);color:var(--g-primary)">Khoa ${esc(p.department)}</span>` : ''}
+            ${todayLog ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${todayLog.status==='rest'?'st-due':'st-tested'}">${todayLog.status==='rest'?'Nghỉ hôm nay':'Đã tập'}${todayLog.therapist?' • '+esc(todayLog.therapist):''}</span>`
+              : (p.assignedTherapist ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:var(--g-bg);color:var(--g-text-2)">${esc(p.assignedTherapist)}</span>` : '')}
+          </div>
+          <div class="font-extrabold text-sm sm:text-base mt-1 truncate" style="color:var(--g-text)">${esc(p.name)}${p.age?` <span class="text-xs font-medium" style="color:var(--g-muted)">(${p.age}t)</span>`:''}</div>
+          <div class="text-xs truncate" style="color:var(--g-text-2)">${esc(p.conditionText || p.dx || cond.name)}</div>
+          ${p.retestDate && eff!=='discharged' ? `<div class="text-[11px] font-semibold mt-0.5" style="color:${eff==='due'?'#b45309':'var(--g-muted)'}">Hẹn test lại: <span class="mono">${esc(p.retestDate)}</span>${dLeft!==null?(dLeft>0?` (còn ${dLeft} ngày)`:dLeft===0?' (hôm nay)':` (quá ${Math.abs(dLeft)} ngày)`):''}</div>` : ''}
         </div>
-        <div class="font-bold text-sm mt-1 truncate">${esc(p.name)}${p.age?` <span class="text-xs font-normal" style="color:var(--g-muted)">(${p.age}t)</span>`:''}</div>
-        <div class="text-xs truncate" style="color:var(--g-text-2)">${esc(p.conditionText || p.dx || cond.name)}</div>
-        ${p.address ? `<div class="text-[11px] truncate" style="color:var(--g-muted)">📍 ${esc(p.address)}</div>` : ''}
-        ${p.retestDate && eff!=='discharged' ? `<div class="text-[11px] font-semibold mt-0.5" style="color:${eff==='due'?'#b45309':'var(--g-muted)'}">Hẹn test lại: ${esc(p.retestDate)}${dLeft!==null?(dLeft>0?` (còn ${dLeft} ngày)`:dLeft===0?' (hôm nay)':` (quá ${Math.abs(dLeft)} ngày)`):''}</div>` : ''}
       </div>
-      ${firstTest && eff!=='discharged' ? `<button type="button" onclick="startQuickTestForPatient('${p.id}','${cond.id}','${firstTest.id}')" class="px-3 py-2 rounded-xl phcn-btn-primary text-xs font-extrabold shrink-0 shadow-sm active:scale-95 transition">▶ Test ngay</button>` : ''}
+      ${firstTest && eff!=='discharged' ? `<button type="button" onclick="startQuickTestForPatient('${p.id}','${cond.id}','${firstTest.id}')" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl phcn-btn-primary text-xs font-extrabold shrink-0">${ICONS.play}<span>Test ngay</span></button>` : ''}
     </div>
-    ${tests.length && eff!=='discharged' ? `<div class="p-2 rounded-xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
-      <div class="text-[11px] font-bold" style="color:var(--g-primary)">▶ Test ngay (chạm 1 lần để chấm):</div>
+
+    ${tests.length && eff!=='discharged' ? `<div class="p-2.5 rounded-xl border space-y-1.5" style="background:var(--g-bg);border-color:var(--g-border)">
+      <div class="text-[11px] font-bold" style="color:var(--g-muted)">Chạm trực tiếp bài test phù hợp:</div>
       <div class="flex flex-wrap gap-1.5">
-        ${tests.map(t => `<button type="button" onclick="startQuickTestForPatient('${p.id}','${cond.id}','${t.id}')" class="px-2.5 py-1.5 rounded-lg phcn-btn-primary text-[11px] font-bold active:scale-95 transition">${esc(t.abbr)}</button>`).join('')}
+        ${tests.map(t => `<button type="button" onclick="startQuickTestForPatient('${p.id}','${cond.id}','${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-[var(--g-border-strong)] hover:border-[var(--g-primary)] text-[11px] font-bold transition" style="color:var(--g-primary)">${esc(t.abbr)}</button>`).join('')}
       </div>
     </div>` : ''}
-    <div class="flex flex-wrap gap-1.5">
-      <button onclick="selectedPtId='${p.id}'; condTab='icf'; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">1. ICF</button>
-      <button onclick="selectedPtId='${p.id}'; condTab='tests'; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">2. Test</button>
-      <button onclick="selectedPtId='${p.id}'; condTab='goals'; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">3. Mục tiêu</button>
-      <button onclick="selectedPtId='${p.id}'; condTab='logs'; logDraft=null; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-bold">Nhật ký (${logCnt})</button>
+
+    <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+      <button onclick="selectedPtId='${p.id}'; condTab='icf'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-lg phcn-btn-soft text-[11px] font-bold">1. ICF</button>
+      <button onclick="selectedPtId='${p.id}'; condTab='tests'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-lg phcn-btn-soft text-[11px] font-bold">2. Test</button>
+      <button onclick="selectedPtId='${p.id}'; condTab='goals'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-lg phcn-btn-soft text-[11px] font-bold">3. Mục tiêu</button>
+      <button onclick="selectedPtId='${p.id}'; condTab='logs'; logDraft=null; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-[11px] font-semibold">Nhật ký (${logCnt})</button>
       ${eff==='due' ? `
-        <button onclick="postponeRetest('${p.id}', 7)" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +7 ngày</button>
-        <button onclick="postponeRetest('${p.id}', 14)" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +14 ngày</button>
+        <button onclick="postponeRetest('${p.id}', 7)" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +7n</button>
+        <button onclick="postponeRetest('${p.id}', 14)" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +14n</button>
       ` : ''}
-      ${eff==='new' ? `<button onclick="postponeRetest('${p.id}', 14)" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Hẹn +14 ngày</button>` : ''}
       ${eff!=='discharged'
-        ? `<button onclick="setPtStatus('${p.id}','discharged')" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px]">Ra viện</button>`
-        : `<button onclick="setPtStatus('${p.id}','new')" class="px-2 py-1 rounded-lg phcn-btn-outline text-[11px]">Tái khám lại</button>`}
+        ? `<button onclick="setPtStatus('${p.id}','discharged')" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-[11px]" style="color:var(--g-muted)">Ra viện</button>`
+        : `<button onclick="setPtStatus('${p.id}','new')" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-[11px] font-semibold">Tái khám lại</button>`}
     </div>
   </div>`;
 }
@@ -2305,83 +2492,123 @@ function viewHome() {
   const today = todayStr();
   const activePts = state.patients.filter(p => getEffectiveStatus(p) !== 'discharged');
   const todayDone = activePts.filter(p => { const l = getPatientDayLog(p.id, today); return l && l.status !== 'rest'; }).length;
+  const pct = activePts.length ? Math.round((todayDone / activePts.length) * 100) : 0;
   const shownDue = homeShowAllDue ? due : due.slice(0, 3);
   const panelList = homeStatusPanel ? state.patients.filter(p => getEffectiveStatus(p) === homeStatusPanel) : [];
   return `<div class="space-y-4">
-    <section class="rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm" style="background:linear-gradient(135deg,#15803d 0%,#16a34a 100%);color:#ffffff;">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h1 class="text-lg sm:text-2xl font-extrabold leading-tight">Xin chào${evaluator ? ', ' + esc(evaluator) : ''}!</h1>
-          <p class="text-xs sm:text-sm opacity-95 mt-0.5">Chọn nhanh việc bạn muốn làm ngay bên dưới.</p>
+    <section class="phcn-card p-4 sm:p-5 space-y-4" style="background:linear-gradient(180deg,#ffffff 0%,#f8fcf9 100%);">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-primary)">${esc(fmtViDate(today))}</div>
+          <h1 class="text-xl sm:text-2xl font-extrabold mt-0.5 leading-tight" style="color:var(--g-text)">Xin chào${evaluator ? ', ' + esc(evaluator) : ''}!</h1>
+          <p class="text-xs mt-1" style="color:var(--g-muted)">Tổng quan bệnh nhân và lịch tập phục hồi chức năng hôm nay.</p>
         </div>
-        <button type="button" onclick="openHelpModal()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0" style="background:rgba(255,255,255,0.2);color:#ffffff;border:1px solid rgba(255,255,255,0.35);">❓ Hướng dẫn</button>
+        ${activePts.length ? `<div class="text-right shrink-0 px-3 py-2 rounded-2xl border" style="background:var(--g-soft);border-color:var(--g-border)">
+          <div class="text-[10px] font-bold uppercase" style="color:var(--g-muted)">Hôm nay</div>
+          <div class="mono text-lg font-extrabold leading-tight" style="color:var(--g-primary)">${todayDone}/${activePts.length}</div>
+          <div class="text-[10px] font-semibold" style="color:var(--g-text-2)">đã tập</div>
+        </div>` : ''}
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
-        <button type="button" onclick="dailyDate=todayStr(); go('daily');" class="p-3 rounded-xl text-left space-y-0.5 shadow-sm active:scale-95 transition" style="background:#ffffff;color:#102a1d;">
-          <div class="text-lg leading-none">📅</div>
-          <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-primary)">Lịch tập hôm nay</div>
-          <div class="text-[11px] font-semibold" style="color:var(--g-muted)">${todayDone}/${activePts.length} BN đã tập</div>
+
+      ${activePts.length ? `<div class="space-y-1">
+        <div class="flex items-center justify-between text-[11px] font-semibold">
+          <span style="color:var(--g-text-2)">Tiến độ tập trong ngày</span>
+          <span class="mono font-bold" style="color:var(--g-primary)">${pct}%</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      </div>` : ''}
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" onclick="dailyDate=todayStr(); go('daily');" class="p-3.5 rounded-2xl border bg-white hover:border-[var(--g-primary)] text-left space-y-2 transition" style="border-color:var(--g-border);box-shadow:0 1px 3px rgba(15,36,25,0.04)">
+          <span class="icon-badge" style="background:#dcfce7;color:#15803d">${ICONS.calendar}</span>
+          <div>
+            <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-text)">Lịch tập hôm nay</div>
+            <div class="text-[11px] font-medium mt-0.5" style="color:var(--g-muted)">${todayDone}/${activePts.length} BN đã tập</div>
+          </div>
         </button>
-        <button type="button" onclick="openNewPatientForm()" class="p-3 rounded-xl text-left space-y-0.5 shadow-sm active:scale-95 transition" style="background:#ffffff;color:#102a1d;">
-          <div class="text-lg leading-none">➕</div>
-          <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-primary)">Thêm bệnh nhân</div>
-          <div class="text-[11px] font-semibold" style="color:var(--g-muted)">Tạo hồ sơ 10 giây</div>
+        <button type="button" onclick="openNewPatientForm()" class="p-3.5 rounded-2xl border bg-white hover:border-[var(--g-primary)] text-left space-y-2 transition" style="border-color:var(--g-border);box-shadow:0 1px 3px rgba(15,36,25,0.04)">
+          <span class="icon-badge" style="background:#e0f2fe;color:#0369a1">${ICONS.userPlus}</span>
+          <div>
+            <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-text)">Thêm bệnh nhân</div>
+            <div class="text-[11px] font-medium mt-0.5" style="color:var(--g-muted)">Tạo hồ sơ nhanh</div>
+          </div>
         </button>
-        <button type="button" onclick="go('catalog')" class="p-3 rounded-xl text-left space-y-0.5 shadow-sm active:scale-95 transition" style="background:rgba(255,255,255,0.92);color:#102a1d;">
-          <div class="text-lg leading-none">📋</div>
-          <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-primary)">Làm test nhanh</div>
-          <div class="text-[11px] font-semibold" style="color:var(--g-muted)">${TESTS.length} thang đo PHCN</div>
+        <button type="button" onclick="go('catalog')" class="p-3.5 rounded-2xl border bg-white hover:border-[var(--g-primary)] text-left space-y-2 transition" style="border-color:var(--g-border);box-shadow:0 1px 3px rgba(15,36,25,0.04)">
+          <span class="icon-badge" style="background:#d1fae5;color:#047857">${ICONS.clipboard}</span>
+          <div>
+            <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-text)">Làm test nhanh</div>
+            <div class="text-[11px] font-medium mt-0.5" style="color:var(--g-muted)">${TESTS.length} thang đo chuẩn</div>
+          </div>
         </button>
-        <button type="button" onclick="go('compare')" class="p-3 rounded-xl text-left space-y-0.5 shadow-sm active:scale-95 transition" style="background:rgba(255,255,255,0.92);color:#102a1d;">
-          <div class="text-lg leading-none">📈</div>
-          <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-primary)">So sánh kết quả</div>
-          <div class="text-[11px] font-semibold" style="color:var(--g-muted)">Theo dõi tiến triển</div>
+        <button type="button" onclick="go('compare')" class="p-3.5 rounded-2xl border bg-white hover:border-[var(--g-primary)] text-left space-y-2 transition" style="border-color:var(--g-border);box-shadow:0 1px 3px rgba(15,36,25,0.04)">
+          <span class="icon-badge" style="background:#ecfdf5;color:#15803d">${ICONS.trend}</span>
+          <div>
+            <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-text)">So sánh kết quả</div>
+            <div class="text-[11px] font-medium mt-0.5" style="color:var(--g-muted)">Biểu đồ tiến triển</div>
+          </div>
         </button>
       </div>
     </section>
 
-    <section class="phcn-card p-3 space-y-2.5">
-      <div class="flex items-center gap-2">
-        <input id="home-pt-search" type="search" value="${esc(homeSearch)}" oninput="homeSearch=this.value; var r=document.getElementById('home-search-results'); if(r) r.innerHTML=renderHomeSearchResults();" placeholder="🔎 Tìm nhanh bệnh nhân (tên, khoa, KTV, bệnh lý)..." class="phcn-input flex-1 min-w-0 tap px-3 text-sm" />
-        ${homeSearch ? `<button type="button" onclick="homeSearch=''; render();" class="px-2.5 tap rounded-xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
+    <section class="phcn-card p-3 space-y-2">
+      <div class="relative flex items-center gap-2">
+        <span class="absolute left-3.5 pointer-events-none" style="color:var(--g-muted)">${ICONS.search}</span>
+        <input id="home-pt-search" type="search" value="${esc(homeSearch)}" oninput="homeSearch=this.value; var r=document.getElementById('home-search-results'); if(r) r.innerHTML=renderHomeSearchResults();" placeholder="Tìm nhanh bệnh nhân (tên, khoa, KTV, bệnh lý)..." class="phcn-input flex-1 min-w-0 tap pl-10 pr-3 text-sm" />
+        ${homeSearch ? `<button type="button" onclick="homeSearch=''; render();" class="px-3 tap rounded-xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
       </div>
       <div id="home-search-results">${renderHomeSearchResults()}</div>
     </section>
 
-    ${!state.patients.length ? `<section class="phcn-card p-4 space-y-3" style="background:var(--g-soft);border-color:var(--g-border-strong)">
-      <div class="font-extrabold text-sm" style="color:var(--g-primary)">👋 Mới sử dụng? Chỉ cần 3 bước đơn giản:</div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-        <div class="p-2.5 rounded-xl bg-white border border-[var(--g-border)]"><strong>Bước 1:</strong> Bấm <strong>➕ Thêm bệnh nhân</strong> để nhập tên &amp; bệnh lý.</div>
-        <div class="p-2.5 rounded-xl bg-white border border-[var(--g-border)]"><strong>Bước 2:</strong> Chấm <strong>Test phù hợp</strong>, <strong>Khung ICF</strong> &amp; <strong>Mục tiêu</strong>.</div>
-        <div class="p-2.5 rounded-xl bg-white border border-[var(--g-border)]"><strong>Bước 3:</strong> Hằng ngày vào <strong>📅 Lịch tập</strong> chấm 1 chạm theo KTV.</div>
+    ${!state.patients.length ? `<section class="phcn-card p-4 sm:p-5 space-y-3.5" style="background:var(--g-soft);border-color:var(--g-border-strong)">
+      <div>
+        <div class="font-extrabold text-sm sm:text-base" style="color:var(--g-primary)">Bắt đầu nhanh trong 3 bước</div>
+        <div class="text-xs mt-0.5" style="color:var(--g-text-2)">Gọn nhẹ, dễ dùng ngay trên điện thoại và máy tính bảng.</div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+        <div class="p-3 rounded-xl bg-white border border-[var(--g-border)] space-y-1">
+          <div class="mono font-extrabold text-[11px]" style="color:var(--g-primary)">BƯỚC 1</div>
+          <div>Bấm <strong>Thêm bệnh nhân</strong> để nhập tên, khoa và bệnh lý.</div>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-[var(--g-border)] space-y-1">
+          <div class="mono font-extrabold text-[11px]" style="color:var(--g-primary)">BƯỚC 2</div>
+          <div>Chấm <strong>Test phù hợp</strong>, tự gợi ý <strong>Khung ICF</strong> &amp; <strong>Mục tiêu</strong>.</div>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-[var(--g-border)] space-y-1">
+          <div class="mono font-extrabold text-[11px]" style="color:var(--g-primary)">BƯỚC 3</div>
+          <div>Mở <strong>Lịch tập</strong> mỗi ngày để chấm 1 chạm theo từng KTV.</div>
+        </div>
       </div>
       <div class="flex flex-wrap gap-2">
         <button type="button" onclick="openNewPatientForm()" class="tap px-4 rounded-xl phcn-btn-primary text-xs font-bold">+ Thêm bệnh nhân đầu tiên</button>
-        <button type="button" onclick="loadDemo()" class="tap px-4 rounded-xl bg-white border border-[var(--g-border-strong)] text-xs font-bold" style="color:var(--g-primary)">✨ Dùng thử với 2 hồ sơ mẫu</button>
+        <button type="button" onclick="loadDemo()" class="tap px-4 rounded-xl bg-white border border-[var(--g-border-strong)] text-xs font-bold" style="color:var(--g-primary)">Dùng thử với 2 hồ sơ mẫu</button>
       </div>
     </section>` : ''}
 
-    ${due.length ? `<section class="rounded-2xl p-4 space-y-2.5 border" style="background:#fffbeb;border-color:#fcd34d;">
+    ${due.length ? `<section class="rounded-2xl p-4 space-y-3 border" style="background:#fffdf5;border-color:#fde68a;box-shadow:0 2px 12px rgba(180,83,9,0.06)">
       <div class="flex items-center justify-between gap-2">
-        <h2 class="font-extrabold text-sm" style="color:#92400e;">⏰ Nhắc lịch: ${due.length} bệnh nhân đến lúc test lại</h2>
+        <h2 class="inline-flex items-center gap-1.5 font-extrabold text-sm" style="color:#92400e;">${ICONS.bell}<span>Nhắc lịch: ${due.length} bệnh nhân đến lúc test lại</span></h2>
         ${due.length > 3 ? `<button type="button" onclick="homeShowAllDue=!homeShowAllDue; render();" class="text-xs font-bold underline" style="color:#b45309;">${homeShowAllDue?'Thu gọn ▲':`Xem hết (${due.length}) ▾`}</button>` : ''}
       </div>
-      <div class="space-y-2">
+      <div class="space-y-2.5">
         ${shownDue.map(p => renderHomePatientCard(p, 'due')).join('')}
       </div>
     </section>` : ''}
 
     <section class="space-y-2.5">
-      <div class="grid grid-cols-3 gap-2">
-        ${['new','due','discharged'].map(st => {
+      <div class="grid grid-cols-3 gap-2.5">
+        ${[
+          ['new', '#0369a1'],
+          ['due', '#b45309'],
+          ['discharged', '#475569'],
+        ].map(([st, dotCol]) => {
           const active = homeStatusPanel === st;
           return `
-          <button type="button" onclick="homeStatusPanel = homeStatusPanel==='${st}' ? '' : '${st}'; render();" class="phcn-card p-3 text-left space-y-1 transition" style="${active?'border-color:var(--g-primary);box-shadow:0 0 0 2px rgba(21,128,61,0.18);background:var(--g-soft);':''}">
+          <button type="button" onclick="homeStatusPanel = homeStatusPanel==='${st}' ? '' : '${st}'; render();" class="phcn-card p-3.5 text-left space-y-1.5 transition" style="${active?'border-color:var(--g-primary);box-shadow:0 0 0 2.5px rgba(21,128,61,0.14);background:var(--g-soft);':''}">
             <div class="flex items-center justify-between gap-1">
-              <span class="inline-block text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_META[st].cls}">${STATUS_META[st].label}</span>
-              <span class="text-[11px] font-bold" style="color:var(--g-muted)">${active?'▲':'▾'}</span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold" style="color:${dotCol}"><span class="w-2 h-2 rounded-full shrink-0" style="background:${dotCol}"></span><span class="truncate">${STATUS_META[st].label}</span></span>
+              <span class="text-[10px] font-bold" style="color:var(--g-muted)">${active?'▲':'▾'}</span>
             </div>
-            <div class="mono text-2xl font-extrabold">${counts[st]}</div>
+            <div class="mono text-2xl sm:text-3xl font-extrabold leading-none" style="color:var(--g-text)">${counts[st]}</div>
           </button>`;
         }).join('')}
       </div>
@@ -2389,17 +2616,17 @@ function viewHome() {
       ${homeStatusPanel ? `<div class="phcn-card p-3.5 space-y-2.5" style="background:var(--g-bg);border-color:var(--g-border-strong)">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_META[homeStatusPanel].cls}">${STATUS_META[homeStatusPanel].label}</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${STATUS_META[homeStatusPanel].cls}">${STATUS_META[homeStatusPanel].label}</span>
             <span class="text-xs font-bold" style="color:var(--g-text-2)">${panelList.length} bệnh nhân</span>
           </div>
           <div class="flex items-center gap-2">
             ${homeStatusPanel==='new' ? `<button type="button" onclick="openNewPatientForm()" class="text-xs font-bold px-2.5 py-1 rounded-lg phcn-btn-primary">+ Thêm BN</button>` : ''}
-            <button type="button" onclick="homeStatusPanel=''; render();" class="text-xs underline" style="color:var(--g-muted)">Đóng</button>
+            <button type="button" onclick="homeStatusPanel=''; render();" class="text-xs font-semibold underline" style="color:var(--g-muted)">Đóng</button>
           </div>
         </div>
         ${panelList.length
-          ? `<div class="space-y-2">${panelList.map(p => renderHomePatientCard(p, homeStatusPanel)).join('')}</div>`
-          : `<div class="text-xs text-center py-3 rounded-xl bg-white border border-[var(--g-border)]" style="color:var(--g-muted)">Chưa có bệnh nhân ở trạng thái <strong>${STATUS_META[homeStatusPanel].label}</strong>.</div>`}
+          ? `<div class="space-y-2.5">${panelList.map(p => renderHomePatientCard(p, homeStatusPanel)).join('')}</div>`
+          : `<div class="text-xs text-center py-4 rounded-xl bg-white border border-[var(--g-border)]" style="color:var(--g-muted)">Chưa có bệnh nhân ở trạng thái <strong>${STATUS_META[homeStatusPanel].label}</strong>.</div>`}
       </div>` : ''}
     </section>
   </div>`;
@@ -2565,77 +2792,76 @@ function renderDailyCard(row, therapists) {
   const { p, log, dayStatus, therapist, cond, eff } = row;
   const shownTherapist = therapist || dailyActiveTherapist || '';
   const expanded = dailyExpandedPtId === p.id;
-  const borderColor = dayStatus === 'done' ? '#86efac' : dayStatus === 'rest' ? '#fcd34d' : 'var(--g-border)';
-  const bgTint = dayStatus === 'done' ? '#f7fdf9' : dayStatus === 'rest' ? '#fffdf5' : '#ffffff';
+  const accentColor = dayStatus === 'done' ? '#15803d' : dayStatus === 'rest' ? '#d97706' : '#94a3b8';
   const statusBadge = dayStatus === 'done'
-    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full st-tested">✓ Đã tập</span>`
+    ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full st-tested">${ICONS.check} Đã tập</span>`
     : dayStatus === 'rest'
-      ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full st-due">⏸ Nghỉ tập</span>`
-      : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full st-new">Chưa tập</span>`;
+      ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full st-due">${ICONS.pause} Nghỉ tập</span>`
+      : `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full st-new">Chưa tập</span>`;
   const logCnt = (state.dailyLogs?.[p.id] || []).length;
 
-  return `<div class="rounded-2xl border p-3.5 space-y-2.5 shadow-sm" style="background:${bgTint};border-color:${borderColor}">
-    <div class="flex items-start justify-between gap-2">
-      <div class="min-w-0">
-        <div class="flex flex-wrap items-center gap-1">
+  return `<div class="phcn-card p-4 space-y-3" style="border-left:4px solid ${accentColor}">
+    <div class="flex items-start gap-3">
+      <div class="pt-avatar shrink-0">${esc(ptInitials(p.name))}</div>
+      <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-center gap-1.5">
           ${statusBadge}
-          ${p.department ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white border border-[var(--g-border)]" style="color:var(--g-primary)">Khoa: ${esc(p.department)}</span>` : ''}
-          ${eff === 'due' ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full st-due">⏰ Cần test lại</span>` : ''}
+          ${p.department ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:var(--g-soft);color:var(--g-primary)">${esc(p.department)}</span>` : ''}
+          ${eff === 'due' ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full st-due">${ICONS.bell} Cần test lại</span>` : ''}
           ${eff === 'discharged' ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full st-discharged">Đã ra viện</span>` : ''}
         </div>
-        <div class="font-extrabold text-sm sm:text-base mt-1" style="color:var(--g-text)">${esc(p.name)}${p.age ? ` <span class="text-xs font-normal" style="color:var(--g-muted)">(${p.age}t)</span>` : ''}</div>
-        <div class="text-xs" style="color:var(--g-text-2)">${esc(p.conditionText || p.dx || cond.name)}</div>
-        ${p.address ? `<div class="text-[11px]" style="color:var(--g-muted)">📍 ${esc(p.address)}</div>` : ''}
+        <div class="font-extrabold text-[15px] leading-snug mt-1" style="color:var(--g-text)">${esc(p.name)}${p.age ? ` <span class="text-xs font-medium" style="color:var(--g-muted)">${p.age} tuổi</span>` : ''}</div>
+        <div class="text-xs mt-0.5 truncate" style="color:var(--g-text-2)">${esc(p.conditionText || p.dx || cond.name)}</div>
+        ${p.address ? `<div class="inline-flex items-center gap-1 text-[11px] mt-0.5" style="color:var(--g-muted)">${ICONS.mapPin}<span class="truncate">${esc(p.address)}</span></div>` : ''}
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2">
-      <label class="flex items-center gap-1.5 text-xs font-semibold flex-1 min-w-[180px]" style="color:var(--g-text-2)">
-        <span class="shrink-0">🩺 Người tập:</span>
-        <select id="daily-ktv-${p.id}" onchange="setDailyRowTherapist('${p.id}', this.value)" class="phcn-input h-9 px-2 text-xs font-bold flex-1 min-w-0">
-          <option value="" ${!shownTherapist ? 'selected' : ''}>— Chọn KTV / Người tập —</option>
-          ${therapists.map(k => `<option value="${esc(k)}" ${shownTherapist === k ? 'selected' : ''}>${esc(k)}</option>`).join('')}
-          ${shownTherapist && !therapists.includes(shownTherapist) ? `<option value="${esc(shownTherapist)}" selected>${esc(shownTherapist)}</option>` : ''}
-          <option value="__add__">+ Thêm KTV mới...</option>
-        </select>
-      </label>
+    <div class="flex items-center gap-2 p-2 rounded-xl" style="background:var(--g-bg);border:1px solid var(--g-border)">
+      <span class="inline-flex items-center gap-1 text-xs font-bold shrink-0 pl-1" style="color:var(--g-text-2)">${ICONS.user}<span>KTV:</span></span>
+      <select id="daily-ktv-${p.id}" onchange="setDailyRowTherapist('${p.id}', this.value)" class="phcn-input h-9 px-2.5 text-xs font-bold flex-1 min-w-0 bg-white">
+        <option value="" ${!shownTherapist ? 'selected' : ''}>— Chọn người tập —</option>
+        ${therapists.map(k => `<option value="${esc(k)}" ${shownTherapist === k ? 'selected' : ''}>${esc(k)}</option>`).join('')}
+        ${shownTherapist && !therapists.includes(shownTherapist) ? `<option value="${esc(shownTherapist)}" selected>${esc(shownTherapist)}</option>` : ''}
+        <option value="__add__">+ Thêm KTV mới...</option>
+      </select>
     </div>
 
-    ${log && (log.content || log.note || (log.painAfter !== '' && log.painAfter !== undefined)) ? `<div class="text-xs p-2 rounded-xl bg-white border border-[var(--g-border)] space-y-0.5" style="color:var(--g-text-2)">
-      ${log.content ? `<div><strong>Bài tập:</strong> ${esc(log.content)}</div>` : ''}
-      ${log.painAfter !== '' && log.painAfter !== undefined ? `<div><strong>Đau sau tập:</strong> ${esc(log.painAfter)}/10</div>` : ''}
-      ${log.note ? `<div><strong>Ghi chú:</strong> ${esc(log.note)}</div>` : ''}
+    ${log && (log.content || log.note || (log.painAfter !== '' && log.painAfter !== undefined)) ? `<div class="text-xs p-2.5 rounded-xl space-y-0.5" style="background:var(--g-soft);border:1px solid var(--g-border);color:var(--g-text-2)">
+      ${log.content ? `<div><strong style="color:var(--g-text)">Bài tập:</strong> ${esc(log.content)}</div>` : ''}
+      ${log.painAfter !== '' && log.painAfter !== undefined ? `<div><strong style="color:var(--g-text)">Đau sau tập:</strong> <span class="mono font-bold">${esc(log.painAfter)}/10</span></div>` : ''}
+      ${log.note ? `<div><strong style="color:var(--g-text)">Ghi chú:</strong> ${esc(log.note)}</div>` : ''}
     </div>` : ''}
 
-    <div class="flex flex-wrap items-center gap-1.5">
-      <button type="button" onclick="quickMarkDaily('${p.id}','done')" class="px-3 py-2 rounded-xl text-xs font-bold ${dayStatus==='done'?'phcn-btn-primary':'phcn-btn-soft'}">${dayStatus==='done'?'✓ Đã tập':'✓ Chấm đã tập'}</button>
-      <button type="button" onclick="quickMarkDaily('${p.id}','rest')" class="px-3 py-2 rounded-xl text-xs font-bold ${dayStatus==='rest'?'st-due':'phcn-btn-outline'}">⏸ Nghỉ tập</button>
-      ${dayStatus !== 'pending' ? `<button type="button" onclick="quickMarkDaily('${p.id}','pending')" class="px-2.5 py-2 rounded-xl text-xs font-semibold phcn-btn-outline">↺ Chưa tập</button>` : ''}
-      <button type="button" onclick="dailyExpandedPtId = dailyExpandedPtId==='${p.id}' ? '' : '${p.id}'; render();" class="px-2.5 py-2 rounded-xl text-xs font-semibold phcn-btn-outline ml-auto">${expanded ? 'Thu gọn ▲' : 'Ghi chi tiết ▾'}</button>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" onclick="quickMarkDaily('${p.id}','done')" class="h-10 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 ${dayStatus==='done'?'phcn-btn-primary':'phcn-btn-soft'}">${ICONS.check}<span>${dayStatus==='done'?'Đã tập':'Chấm đã tập'}</span></button>
+      <button type="button" onclick="quickMarkDaily('${p.id}','rest')" class="h-10 px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 ${dayStatus==='rest'?'st-due':'phcn-btn-outline'}">${ICONS.pause}<span>Nghỉ tập</span></button>
+      ${dayStatus !== 'pending' ? `<button type="button" onclick="quickMarkDaily('${p.id}','pending')" class="h-10 px-2.5 rounded-xl text-xs font-semibold phcn-btn-outline">Hoàn tác</button>` : ''}
+      <button type="button" onclick="dailyExpandedPtId = dailyExpandedPtId==='${p.id}' ? '' : '${p.id}'; render();" class="h-10 px-3 rounded-xl text-xs font-semibold phcn-btn-outline ml-auto">${expanded ? 'Thu gọn ▲' : 'Ghi chi tiết ▾'}</button>
     </div>
 
-    ${expanded ? `<div class="p-3 rounded-xl bg-white border border-[var(--g-border-strong)] space-y-2 text-xs">
-      <div class="space-y-1">
-        <label class="block font-semibold">Nội dung bài tập ngày ${esc(dailyDate)}
-          <textarea rows="2" oninput="updateDailyDetail('${p.id}','content',this.value)" placeholder="Ghi nhanh hoặc chạm bài tập gợi ý bên dưới..." class="phcn-input w-full p-2 mt-1 font-normal">${esc(log?.content || '')}</textarea></label>
-        <div class="flex flex-wrap gap-1">
-          ${cond.exercises.slice(0, 8).map(e => `<button type="button" onclick="appendDailyExercise('${p.id}','${esc(e.name).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-[11px] phcn-btn-soft">+ ${esc(e.name)}</button>`).join('')}
+    ${expanded ? `<div class="p-3.5 rounded-xl bg-white border space-y-2.5 text-xs" style="border-color:var(--g-border-strong)">
+      <div class="space-y-1.5">
+        <label class="block font-bold" style="color:var(--g-text)">Nội dung bài tập ngày ${esc(dailyDate)}
+          <textarea rows="2" oninput="updateDailyDetail('${p.id}','content',this.value)" placeholder="Ghi nhanh hoặc chạm bài tập gợi ý bên dưới..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(log?.content || '')}</textarea></label>
+        <div class="flex flex-wrap gap-1.5">
+          ${cond.exercises.slice(0, 8).map(e => `<button type="button" onclick="appendDailyExercise('${p.id}','${esc(e.name).replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold phcn-btn-soft">+ ${esc(e.name)}</button>`).join('')}
         </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-        <label class="block font-semibold">Đau sau tập (0–10)
+        <label class="block font-bold" style="color:var(--g-text)">Đau sau tập (0–10)
           <input type="number" min="0" max="10" value="${esc(log?.painAfter ?? '')}" oninput="updateDailyDetail('${p.id}','painAfter',this.value)" placeholder="0–10" class="phcn-input w-full h-10 px-2.5 mt-1 font-normal" /></label>
-        <label class="block font-semibold sm:col-span-2">Ghi chú tiến triển
+        <label class="block font-bold sm:col-span-2" style="color:var(--g-text)">Ghi chú tiến triển
           <input value="${esc(log?.note || '')}" oninput="updateDailyDetail('${p.id}','note',this.value)" placeholder="VD: Tập tốt, không sưng, đi vững hơn..." class="phcn-input w-full h-10 px-2.5 mt-1 font-normal" /></label>
       </div>
-      <div class="text-[11px]" style="color:var(--g-primary)">✓ Tự động lưu &amp; liên kết ngay vào Nhật ký tập của bệnh nhân.</div>
+      <div class="text-[11px] font-medium" style="color:var(--g-primary)">Tự động lưu &amp; liên kết ngay vào Nhật ký tập của bệnh nhân.</div>
     </div>` : ''}
 
-    <div class="flex flex-wrap gap-1.5 pt-1.5 border-t border-[var(--g-border)]/70">
-      <button type="button" onclick="selectedPtId='${p.id}'; condTab='icf'; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">1. ICF</button>
-      <button type="button" onclick="selectedPtId='${p.id}'; condTab='tests'; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-bold">2. Test</button>
-      <button type="button" onclick="selectedPtId='${p.id}'; condTab='goals'; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">3. Mục tiêu</button>
-      <button type="button" onclick="selectedPtId='${p.id}'; condTab='logs'; logDraft=null; go('conditions','${cond.id}');" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Nhật ký (${logCnt})</button>
+    <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[var(--g-border)]">
+      <button type="button" onclick="startQuickTestForPatient('${p.id}')" class="px-2.5 py-1.5 rounded-lg phcn-btn-primary text-[11px] font-bold inline-flex items-center gap-1">${ICONS.play}<span>Test ngay</span></button>
+      <button type="button" onclick="selectedPtId='${p.id}'; condTab='icf'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-lg phcn-btn-soft text-[11px] font-semibold">1. ICF</button>
+      <button type="button" onclick="selectedPtId='${p.id}'; condTab='tests'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-[11px] font-semibold">2. Test</button>
+      <button type="button" onclick="selectedPtId='${p.id}'; condTab='goals'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-[11px] font-semibold">3. Mục tiêu</button>
+      <button type="button" onclick="selectedPtId='${p.id}'; condTab='logs'; logDraft=null; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-[11px] font-semibold">Nhật ký (${logCnt})</button>
     </div>
   </div>`;
 }
@@ -2725,8 +2951,8 @@ function viewDaily() {
   const filtered = filterDailyRows(allRows);
   const statusOrder = { pending: 0, done: 1, rest: 2 };
   const sorted = [...filtered].sort((a, b) => statusOrder[a.dayStatus] - statusOrder[b.dayStatus]);
+  const pct = counts.all ? Math.round((counts.done / counts.all) * 100) : 0;
 
-  // Build grouped-by-therapist buckets if needed
   const ktvGroups = [];
   if (dailyViewMode === 'by_therapist') {
     const map = new Map();
@@ -2739,43 +2965,51 @@ function viewDaily() {
     ktvGroups.sort((a, b) => (a.name === 'Chưa phân công KTV' ? 1 : b.name === 'Chưa phân công KTV' ? -1 : a.name.localeCompare(b.name, 'vi')));
   }
 
-  return `<div class="space-y-3.5">
-    <div class="flex flex-wrap items-center justify-between gap-2">
+  return `<div class="space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2.5">
       <div>
-        <h1 class="text-lg font-extrabold">📅 Bệnh nhân &amp; Người tập theo ngày</h1>
-        <div class="text-xs font-semibold" style="color:var(--g-primary)">${esc(fmtViDate(dateStr))}${dateStr === todayStr() ? ' • Hôm nay' : ''}</div>
+        <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-primary)">${esc(fmtViDate(dateStr))}${dateStr === todayStr() ? ' • Hôm nay' : ''}</div>
+        <h1 class="text-xl font-extrabold tracking-tight" style="color:var(--g-text)">Lịch tập theo ngày</h1>
       </div>
       <div class="flex flex-wrap gap-1.5">
-        <button type="button" onclick="openDailyReport()" class="px-3 py-2 rounded-xl phcn-btn-soft text-xs font-bold">🖨️ In / PDF ngày</button>
-        <button type="button" onclick="openSyncModal()" class="px-3 py-2 rounded-xl phcn-btn-outline text-xs font-bold">${syncCfg.enabled ? '☁️ Đã liên kết' : '☁️ Liên kết máy'}</button>
+        <button type="button" onclick="openDailyReport()" class="h-9 px-3 rounded-xl phcn-btn-soft text-xs font-bold inline-flex items-center gap-1.5">${ICONS.printer}<span>In / PDF</span></button>
+        <button type="button" onclick="openSyncModal()" class="h-9 px-3 rounded-xl phcn-btn-outline text-xs font-bold inline-flex items-center gap-1.5">${ICONS.cloud}<span>${syncCfg.enabled ? 'Đã liên kết' : 'Liên kết'}</span></button>
       </div>
     </div>
 
-    <div class="phcn-card p-3.5 space-y-3">
+    <div class="phcn-card p-4 space-y-3.5">
       <div class="flex flex-wrap items-center gap-1.5">
-        <button type="button" onclick="dailyDate=shiftDateStr(dailyDate,-1); dailyExpandedPtId=''; render();" class="px-3 tap rounded-xl phcn-btn-outline text-xs font-bold">◀ Trước</button>
-        <input type="date" value="${esc(dateStr)}" onchange="dailyDate=this.value||todayStr(); dailyExpandedPtId=''; render();" class="phcn-input tap px-2.5 text-sm font-bold flex-1 min-w-[140px]" />
-        <button type="button" onclick="dailyDate=todayStr(); dailyExpandedPtId=''; render();" class="px-3 tap rounded-xl ${dateStr===todayStr()?'phcn-btn-primary':'phcn-btn-soft'} text-xs font-bold">Hôm nay</button>
-        <button type="button" onclick="dailyDate=shiftDateStr(dailyDate,1); dailyExpandedPtId=''; render();" class="px-3 tap rounded-xl phcn-btn-outline text-xs font-bold">Sau ▶</button>
+        <button type="button" onclick="dailyDate=shiftDateStr(dailyDate,-1); dailyExpandedPtId=''; render();" class="px-3 h-10 rounded-xl phcn-btn-outline text-xs font-bold">◀ Trước</button>
+        <input type="date" value="${esc(dateStr)}" onchange="dailyDate=this.value||todayStr(); dailyExpandedPtId=''; render();" class="phcn-input h-10 px-3 text-sm font-bold flex-1 min-w-[140px]" />
+        <button type="button" onclick="dailyDate=todayStr(); dailyExpandedPtId=''; render();" class="px-3 h-10 rounded-xl ${dateStr===todayStr()?'phcn-btn-primary':'phcn-btn-soft'} text-xs font-bold">Hôm nay</button>
+        <button type="button" onclick="dailyDate=shiftDateStr(dailyDate,1); dailyExpandedPtId=''; render();" class="px-3 h-10 rounded-xl phcn-btn-outline text-xs font-bold">Sau ▶</button>
       </div>
 
-      <div class="p-2.5 rounded-xl border space-y-2" style="background:var(--g-soft);border-color:var(--g-border)">
+      ${counts.all ? `<div class="space-y-1">
+        <div class="flex items-center justify-between text-[11px] font-semibold" style="color:var(--g-muted)">
+          <span>Tiến độ buổi tập ngày ${esc(dateStr)}</span>
+          <span class="mono font-bold" style="color:var(--g-primary)">${counts.done}/${counts.all} (${pct}%)</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      </div>` : ''}
+
+      <div class="p-3 rounded-xl border space-y-2.5" style="background:var(--g-bg);border-color:var(--g-border)">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold shrink-0" style="color:var(--g-primary)">🩺 KTV đang chấm nhanh:</span>
-          <select onchange="setDailyActiveTherapist(this.value)" class="phcn-input h-10 px-2.5 text-xs font-bold flex-1 min-w-[150px]">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold shrink-0" style="color:var(--g-primary)">${ICONS.user}<span>KTV chấm nhanh:</span></span>
+          <select onchange="setDailyActiveTherapist(this.value)" class="phcn-input h-10 px-2.5 text-xs font-bold flex-1 min-w-[150px] bg-white">
             <option value="" ${!dailyActiveTherapist ? 'selected' : ''}>— Chọn tên KTV của bạn —</option>
             ${therapists.map(k => `<option value="${esc(k)}" ${dailyActiveTherapist === k ? 'selected' : ''}>${esc(k)}</option>`).join('')}
             <option value="__add__">+ Thêm / Quản lý KTV...</option>
           </select>
-          <button type="button" onclick="dailyAddingTherapist=!dailyAddingTherapist; render(); if(dailyAddingTherapist) setTimeout(function(){var el=document.getElementById('daily-new-ktv'); if(el) el.focus();},20);" class="px-3 h-10 rounded-xl text-xs font-bold shrink-0 ${dailyAddingTherapist?'phcn-btn-primary':'bg-white border border-[var(--g-border-strong)]'}" style="${dailyAddingTherapist?'':'color:var(--g-primary)'}">${dailyAddingTherapist ? 'Đóng QL KTV ▲' : '+ Thêm / Xóa KTV'}</button>
+          <button type="button" onclick="dailyAddingTherapist=!dailyAddingTherapist; render(); if(dailyAddingTherapist) setTimeout(function(){var el=document.getElementById('daily-new-ktv'); if(el) el.focus();},20);" class="px-3 h-10 rounded-xl text-xs font-bold shrink-0 ${dailyAddingTherapist?'phcn-btn-primary':'phcn-btn-soft'}">${dailyAddingTherapist ? 'Đóng QL KTV ▲' : '+ Thêm / Xóa KTV'}</button>
         </div>
-        ${dailyAddingTherapist ? `<div class="p-2.5 rounded-xl bg-white border border-[var(--g-border)] space-y-2.5">
+        ${dailyAddingTherapist ? `<div class="p-3 rounded-xl bg-white border border-[var(--g-border)] space-y-2.5">
           <div class="flex gap-1.5 items-center">
             <input id="daily-new-ktv" value="${esc(dailyNewTherapist)}" oninput="dailyNewTherapist=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddDailyTherapist();}" placeholder="Nhập tên KTV mới (VD: KTV An, KTV Lan...)" class="phcn-input flex-1 min-w-0 h-10 px-3 text-xs" />
             <button type="button" onclick="confirmAddDailyTherapist()" class="px-3.5 h-10 rounded-xl phcn-btn-primary text-xs font-bold shrink-0">+ Thêm</button>
           </div>
           <div class="space-y-1.5">
-            <div class="text-[11px] font-bold" style="color:var(--g-muted)">Danh sách KTV hiện có (${therapists.length}) — chạm tên để chọn, bấm ✕ để xóa:</div>
+            <div class="text-[11px] font-semibold" style="color:var(--g-muted)">Danh sách KTV hiện có (${therapists.length}) — chạm tên để chọn, bấm ✕ để xóa:</div>
             ${therapists.length ? `<div class="flex flex-wrap gap-1.5">
               ${therapists.map(k => {
                 const isAct = dailyActiveTherapist === k;
@@ -2790,17 +3024,17 @@ function viewDaily() {
         </div>` : ''}
       </div>
 
-      <div class="grid grid-cols-4 gap-1.5">
+      <div class="grid grid-cols-4 gap-2">
         ${[
-          ['all', 'Tổng BN', counts.all, 'var(--g-text)', 'var(--g-bg)'],
-          ['pending', 'Chưa tập', counts.pending, '#0369a1', '#e0f2fe'],
-          ['done', 'Đã tập', counts.done, '#15803d', '#dcfce7'],
-          ['rest', 'Nghỉ tập', counts.rest, '#b45309', '#fef3c7'],
-        ].map(([k, lbl, cnt, col, bg]) => {
+          ['all', 'Tổng BN', counts.all, 'var(--g-text)', 'var(--g-bg)', '#64748b'],
+          ['pending', 'Chưa tập', counts.pending, '#0369a1', '#f0f9ff', '#0284c7'],
+          ['done', 'Đã tập', counts.done, '#15803d', '#ecfdf5', '#15803d'],
+          ['rest', 'Nghỉ tập', counts.rest, '#b45309', '#fffbeb', '#d97706'],
+        ].map(([k, lbl, cnt, col, bg, dot]) => {
           const active = dailyStatusFilter === k;
-          return `<button type="button" onclick="dailyStatusFilter='${k}'; render();" class="p-2 rounded-xl border text-center transition" style="background:${active?bg:'#ffffff'};border-color:${active?col:'var(--g-border)'};${active?'box-shadow:0 0 0 2px rgba(21,128,61,0.14);':''}">
-            <div class="text-[11px] font-bold" style="color:${col}">${lbl}</div>
-            <div class="mono text-lg sm:text-xl font-extrabold" style="color:${col}">${cnt}</div>
+          return `<button type="button" onclick="dailyStatusFilter='${k}'; render();" class="p-2.5 rounded-xl border text-center transition" style="background:${active?bg:'#ffffff'};border-color:${active?dot:'var(--g-border)'};${active?'box-shadow:0 0 0 2px rgba(21,128,61,0.12);':''}">
+            <div class="inline-flex items-center justify-center gap-1 text-[11px] font-bold" style="color:${col}"><span class="w-1.5 h-1.5 rounded-full" style="background:${dot}"></span>${lbl}</div>
+            <div class="mono text-lg sm:text-xl font-extrabold mt-0.5" style="color:${col}">${cnt}</div>
           </button>`;
         }).join('')}
       </div>
@@ -2809,25 +3043,28 @@ function viewDaily() {
         ${(() => {
           const activeFilterCnt = (dailyTherapistFilter !== 'all' ? 1 : 0) + (dailyDeptFilter !== 'all' ? 1 : 0) + (dailyViewMode === 'by_therapist' ? 1 : 0) + (dailyShowDischarged ? 1 : 0);
           return `
-        <div class="flex items-center gap-1.5">
-          <input id="daily-search" type="search" value="${esc(dailySearch)}" oninput="dailySearch=this.value; render(); setTimeout(function(){var el=document.getElementById('daily-search'); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);}},0);" placeholder="🔎 Tìm tên BN, KTV, khoa..." class="phcn-input flex-1 min-w-0 tap px-3 text-xs sm:text-sm" />
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 min-w-0">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color:var(--g-muted)">${ICONS.search}</span>
+            <input id="daily-search" type="search" value="${esc(dailySearch)}" oninput="dailySearch=this.value; render(); setTimeout(function(){var el=document.getElementById('daily-search'); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);}},0);" placeholder="Tìm tên BN, KTV, khoa..." class="phcn-input w-full tap pl-9 pr-3 text-xs sm:text-sm" />
+          </div>
           ${dailySearch ? `<button type="button" onclick="dailySearch=''; render();" class="px-2.5 tap rounded-xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
-          <button type="button" onclick="dailyShowFilters=!dailyShowFilters; render();" class="px-3 tap rounded-xl text-xs font-bold shrink-0 ${(dailyShowFilters || activeFilterCnt)?'phcn-btn-soft':'phcn-btn-outline'}">🎛️ Lọc${activeFilterCnt?` (${activeFilterCnt})`:''} ${dailyShowFilters?'▲':'▾'}</button>
+          <button type="button" onclick="dailyShowFilters=!dailyShowFilters; render();" class="px-3 tap rounded-xl text-xs font-bold shrink-0 inline-flex items-center gap-1.5 ${(dailyShowFilters || activeFilterCnt)?'phcn-btn-soft':'phcn-btn-outline'}">${ICONS.sliders}<span>Lọc${activeFilterCnt?` (${activeFilterCnt})`:''}</span></button>
         </div>
-        ${dailyShowFilters ? `<div class="p-2.5 rounded-xl border space-y-2 text-xs" style="background:var(--g-bg);border-color:var(--g-border)">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-            <select onchange="dailyTherapistFilter=this.value; render();" class="phcn-input h-10 px-2 font-semibold">
+        ${dailyShowFilters ? `<div class="p-3 rounded-xl border space-y-2.5 text-xs" style="background:var(--g-bg);border-color:var(--g-border)">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select onchange="dailyTherapistFilter=this.value; render();" class="phcn-input h-10 px-2.5 font-semibold bg-white">
               <option value="all" ${dailyTherapistFilter==='all'?'selected':''}>Tất cả KTV / Người tập</option>
               <option value="__none__" ${dailyTherapistFilter==='__none__'?'selected':''}>Chưa phân công KTV</option>
               ${therapists.map(k => `<option value="${esc(k)}" ${dailyTherapistFilter===k?'selected':''}>KTV: ${esc(k)}</option>`).join('')}
             </select>
-            <select onchange="dailyDeptFilter=this.value; render();" class="phcn-input h-10 px-2 font-semibold">
+            <select onchange="dailyDeptFilter=this.value; render();" class="phcn-input h-10 px-2.5 font-semibold bg-white">
               <option value="all" ${dailyDeptFilter==='all'?'selected':''}>Tất cả khoa</option>
               ${depts.map(d => `<option value="${esc(d)}" ${dailyDeptFilter===d?'selected':''}>Khoa ${esc(d)}</option>`).join('')}
             </select>
-            <div class="flex gap-1">
-              <button type="button" onclick="dailyViewMode='list'; render();" class="flex-1 h-10 rounded-xl text-xs font-bold ${dailyViewMode==='list'?'phcn-chip-active':'phcn-chip'}">Danh sách BN</button>
-              <button type="button" onclick="dailyViewMode='by_therapist'; render();" class="flex-1 h-10 rounded-xl text-xs font-bold ${dailyViewMode==='by_therapist'?'phcn-chip-active':'phcn-chip'}">Nhóm theo KTV</button>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="dailyViewMode='list'; render();" class="flex-1 h-10 rounded-xl text-xs font-bold ${dailyViewMode==='list'?'phcn-chip-active':'phcn-chip'}">Danh sách</button>
+              <button type="button" onclick="dailyViewMode='by_therapist'; render();" class="flex-1 h-10 rounded-xl text-xs font-bold ${dailyViewMode==='by_therapist'?'phcn-chip-active':'phcn-chip'}">Theo KTV</button>
             </div>
           </div>
           <div class="flex items-center justify-between text-[11px]" style="color:var(--g-muted)">
@@ -2839,25 +3076,26 @@ function viewDaily() {
           </div>
         </div>` : ''}
         <div class="flex items-center justify-between text-[11px]" style="color:var(--g-muted)">
-          <span>Hiển thị <strong>${sorted.length}</strong> / ${allRows.length} bệnh nhân</span>
-          <button type="button" onclick="dailyViewMode = dailyViewMode==='by_therapist' ? 'list' : 'by_therapist'; render();" class="font-bold underline" style="color:var(--g-primary)">${dailyViewMode==='by_therapist'?'Xem dạng danh sách':'Xem nhóm theo KTV'}</button>
+          <span>Hiển thị <strong style="color:var(--g-text)">${sorted.length}</strong> / ${allRows.length} bệnh nhân</span>
+          <button type="button" onclick="dailyViewMode = dailyViewMode==='by_therapist' ? 'list' : 'by_therapist'; render();" class="font-bold hover:underline" style="color:var(--g-primary)">${dailyViewMode==='by_therapist'?'Xem dạng danh sách':'Xem nhóm theo KTV'}</button>
         </div>`;
         })()}
       </div>
     </div>
 
-    ${!state.patients.length ? `<div class="phcn-card p-6 text-center space-y-2.5 text-xs" style="color:var(--g-muted)">
-      <div>Chưa có bệnh nhân nào. Hãy thêm bệnh nhân hoặc đồng bộ từ máy khác.</div>
+    ${!state.patients.length ? `<div class="phcn-card p-6 text-center space-y-3 text-xs" style="color:var(--g-muted)">
+      <div class="text-sm font-bold" style="color:var(--g-text)">Chưa có bệnh nhân trong lịch hôm nay</div>
+      <div>Thêm bệnh nhân mới hoặc đồng bộ dữ liệu từ máy khác.</div>
       <div class="flex justify-center gap-2">
-        <button type="button" onclick="go('patients')" class="px-4 py-2 rounded-xl phcn-btn-primary font-bold">+ Thêm bệnh nhân</button>
-        <button type="button" onclick="openSyncModal()" class="px-4 py-2 rounded-xl phcn-btn-soft font-bold">☁️ Đồng bộ máy khác</button>
+        <button type="button" onclick="openNewPatientForm()" class="px-4 h-10 rounded-xl phcn-btn-primary font-bold inline-flex items-center gap-1.5">${ICONS.userPlus}<span>Thêm bệnh nhân</span></button>
+        <button type="button" onclick="openSyncModal()" class="px-4 h-10 rounded-xl phcn-btn-soft font-bold inline-flex items-center gap-1.5">${ICONS.cloud}<span>Đồng bộ</span></button>
       </div>
     </div>` : !sorted.length ? `<div class="phcn-card p-6 text-center text-xs" style="color:var(--g-muted)">Không có bệnh nhân nào khớp bộ lọc ngày ${esc(dateStr)}.</div>`
     : dailyViewMode === 'by_therapist' ? `<div class="space-y-4">
-      ${ktvGroups.map(g => `<section class="space-y-2">
-        <div class="flex items-center justify-between px-3 py-2 rounded-xl border" style="background:var(--g-soft);border-color:var(--g-border-strong)">
-          <strong class="text-xs sm:text-sm" style="color:var(--g-primary)">🩺 ${esc(g.name)}</strong>
-          <span class="mono text-xs font-extrabold px-2 py-0.5 rounded-full bg-white border border-[var(--g-border)]" style="color:var(--g-primary)">${g.done}/${g.items.length} đã tập</span>
+      ${ktvGroups.map(g => `<section class="space-y-2.5">
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border" style="background:var(--g-soft);border-color:var(--g-border-strong)">
+          <span class="inline-flex items-center gap-2 font-extrabold text-xs sm:text-sm" style="color:var(--g-primary)">${ICONS.user}<span>${esc(g.name)}</span></span>
+          <span class="mono text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white border border-[var(--g-border)]" style="color:var(--g-primary)">${g.done}/${g.items.length} đã tập</span>
         </div>
         <div class="space-y-2.5">${g.items.map(r => renderDailyCard(r, therapists)).join('')}</div>
       </section>`).join('')}
@@ -2968,34 +3206,37 @@ function viewPatients() {
   const therapists = getAllTherapists();
 
   return `<div class="space-y-4">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <h1 class="text-lg font-extrabold">👤 Bệnh nhân (${state.patients.length})</h1>
+    <div class="flex flex-wrap items-center justify-between gap-2.5">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-primary)">Quản lý hồ sơ</div>
+        <h1 class="text-xl font-extrabold tracking-tight" style="color:var(--g-text)">Bệnh nhân <span class="mono font-bold text-base" style="color:var(--g-muted)">(${state.patients.length})</span></h1>
+      </div>
       <div class="flex flex-wrap gap-1.5">
-        ${!state.patients.length ? `<button onclick="loadDemo()" class="px-3 py-2 rounded-xl phcn-btn-soft text-xs font-bold">✨ Dữ liệu mẫu</button>` : ''}
-        <button onclick="editingPtId=null; pfDraft=null; showPtForm=${formOpen && !editPt ? 'false' : 'true'}; render();" class="px-3.5 py-2 rounded-xl phcn-btn-primary text-xs font-bold">${formOpen && !editPt ? 'Đóng form' : '+ Thêm bệnh nhân'}</button>
+        ${!state.patients.length ? `<button onclick="loadDemo()" class="h-10 px-3.5 rounded-xl phcn-btn-soft text-xs font-bold">Dữ liệu mẫu</button>` : ''}
+        <button onclick="editingPtId=null; pfDraft=null; showPtForm=${formOpen && !editPt ? 'false' : 'true'}; render();" class="h-10 px-4 rounded-xl phcn-btn-primary text-xs font-bold inline-flex items-center gap-1.5">${formOpen && !editPt ? '<span>Đóng form</span>' : `${ICONS.userPlus}<span>Thêm bệnh nhân</span>`}</button>
       </div>
     </div>
 
-    ${formOpen ? `<div class="phcn-card p-4 space-y-3 text-xs">
+    ${formOpen ? `<div class="phcn-card p-4 sm:p-5 space-y-3.5 text-xs">
       <div class="flex items-center justify-between">
         <div>
-          <div class="font-extrabold text-sm">${editPt ? 'Cập nhật hồ sơ bệnh nhân' : 'Thêm bệnh nhân mới'}</div>
-          <div class="text-[11px]" style="color:var(--g-muted)">Chỉ cần điền Tên và Bệnh lý là lưu được ngay.</div>
+          <div class="font-extrabold text-sm sm:text-base" style="color:var(--g-text)">${editPt ? 'Cập nhật hồ sơ bệnh nhân' : 'Thêm bệnh nhân mới'}</div>
+          <div class="text-[11px] mt-0.5" style="color:var(--g-muted)">Chỉ cần điền Họ tên và Bệnh lý là lưu được ngay.</div>
         </div>
-        ${(editPt || state.patients.length > 0) ? `<button onclick="editingPtId=null; showPtForm=false; pfDraft=null; render();" class="text-xs underline shrink-0" style="color:var(--g-muted)">${editPt?'Hủy':'Đóng'}</button>` : ''}
+        ${(editPt || state.patients.length > 0) ? `<button onclick="editingPtId=null; showPtForm=false; pfDraft=null; render();" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-xs font-semibold shrink-0">${editPt?'Hủy':'Đóng'}</button>` : ''}
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <label class="block font-semibold">Họ tên / Định danh *<input id="pf-name" value="${esc(pfDraft.name)}" oninput="pfDraft.name=this.value" placeholder="VD: Nguyễn Văn A" class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="block font-bold" style="color:var(--g-text)">Họ tên / Định danh *<input id="pf-name" value="${esc(pfDraft.name)}" oninput="pfDraft.name=this.value" placeholder="VD: Nguyễn Văn A" class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
         <div class="grid grid-cols-2 gap-2">
-          <label class="block font-semibold">Tuổi<input id="pf-age" type="number" min="0" max="120" value="${esc(pfDraft.age)}" oninput="pfDraft.age=this.value" placeholder="VD: 55" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal" /></label>
-          <label class="block font-semibold">Giới tính<select id="pf-gender" onchange="pfDraft.gender=this.value" class="phcn-input w-full tap px-2 mt-1 text-sm font-normal">
+          <label class="block font-bold" style="color:var(--g-text)">Tuổi<input id="pf-age" type="number" min="0" max="120" value="${esc(pfDraft.age)}" oninput="pfDraft.age=this.value" placeholder="VD: 55" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal" /></label>
+          <label class="block font-bold" style="color:var(--g-text)">Giới tính<select id="pf-gender" onchange="pfDraft.gender=this.value" class="phcn-input w-full tap px-2 mt-1 text-sm font-normal">
             <option value="male" ${pfDraft.gender==='male'?'selected':''}>Nam</option>
             <option value="female" ${pfDraft.gender==='female'?'selected':''}>Nữ</option>
             <option value="other" ${pfDraft.gender==='other'?'selected':''}>Khác</option>
           </select></label>
         </div>
         <div class="space-y-1.5">
-          <label class="block font-semibold">Khoa điều trị</label>
+          <label class="block font-bold" style="color:var(--g-text)">Khoa điều trị</label>
           <div class="flex gap-1.5 items-center">
             <select id="pf-dept" onchange="onDeptSelect(this.value)" class="phcn-input flex-1 min-w-0 tap px-2.5 text-sm font-normal">
               <option value="" ${!pfDraft.department?'selected':''}>— Chọn khoa —</option>
@@ -3011,65 +3252,65 @@ function viewPatients() {
           </div>` : ''}
         </div>
         <div class="space-y-1.5">
-          <label class="block font-semibold">KTV / Người tập phụ trách</label>
+          <label class="block font-bold" style="color:var(--g-text)">KTV / Người tập phụ trách</label>
           <div class="flex gap-1.5 items-center">
             <input id="pf-therapist" value="${esc(pfDraft.assignedTherapist||'')}" oninput="pfDraft.assignedTherapist=this.value" placeholder="Nhập hoặc chọn tên KTV..." class="phcn-input flex-1 min-w-0 tap px-3 text-sm font-normal" />
             <button type="button" onclick="var v=(pfDraft.assignedTherapist||'').trim(); if(!v){toast('Nhập tên KTV trước.');}else{addTherapistName(v); saveState(); toast('Đã thêm KTV &quot;'+v+'&quot; vào danh sách!'); render();}" class="px-3 tap rounded-xl phcn-btn-soft text-xs font-bold shrink-0">+ Lưu KTV</button>
           </div>
-          ${therapists.length ? `<div class="flex flex-wrap gap-1">
+          ${therapists.length ? `<div class="flex flex-wrap gap-1.5">
             ${therapists.map(k => {
               const safeK = esc(k).replace(/'/g, "\\'");
               const sel = pfDraft.assignedTherapist === k;
               return `<span class="inline-flex items-center rounded-full border text-[11px] font-semibold overflow-hidden" style="background:${sel?'var(--g-primary)':'var(--g-soft)'};border-color:${sel?'var(--g-primary)':'var(--g-border)'};color:${sel?'#ffffff':'var(--g-primary)'}">
-                <button type="button" onclick="pfDraft.assignedTherapist='${safeK}'; render();" class="px-2 py-0.5 font-semibold">${esc(k)}</button>
-                <button type="button" onclick="deleteTherapistName('${safeK}')" title="Xóa ${esc(k)}" class="px-1.5 py-0.5 font-bold border-l" style="border-color:${sel?'rgba(255,255,255,0.3)':'var(--g-border)'};color:${sel?'#fecaca':'#b91c1c'}">✕</button>
+                <button type="button" onclick="pfDraft.assignedTherapist='${safeK}'; render();" class="px-2.5 py-1 font-semibold">${esc(k)}</button>
+                <button type="button" onclick="deleteTherapistName('${safeK}')" title="Xóa ${esc(k)}" class="px-1.5 py-1 font-bold border-l" style="border-color:${sel?'rgba(255,255,255,0.3)':'var(--g-border)'};color:${sel?'#fecaca':'#b91c1c'}">✕</button>
               </span>`;
             }).join('')}
           </div>` : ''}
         </div>
-        <label class="block font-semibold">1. Nhóm bệnh / Chuyên khoa<select id="pf-group" onchange="onFormGroupChange(this.value)" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
+        <label class="block font-bold" style="color:var(--g-text)">1. Nhóm bệnh / Chuyên khoa<select id="pf-group" onchange="onFormGroupChange(this.value)" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
           ${CONDITION_GROUPS.map(g => `<option value="${g.id}" ${pfDraft.groupId===g.id?'selected':''}>${g.name}</option>`).join('')}
         </select></label>
         <div class="space-y-1">
-          <label class="block font-semibold">2. Bệnh cụ thể (nhập hoặc chọn gợi ý)<input id="pf-cond-text" value="${esc(pfDraft.conditionText||'')}" onfocus="pfDraft.showCondSug=true; var b=document.getElementById('pf-cond-sug-box'); if(b) b.innerHTML=renderCondTextSuggestions();" oninput="onCondTextInput(this.value)" placeholder="VD: Khớp gối, Đột quỵ, Gãy xương..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
+          <label class="block font-bold" style="color:var(--g-text)">2. Bệnh cụ thể (nhập hoặc chọn gợi ý)<input id="pf-cond-text" value="${esc(pfDraft.conditionText||'')}" onfocus="pfDraft.showCondSug=true; var b=document.getElementById('pf-cond-sug-box'); if(b) b.innerHTML=renderCondTextSuggestions();" oninput="onCondTextInput(this.value)" placeholder="VD: Khớp gối, Đột quỵ, Gãy xương..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
           <div id="pf-cond-sug-box">${renderCondTextSuggestions()}</div>
         </div>
-        <div class="sm:col-span-2 space-y-1">
-          <label class="block font-semibold">Ngày hẹn test lại / tái khám</label>
+        <div class="sm:col-span-2 space-y-1.5">
+          <label class="block font-bold" style="color:var(--g-text)">Ngày hẹn test lại / tái khám</label>
           <div class="flex flex-wrap gap-1.5 items-center">
             <input id="pf-retest" type="date" value="${esc(pfDraft.retestDate)}" oninput="pfDraft.retestDate=this.value" class="phcn-input tap px-2.5 text-sm font-normal flex-1 min-w-[130px]" />
-            <button type="button" onclick="pfDraft.retestDate=addDaysStr(7); render();" class="px-2.5 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+7 ngày</button>
-            <button type="button" onclick="pfDraft.retestDate=addDaysStr(14); render();" class="px-2.5 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+14 ngày</button>
-            <button type="button" onclick="pfDraft.retestDate=addDaysStr(30); render();" class="px-2.5 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+30 ngày</button>
+            <button type="button" onclick="pfDraft.retestDate=addDaysStr(7); render();" class="px-3 h-10 rounded-xl phcn-btn-soft text-xs font-bold">+7 ngày</button>
+            <button type="button" onclick="pfDraft.retestDate=addDaysStr(14); render();" class="px-3 h-10 rounded-xl phcn-btn-soft text-xs font-bold">+14 ngày</button>
+            <button type="button" onclick="pfDraft.retestDate=addDaysStr(30); render();" class="px-3 h-10 rounded-xl phcn-btn-soft text-xs font-bold">+30 ngày</button>
           </div>
         </div>
 
         <div class="sm:col-span-2 pt-1">
-          <button type="button" onclick="pfDraft.showMore=!pfDraft.showMore; render();" class="w-full py-2 px-3 rounded-xl phcn-btn-outline text-xs font-bold flex items-center justify-between">
+          <button type="button" onclick="pfDraft.showMore=!pfDraft.showMore; render();" class="w-full py-2.5 px-3.5 rounded-xl phcn-btn-outline text-xs font-bold flex items-center justify-between">
             <span>${showMoreBox ? 'Thu gọn thông tin chi tiết ▲' : '+ Thêm thông tin chi tiết (Địa chỉ, Chẩn đoán, Gãy xương...) ▾'}</span>
-            <span class="text-[11px] font-normal" style="color:var(--g-muted)">Tùy chọn</span>
+            <span class="text-[11px] font-medium" style="color:var(--g-muted)">Tùy chọn</span>
           </button>
         </div>
 
         ${showMoreBox ? `
-        <label class="block font-semibold">Địa chỉ bệnh nhân<input id="pf-address" value="${esc(pfDraft.address||'')}" oninput="pfDraft.address=this.value" placeholder="VD: Phường/Xã, Quận/Huyện..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
-        <label class="block font-semibold">Trạng thái<select id="pf-status" onchange="pfDraft.status=this.value" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
+        <label class="block font-bold" style="color:var(--g-text)">Địa chỉ bệnh nhân<input id="pf-address" value="${esc(pfDraft.address||'')}" oninput="pfDraft.address=this.value" placeholder="VD: Phường/Xã, Quận/Huyện..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
+        <label class="block font-bold" style="color:var(--g-text)">Trạng thái<select id="pf-status" onchange="pfDraft.status=this.value" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
           <option value="new" ${pfDraft.status==='new'||pfDraft.status==='tested'?'selected':''}>Mới vào</option>
           <option value="due" ${pfDraft.status==='due'?'selected':''}>Đến lúc test lại</option>
           <option value="discharged" ${pfDraft.status==='discharged'?'selected':''}>Đã ra viện</option>
         </select></label>
         <div class="sm:col-span-2 space-y-1.5">
-          <label class="block font-semibold">Chẩn đoán chi tiết<input id="pf-dx" value="${esc(pfDraft.dx)}" oninput="pfDraft.dx=this.value" placeholder="Tự nhập hoặc bấm nút gợi ý bên dưới..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
+          <label class="block font-bold" style="color:var(--g-text)">Chẩn đoán chi tiết<input id="pf-dx" value="${esc(pfDraft.dx)}" oninput="pfDraft.dx=this.value" placeholder="Tự nhập hoặc bấm nút gợi ý bên dưới..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" onclick="pfDraft.showDxSug=!pfDraft.showDxSug; if(pfDraft.showDxSug && !pfDraft.dxSugCondId) pfDraft.dxSugCondId=pfDraft.conditionId; render();" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">
               ${pfDraft.showDxSug ? 'Ẩn gợi ý chẩn đoán ▲' : '+ Chọn gợi ý chẩn đoán ▾'}
             </button>
             ${pfDraft.dx ? `<button type="button" onclick="pfDraft.dx=''; render();" class="px-2.5 py-1.5 rounded-lg text-xs" style="color:var(--g-muted)">Xóa nội dung</button>` : ''}
           </div>
-          ${pfDraft.showDxSug ? `<div class="p-2.5 rounded-xl border space-y-2" style="background:var(--g-bg);border-color:var(--g-border)">
+          ${pfDraft.showDxSug ? `<div class="p-3 rounded-xl border space-y-2" style="background:var(--g-bg);border-color:var(--g-border)">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-[11px] font-bold" style="color:var(--g-muted)">Gợi ý từ mặt bệnh:</span>
-              <select onchange="pfDraft.dxSugCondId=this.value; render();" class="phcn-input h-9 px-2 text-xs font-semibold flex-1 min-w-[160px]">
+              <select onchange="pfDraft.dxSugCondId=this.value; render();" class="phcn-input h-9 px-2 text-xs font-semibold flex-1 min-w-[160px] bg-white">
                 ${CONDITIONS.map(c => `<option value="${c.id}" ${dxSugCid===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
               </select>
             </div>
@@ -3080,14 +3321,14 @@ function viewPatients() {
         </div>
         ${!showFxBox ? `<div class="sm:col-span-2">
           <button type="button" onclick="pfDraft.showFx=true; render();" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">+ Bổ sung thông tin gãy xương (nếu có kèm theo)</button>
-        </div>` : `<div class="sm:col-span-2 p-3 rounded-xl space-y-2.5 border" style="background:var(--g-soft);border-color:var(--g-border-strong);">
+        </div>` : `<div class="sm:col-span-2 p-3.5 rounded-xl space-y-2.5 border" style="background:var(--g-soft);border-color:var(--g-border-strong);">
           <div class="flex items-center justify-between">
-            <strong class="text-xs" style="color:var(--g-primary)">🦴 Đánh giá Gãy xương / Kết hợp xương</strong>
+            <strong class="text-xs" style="color:var(--g-primary)">Đánh giá Gãy xương / Kết hợp xương</strong>
             ${pfDraft.conditionId!=='fracture' ? `<button type="button" onclick="pfDraft.showFx=false; render();" class="text-xs underline" style="color:var(--g-muted)">Ẩn</button>` : ''}
           </div>
           ${[['site','Vị trí gãy','VD: Mâm chày phải, đầu dưới xương quay...'],['type','Kiểu gãy','VD: Gãy kín, chéo, phạm khớp...'],['callus','Mức độ can xương','VD: Can mềm / can cứng tốt...'],['time','Thời gian từ khi gãy / mổ','VD: Tuần 4 sau mổ...'],['fixation','Kiểu kết hợp xương / cố định','VD: Nẹp vít, đinh nội tủy, bó bột...']].map(([k, lbl, ph]) => `
             <div class="space-y-1">
-              <label class="block font-semibold">${lbl}<input value="${esc(pfDraft.fx[k]||'')}" oninput="pfDraft.fx.${k}=this.value" placeholder="${ph}" class="phcn-input w-full h-10 px-2.5 mt-1 text-xs font-normal" /></label>
+              <label class="block font-semibold">${lbl}<input value="${esc(pfDraft.fx[k]||'')}" oninput="pfDraft.fx.${k}=this.value" placeholder="${ph}" class="phcn-input w-full h-10 px-2.5 mt-1 text-xs font-normal bg-white" /></label>
               <div class="flex flex-wrap gap-1">
                 ${(FRACTURE_SUGGESTIONS[k]||[]).map(s => `<button type="button" onclick="appendFx('${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs bg-white border border-[var(--g-border)]" style="color:var(--g-primary)">+ ${esc(s)}</button>`).join('')}
               </div>
@@ -3096,25 +3337,28 @@ function viewPatients() {
         </div>`}
         ` : ''}
       </div>
-      <button onclick="savePatient()" class="w-full tap rounded-xl phcn-btn-primary text-sm font-bold">${editPt ? 'Lưu cập nhật' : '✓ Lưu bệnh nhân'}</button>
+      <button onclick="savePatient()" class="w-full tap rounded-xl phcn-btn-primary text-sm font-bold">${editPt ? 'Lưu cập nhật' : 'Lưu hồ sơ bệnh nhân'}</button>
     </div>` : ''}
 
-    ${state.patients.length ? `<div class="flex items-center gap-1.5">
-      <input id="pt-search" type="search" value="${esc(ptSearch)}" oninput="ptSearch=this.value; render(); setTimeout(function(){var el=document.getElementById('pt-search'); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);}},0);" placeholder="🔎 Tìm bệnh nhân theo tên, khoa, KTV, bệnh lý..." class="phcn-input flex-1 min-w-0 tap px-3 text-sm" />
-      ${ptSearch ? `<button type="button" onclick="ptSearch=''; render();" class="px-2.5 tap rounded-xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
+    ${state.patients.length ? `<div class="flex items-center gap-2">
+      <div class="relative flex-1 min-w-0">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color:var(--g-muted)">${ICONS.search}</span>
+        <input id="pt-search" type="search" value="${esc(ptSearch)}" oninput="ptSearch=this.value; render(); setTimeout(function(){var el=document.getElementById('pt-search'); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);}},0);" placeholder="Tìm bệnh nhân theo tên, khoa, KTV, bệnh lý..." class="phcn-input w-full tap pl-10 pr-3 text-sm" />
+      </div>
+      ${ptSearch ? `<button type="button" onclick="ptSearch=''; render();" class="px-3 tap rounded-xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
     </div>` : ''}
 
-    <div class="space-y-1.5">
+    <div class="space-y-2">
       <div class="tab-strip flex gap-1.5 pb-1">
         ${[['all','Tất cả'],['new','Mới vào'],['due','Đến lúc test lại'],['discharged','Đã ra viện']].map(([k,lbl]) =>
-          `<button onclick="ptFilter='${k}'; render();" class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold ${ptFilter===k?'phcn-chip-active':'phcn-chip'}">${lbl} (${counts[k]})</button>`
+          `<button onclick="ptFilter='${k}'; render();" class="whitespace-nowrap px-3.5 py-2 rounded-full text-xs font-bold ${ptFilter===k?'phcn-chip-active':'phcn-chip'}">${lbl} <span class="mono opacity-80">(${counts[k]})</span></button>`
         ).join('')}
       </div>
       ${hasAnyDept ? `<div class="tab-strip flex gap-1.5 pb-1">
-        <button onclick="ptDeptFilter='all'; render();" class="whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold ${ptDeptFilter==='all'?'phcn-chip-active':'phcn-chip'}">Tất cả khoa</button>
+        <button onclick="ptDeptFilter='all'; render();" class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold ${ptDeptFilter==='all'?'phcn-chip-active':'phcn-chip'}">Tất cả khoa</button>
         ${depts.map(d => {
           const cnt = state.patients.filter(p => (p.department||'')===d).length;
-          return `<button onclick="ptDeptFilter='${esc(d).replace(/'/g,"\\'")}'; render();" class="whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold ${ptDeptFilter===d?'phcn-chip-active':'phcn-chip'}">Khoa ${esc(d)} (${cnt})</button>`;
+          return `<button onclick="ptDeptFilter='${esc(d).replace(/'/g,"\\'")}'; render();" class="whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold ${ptDeptFilter===d?'phcn-chip-active':'phcn-chip'}">Khoa ${esc(d)} (${cnt})</button>`;
         }).join('')}
       </div>` : ''}
     </div>
@@ -3135,46 +3379,49 @@ function viewPatients() {
           p.fracture.fixation && `KHX: ${p.fracture.fixation}`,
         ].filter(Boolean) : [];
         const dLeft = eff !== 'discharged' ? daysUntilStr(p.retestDate) : null;
-        return `<div class="phcn-card p-3.5 space-y-2.5">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-xs font-bold px-2 py-0.5 rounded-full ${STATUS_META[eff].cls}">${STATUS_META[eff].label}</span>
-                ${p.department ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white border border-[var(--g-border-strong)]" style="color:var(--g-primary)">Khoa: ${esc(p.department)}</span>` : ''}
-                ${todayLog ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full ${todayLog.status==='rest'?'st-due':'st-tested'}">${todayLog.status==='rest'?'Nghỉ hôm nay':'✓ Tập hôm nay'}${todayLog.therapist?' • '+esc(todayLog.therapist):''}</span>`
-                  : (p.assignedTherapist ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--g-bg)]" style="color:var(--g-text-2)">🩺 ${esc(p.assignedTherapist)}</span>` : '')}
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background:var(--g-soft);color:var(--g-primary)">${esc(grp?.name||'')}</span>
+        return `<div class="phcn-card p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2.5">
+            <div class="flex items-start gap-3 min-w-0 flex-1">
+              <div class="pt-avatar shrink-0">${esc(ptInitials(p.name))}</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${STATUS_META[eff].cls}">${STATUS_META[eff].label}</span>
+                  ${p.department ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:var(--g-soft);color:var(--g-primary)">${esc(p.department)}</span>` : ''}
+                  ${todayLog ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full ${todayLog.status==='rest'?'st-due':'st-tested'}">${todayLog.status==='rest'?ICONS.pause:ICONS.check} ${todayLog.status==='rest'?'Nghỉ hôm nay':'Tập hôm nay'}${todayLog.therapist?' • '+esc(todayLog.therapist):''}</span>`
+                    : (p.assignedTherapist ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--g-bg)]" style="color:var(--g-text-2)">${ICONS.user} ${esc(p.assignedTherapist)}</span>` : '')}
+                </div>
+                <div class="font-extrabold text-[15px] sm:text-base mt-1" style="color:var(--g-text)">${esc(p.name)}${p.age?` <span class="text-xs font-medium" style="color:var(--g-muted)">${p.age} tuổi</span>`:''}</div>
+                <div class="text-xs font-medium mt-0.5" style="color:var(--g-text-2)">${esc(p.conditionText || cond.name)}${grp?.name ? ` <span style="color:var(--g-muted)">• ${esc(grp.name)}</span>` : ''}</div>
+                ${p.address ? `<div class="inline-flex items-center gap-1 text-[11px] mt-0.5" style="color:var(--g-muted)">${ICONS.mapPin}<span>${esc(p.address)}</span></div>` : ''}
+                ${p.dx ? `<div class="text-xs mt-0.5" style="color:var(--g-text-2)"><span style="color:var(--g-muted)">Chẩn đoán:</span> ${esc(p.dx)}</div>` : ''}
+                ${fxParts.length ? `<div class="text-xs mt-1.5 px-2.5 py-1.5 rounded-xl" style="background:var(--g-soft);color:var(--g-text-2);border:1px solid var(--g-border)"><strong>Gãy xương:</strong> ${esc(fxParts.join(' • '))}</div>` : ''}
+                ${p.retestDate && eff!=='discharged' ? `<div class="text-xs font-semibold mt-1" style="color:${eff==='due'?'#b45309':'var(--g-muted)'}">Hẹn test lại: <span class="mono">${esc(p.retestDate)}</span>${dLeft!==null?(dLeft>0?` (còn ${dLeft} ngày)`:dLeft===0?' (hôm nay)':` (quá ${Math.abs(dLeft)} ngày)`):''}</div>` : ''}
               </div>
-              <div class="font-extrabold text-base mt-1">${esc(p.name)}${p.age?` <span class="text-xs font-normal" style="color:var(--g-muted)">(${p.age}t)</span>`:''}</div>
-              ${p.address ? `<div class="text-xs" style="color:var(--g-muted)">📍 ${esc(p.address)}</div>` : ''}
-              <div class="text-xs font-semibold mt-0.5" style="color:var(--g-text-2)">${esc(p.conditionText || cond.name)}</div>
-              ${p.dx ? `<div class="text-xs" style="color:var(--g-text-2)">Chẩn đoán: ${esc(p.dx)}</div>` : ''}
-              ${fxParts.length ? `<div class="text-xs mt-1 p-2 rounded-lg" style="background:var(--g-soft);color:var(--g-text-2)">🦴 ${esc(fxParts.join(' • '))}</div>` : ''}
-              ${p.retestDate && eff!=='discharged' ? `<div class="text-xs font-semibold mt-0.5" style="color:${eff==='due'?'#b45309':'var(--g-muted)'}">Hẹn test lại: ${esc(p.retestDate)}${dLeft!==null?(dLeft>0?` (còn ${dLeft} ngày)`:dLeft===0?' (hôm nay)':` (quá ${Math.abs(dLeft)} ngày)`):''}</div>` : ''}
             </div>
             <div class="flex gap-1.5 shrink-0">
-              <button onclick="editingPtId='${p.id}'; pfDraft=null; render(); window.scrollTo({top:0,behavior:'smooth'});" class="px-2 py-1 rounded-lg phcn-btn-outline text-xs font-semibold">Sửa</button>
-              <button onclick="delPatient('${p.id}')" class="px-2 py-1 rounded-lg text-xs font-semibold" style="background:#fee2e2;color:#b91c1c;">Xóa</button>
+              <button onclick="editingPtId='${p.id}'; pfDraft=null; render(); window.scrollTo({top:0,behavior:'smooth'});" class="h-8 px-2.5 rounded-lg phcn-btn-outline text-xs font-semibold">Sửa</button>
+              <button onclick="delPatient('${p.id}')" class="h-8 px-2.5 rounded-lg text-xs font-semibold" style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;">Xóa</button>
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-1.5 pt-1">
-            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='icf'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-soft text-xs font-bold">1. Khung ICF</button>
-            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='tests'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-primary text-xs font-bold">2. Test phù hợp (${cond.testIds.length})</button>
-            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='goals'; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-soft text-xs font-bold">3. Mục tiêu PHCN</button>
-            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='logs'; logDraft=null; go('conditions','${cond.id}');" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-bold">Nhật ký tập (${logCnt})</button>
-            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='exams'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">Nghiệm pháp</button>
-            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='exercises'; go('conditions','${cond.id}');" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">Bài tập</button>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <button onclick="startQuickTestForPatient('${p.id}')" class="h-9 px-3.5 rounded-xl phcn-btn-primary text-xs font-bold inline-flex items-center gap-1.5">${ICONS.play}<span>Test ngay</span></button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='icf'; go('conditions','${cond.id}');" class="h-9 px-3 rounded-xl phcn-btn-soft text-xs font-bold">1. Khung ICF</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='tests'; go('conditions','${cond.id}');" class="h-9 px-3 rounded-xl phcn-btn-soft text-xs font-bold">2. Bộ test (${cond.testIds.length})</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='goals'; go('conditions','${cond.id}');" class="h-9 px-3 rounded-xl phcn-btn-outline text-xs font-semibold">3. Mục tiêu</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='logs'; logDraft=null; go('conditions','${cond.id}');" class="h-9 px-3 rounded-xl phcn-btn-outline text-xs font-semibold">Nhật ký (${logCnt})</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='exams'; go('conditions','${cond.id}');" class="h-9 px-2.5 rounded-xl phcn-btn-outline text-xs font-semibold">Nghiệm pháp</button>
+            <button onclick="selectedPtId='${p.id}'; condId='${cond.id}'; condTab='exercises'; go('conditions','${cond.id}');" class="h-9 px-2.5 rounded-xl phcn-btn-outline text-xs font-semibold">Bài tập</button>
             ${eff!=='discharged'
-              ? `<button onclick="setPtStatus('${p.id}','discharged')" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs">Cho ra viện</button>`
-              : `<button onclick="setPtStatus('${p.id}','new')" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-xs">Tái khám lại</button>`}
+              ? `<button onclick="setPtStatus('${p.id}','discharged')" class="h-9 px-2.5 rounded-xl phcn-btn-outline text-xs font-medium">Ra viện</button>`
+              : `<button onclick="setPtStatus('${p.id}','new')" class="h-9 px-2.5 rounded-xl phcn-btn-outline text-xs font-medium">Tái khám</button>`}
           </div>
 
-          ${recs.length ? `<div class="pt-2 border-t border-[var(--g-border)] space-y-1.5">
-            <div class="text-xs font-semibold" style="color:var(--g-muted)">Lịch sử lượng giá (${recs.length})</div>
-            ${recs.slice(0,6).map(r => `<div class="flex items-center justify-between gap-2 text-xs p-2 rounded-lg" style="background:var(--g-bg);">
-              <div class="min-w-0"><strong>${esc(r.abbr)}: ${esc(r.res.display)}</strong> <span style="color:var(--g-muted)">• ${new Date(r.at).toLocaleDateString('vi-VN')}</span></div>
-              <button onclick='openPreviewReport(${JSON.stringify(r).replace(/'/g,"&#39;")})' class="px-2.5 py-1 rounded phcn-btn-soft font-bold shrink-0">PDF</button>
+          ${recs.length ? `<div class="pt-2.5 border-t border-[var(--g-border)] space-y-1.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-muted)">Lịch sử lượng giá (${recs.length})</div>
+            ${recs.slice(0,6).map(r => `<div class="flex items-center justify-between gap-2 text-xs px-3 py-2 rounded-xl" style="background:var(--g-bg);border:1px solid var(--g-border)">
+              <div class="min-w-0 truncate"><strong style="color:var(--g-text)">${esc(r.abbr)}:</strong> <span class="mono font-bold" style="color:var(--g-primary)">${esc(r.res.display)}</span> <span style="color:var(--g-muted)">• ${new Date(r.at).toLocaleDateString('vi-VN')}</span></div>
+              <button onclick='openPreviewReport(${JSON.stringify(r).replace(/'/g,"&#39;")})' class="px-2.5 py-1 rounded-lg phcn-btn-soft font-bold shrink-0">PDF</button>
             </div>`).join('')}
           </div>` : ''}
         </div>`;
@@ -3392,9 +3639,15 @@ function viewConditions() {
 function viewCatalog() {
   const q = norm(query);
   const list = TESTS.filter(t => !q || norm(t.abbr+' '+t.nameVi+' '+t.nameEn).includes(q));
-  return `<div class="space-y-3">
-    <h1 class="text-lg font-extrabold">Tất cả Test chấm tương tác (${list.length})</h1>
-    <input id="cat-s" type="search" value="${esc(query)}" oninput="query=this.value; render(); document.getElementById('cat-s').focus();" placeholder="Tìm Lysholm, Đau, ROM, MMT, MAS-CS, BBS..." class="phcn-input w-full tap px-3 text-sm" />
+  return `<div class="space-y-4">
+    <div>
+      <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-primary)">Thư viện lượng giá</div>
+      <h1 class="text-xl font-extrabold tracking-tight" style="color:var(--g-text)">Kho Test PHCN <span class="mono font-bold text-base" style="color:var(--g-muted)">(${list.length})</span></h1>
+    </div>
+    <div class="relative">
+      <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color:var(--g-muted)">${ICONS.search}</span>
+      <input id="cat-s" type="search" value="${esc(query)}" oninput="query=this.value; render(); document.getElementById('cat-s').focus();" placeholder="Tìm Lysholm, Đau, ROM, MMT, MAS-CS, BBS..." class="phcn-input w-full tap pl-10 pr-3 text-sm" />
+    </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${list.map(renderTestCard).join('')}</div>
   </div>`;
 }
@@ -3413,22 +3666,23 @@ function renderNextTestsCard(ptId, currentTestId) {
   const others = cond.testIds.map(getTest).filter(x => x && x.id !== currentTestId);
   if (!others.length) return '';
   const highlight = lastSavedRec && lastSavedRec.patientId === ptId && lastSavedRec.testId === currentTestId;
-  return `<div class="phcn-card p-3.5 space-y-2.5" style="${highlight?'background:var(--g-soft);border-color:var(--g-primary);box-shadow:0 0 0 2px rgba(21,128,61,0.12);':''}">
+  return `<div class="phcn-card p-4 space-y-3" style="${highlight?'background:var(--g-soft);border-color:var(--g-primary);box-shadow:0 0 0 2.5px rgba(21,128,61,0.14);':''}">
     <div class="flex items-center justify-between gap-2">
-      <div class="font-extrabold text-xs sm:text-sm" style="color:var(--g-primary)">
-        ${highlight ? `✓ Đã lưu ${esc(getTest(currentTestId)?.abbr||'')}! Test tiếp theo cho ${esc(pt.name)}:` : `Test khác cho ${esc(pt.name)}:`}
+      <div class="font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5" style="color:var(--g-primary)">
+        ${highlight ? ICONS.check : ICONS.clipboard}
+        <span>${highlight ? `Đã lưu ${esc(getTest(currentTestId)?.abbr||'')}! Test tiếp theo cho ${esc(pt.name)}:` : `Test khác cho ${esc(pt.name)}:`}</span>
       </div>
     </div>
     <div class="flex flex-wrap gap-1.5">
       ${others.map(x => {
         const isDone = doneToday.has(x.id);
-        return `<button type="button" onclick="go('test','${x.id}')" class="px-3 py-2 rounded-xl text-xs font-bold ${isDone?'phcn-btn-outline':'phcn-btn-primary'}">${isDone?'✓ ':''}${esc(x.abbr)}</button>`;
+        return `<button type="button" onclick="go('test','${x.id}')" class="h-9 px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1 ${isDone?'phcn-btn-outline':'phcn-btn-primary'}">${isDone?ICONS.check:''}<span>${esc(x.abbr)}</span></button>`;
       }).join('')}
     </div>
-    <div class="flex flex-wrap gap-1.5 pt-1 border-t border-[var(--g-border)]">
-      <button type="button" onclick="condTab='icf'; go('conditions','${cond.id}')" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">1. Khung ICF</button>
-      <button type="button" onclick="condTab='goals'; go('conditions','${cond.id}')" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">3. Mục tiêu</button>
-      <button type="button" onclick="condTab='logs'; logDraft=null; go('conditions','${cond.id}')" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-bold">Nhật ký tập</button>
+    <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--g-border)]">
+      <button type="button" onclick="condTab='icf'; go('conditions','${cond.id}')" class="px-2.5 py-1.5 rounded-lg phcn-btn-soft text-[11px] font-bold">1. Khung ICF</button>
+      <button type="button" onclick="condTab='goals'; go('conditions','${cond.id}')" class="px-2.5 py-1.5 rounded-lg phcn-btn-soft text-[11px] font-bold">3. Mục tiêu</button>
+      <button type="button" onclick="condTab='logs'; logDraft=null; go('conditions','${cond.id}')" class="px-2.5 py-1.5 rounded-lg phcn-btn-outline text-[11px] font-bold">Nhật ký tập</button>
     </div>
   </div>`;
 }
@@ -3439,37 +3693,44 @@ function viewTest() {
   const res = compute(t, responses);
   const nextTestsHtml = renderNextTestsCard(selectedPtId, t.id);
   const sumHtml = `<div class="space-y-3">
-    <div class="phcn-card p-4 space-y-2.5">
-      <div class="flex justify-between text-xs font-bold" style="color:var(--g-muted)"><span>KẾT QUẢ</span><span class="mono">${res.ans}${res.total?'/'+res.total:''}</span></div>
-      <div class="mono text-3xl font-extrabold" style="color:var(--g-primary)">${esc(res.display)}</div>
-      <div class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg border" style="${sevStyle(res.sev)}">${esc(res.cls)}</div>
-      <p class="text-xs" style="color:var(--g-text-2)">${esc(res.interp)}</p>
-      <div class="pt-2 border-t border-[var(--g-border)] space-y-2 text-xs">
-        <select onchange="selectedPtId=this.value; lastSavedRec=null; const p=state.patients.find(x=>x.id===this.value); if('${t.kind}'==='rom'){activeRomJointIds=getInitialRomJoints(p, condId);} if('${t.kind}'==='mmt'){activeMmtIds=getInitialMmtIds(p, condId);} render();" class="phcn-input w-full tap px-2.5">
-          <option value="">-- Chọn bệnh nhân để lưu --</option>
-          ${state.patients.map(p => `<option value="${p.id}" ${p.id===selectedPtId?'selected':''}>${esc(p.name)} (${esc(p.conditionText||getCondition(p.conditionId).short)})</option>`).join('')}
-        </select>
+    <div class="phcn-card overflow-hidden">
+      <div class="p-4 space-y-2" style="background:linear-gradient(180deg, #f3faf6 0%, #ffffff 100%);border-bottom:1px solid var(--g-border)">
+        <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-muted)">
+          <span>Kết quả lượng giá</span>
+          <span class="mono px-2 py-0.5 rounded-full bg-white border border-[var(--g-border)]" style="color:var(--g-primary)">${res.ans}${res.total?'/'+res.total:''}</span>
+        </div>
+        <div class="mono text-3xl sm:text-4xl font-extrabold tracking-tight" style="color:var(--g-primary)">${esc(res.display)}</div>
+        <div class="inline-block text-xs font-bold px-2.5 py-1 rounded-full border" style="${sevStyle(res.sev)}">${esc(res.cls)}</div>
+        <p class="text-xs leading-relaxed" style="color:var(--g-text-2)">${esc(res.interp)}</p>
+      </div>
+      <div class="p-4 space-y-2.5 text-xs">
+        <label class="block font-bold" style="color:var(--g-text)">Bệnh nhân lưu kết quả
+          <select onchange="selectedPtId=this.value; lastSavedRec=null; const p=state.patients.find(x=>x.id===this.value); if('${t.kind}'==='rom'){activeRomJointIds=getInitialRomJoints(p, condId);} if('${t.kind}'==='mmt'){activeMmtIds=getInitialMmtIds(p, condId);} render();" class="phcn-input w-full tap px-2.5 mt-1 font-semibold">
+            <option value="">— Chọn bệnh nhân để lưu —</option>
+            ${state.patients.map(p => `<option value="${p.id}" ${p.id===selectedPtId?'selected':''}>${esc(p.name)} (${esc(p.conditionText||getCondition(p.conditionId).short)})</option>`).join('')}
+          </select>
+        </label>
         <div class="space-y-1">
-          <label class="block font-semibold">Hẹn test lại sau lần này:</label>
+          <label class="block font-bold" style="color:var(--g-text)">Hẹn test lại sau lần này</label>
           <div class="flex flex-wrap gap-1.5 items-center">
             <input id="save-retest" type="date" value="${esc(addDaysStr(14))}" class="phcn-input flex-1 min-w-[130px] tap px-2.5 font-normal" />
-            <button type="button" onclick="var el=document.getElementById('save-retest'); if(el) el.value=addDaysStr(7);" class="px-2.5 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+7</button>
-            <button type="button" onclick="var el=document.getElementById('save-retest'); if(el) el.value=addDaysStr(14);" class="px-2.5 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+14</button>
-            <button type="button" onclick="var el=document.getElementById('save-retest'); if(el) el.value=addDaysStr(30);" class="px-2.5 py-2 rounded-lg phcn-btn-soft text-xs font-bold">+30</button>
+            <button type="button" onclick="var el=document.getElementById('save-retest'); if(el) el.value=addDaysStr(7);" class="h-10 px-2.5 rounded-xl phcn-btn-soft text-xs font-bold">+7</button>
+            <button type="button" onclick="var el=document.getElementById('save-retest'); if(el) el.value=addDaysStr(14);" class="h-10 px-2.5 rounded-xl phcn-btn-soft text-xs font-bold">+14</button>
+            <button type="button" onclick="var el=document.getElementById('save-retest'); if(el) el.value=addDaysStr(30);" class="h-10 px-2.5 rounded-xl phcn-btn-soft text-xs font-bold">+30</button>
           </div>
         </div>
-        <div class="space-y-1">
-          <input placeholder="Người đánh giá (KTV)..." value="${esc(evaluator)}" oninput="evaluator=this.value; state.evaluator=this.value; saveState();" class="phcn-input w-full tap px-2.5" />
+        <div class="space-y-1.5">
+          <input placeholder="Người đánh giá (KTV)..." value="${esc(evaluator)}" oninput="evaluator=this.value; state.evaluator=this.value; saveState();" class="phcn-input w-full tap px-3" />
           ${getAllTherapists().length ? `<div class="flex flex-wrap gap-1">
-            ${getAllTherapists().slice(0, 6).map(k => `<button type="button" onclick="evaluator='${esc(k).replace(/'/g,"\\'")}'; state.evaluator=evaluator; saveState(); render();" class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${evaluator===k?'phcn-chip-active':'phcn-btn-soft'}">${esc(k)}</button>`).join('')}
+            ${getAllTherapists().slice(0, 6).map(k => `<button type="button" onclick="evaluator='${esc(k).replace(/'/g,"\\'")}'; state.evaluator=evaluator; saveState(); render();" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${evaluator===k?'phcn-chip-active':'phcn-btn-soft'}">${esc(k)}</button>`).join('')}
           </div>` : ''}
         </div>
         <textarea placeholder="Ghi chú lâm sàng..." oninput="notes=this.value" rows="2" class="phcn-input w-full p-2.5">${esc(notes)}</textarea>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="saveRecord()" class="tap rounded-xl phcn-btn-primary font-bold">Lưu kết quả</button>
-          <button onclick="openPreviewReport()" class="tap rounded-xl phcn-btn-soft font-bold">Phiếu PDF / In</button>
+        <div class="grid grid-cols-2 gap-2 pt-0.5">
+          <button onclick="saveRecord()" class="tap rounded-xl phcn-btn-primary font-bold inline-flex items-center justify-center gap-1.5">${ICONS.check}<span>Lưu kết quả</span></button>
+          <button onclick="openPreviewReport()" class="tap rounded-xl phcn-btn-soft font-bold inline-flex items-center justify-center gap-1.5">${ICONS.printer}<span>Phiếu PDF</span></button>
         </div>
-        <button onclick="responses={}; expandedItems={}; lastSavedRec=null; notes=''; resetSw(); resetCd(); render();" class="w-full py-2 rounded-xl phcn-btn-outline text-xs">Làm lại</button>
+        <button onclick="responses={}; expandedItems={}; lastSavedRec=null; notes=''; resetSw(); resetCd(); render();" class="w-full h-9 rounded-xl phcn-btn-outline text-xs font-semibold">Làm lại</button>
       </div>
     </div>
     ${nextTestsHtml}
@@ -3477,50 +3738,57 @@ function viewTest() {
 
   let body = '';
   if (testTab === 'doc') {
-    body = `<div class="phcn-card p-4 space-y-2.5 text-xs sm:text-sm leading-relaxed">
-      ${t.disambiguation ? `<div class="p-3 rounded-lg border text-xs font-bold" style="${sevStyle('severe')}">${esc(t.disambiguation)}</div>` : ''}
-      <div><strong>1. Tên thang đo:</strong> ${esc(t.nameVi)} (${esc(t.nameEn)})</div>
-      <div><strong>2. Phiên bản:</strong> ${esc(t.version)}</div>
-      <div><strong>3. Mục đích:</strong> ${esc(t.purpose)}</div>
-      <div><strong>4. Chống chỉ định:</strong> ${esc(t.contra)}</div>
-      <div><strong>5. Dụng cụ:</strong> ${esc(t.equip)}</div>
-      <div><strong>6. Quy trình:</strong> ${esc(t.steps)}</div>
-      <div><strong>7. Tài liệu tham khảo:</strong> ${esc(t.refs)}</div>
+    body = `<div class="phcn-card p-5 space-y-3 text-xs sm:text-sm leading-relaxed">
+      ${t.disambiguation ? `<div class="p-3 rounded-xl border text-xs font-bold" style="${sevStyle('severe')}">${esc(t.disambiguation)}</div>` : ''}
+      <div><strong style="color:var(--g-text)">1. Tên thang đo:</strong> ${esc(t.nameVi)} (${esc(t.nameEn)})</div>
+      <div><strong style="color:var(--g-text)">2. Phiên bản:</strong> ${esc(t.version)}</div>
+      <div><strong style="color:var(--g-text)">3. Mục đích:</strong> ${esc(t.purpose)}</div>
+      <div><strong style="color:var(--g-text)">4. Chống chỉ định:</strong> ${esc(t.contra)}</div>
+      <div><strong style="color:var(--g-text)">5. Dụng cụ:</strong> ${esc(t.equip)}</div>
+      <div><strong style="color:var(--g-text)">6. Quy trình:</strong> ${esc(t.steps)}</div>
+      <div><strong style="color:var(--g-text)">7. Tài liệu tham khảo:</strong> ${esc(t.refs)}</div>
     </div>`;
   } else if (t.kind === 'rom') {
     const shownJoints = ROM_JOINTS.filter(j => activeRomJointIds.includes(j.id));
     const hiddenJoints = ROM_JOINTS.filter(j => !activeRomJointIds.includes(j.id));
     body = `<div class="space-y-3">
-      <div class="phcn-card p-3 flex flex-wrap items-center justify-between gap-2" style="background:var(--g-soft)">
-        <div class="text-xs" style="color:var(--g-text-2)">Đang hiển thị <strong>khớp chính của bệnh lý</strong> (${shownJoints.map(j=>j.name).join(', ')}).</div>
-        <button onclick="showRomAddMenu=!showRomAddMenu; render();" class="px-3 py-1.5 rounded-lg phcn-btn-primary text-xs font-bold shrink-0">+ Thêm khớp</button>
+      <div class="phcn-card p-3.5 flex flex-wrap items-center justify-between gap-2" style="background:var(--g-soft)">
+        <div class="text-xs" style="color:var(--g-text-2)">Đang hiển thị <strong style="color:var(--g-text)">khớp chính của bệnh lý</strong> (${shownJoints.map(j=>j.name).join(', ')}).</div>
+        <button onclick="showRomAddMenu=!showRomAddMenu; render();" class="h-9 px-3.5 rounded-xl phcn-btn-primary text-xs font-bold shrink-0">+ Thêm khớp</button>
       </div>
-      ${showRomAddMenu ? `<div class="phcn-card p-3 space-y-2">
-        <div class="text-xs font-bold">Chọn khớp muốn bổ sung:</div>
+      ${showRomAddMenu ? `<div class="phcn-card p-3.5 space-y-2">
+        <div class="text-xs font-bold" style="color:var(--g-text)">Chọn khớp muốn bổ sung:</div>
         <div class="flex flex-wrap gap-1.5">
           ${hiddenJoints.length ? hiddenJoints.map(j => `<button onclick="activeRomJointIds.push('${j.id}'); render();" class="px-3 py-1.5 rounded-full text-xs font-bold phcn-btn-soft">+ ${j.name}</button>`).join('') : '<span class="text-xs" style="color:var(--g-muted)">Đã hiển thị hết các khớp.</span>'}
         </div>
       </div>` : ''}
-      ${shownJoints.map(j => `<div class="phcn-card p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div class="font-extrabold text-sm" style="color:var(--g-primary)">${j.name}</div>
-          ${shownJoints.length > 1 ? `<button onclick="activeRomJointIds=activeRomJointIds.filter(x=>x!=='${j.id}'); render();" class="text-xs" style="color:var(--g-muted)">Ẩn</button>` : ''}
+      ${shownJoints.map(j => `<div class="phcn-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--g-border)]">
+          <div class="font-extrabold text-sm sm:text-base" style="color:var(--g-primary)">${j.name}</div>
+          ${shownJoints.length > 1 ? `<button onclick="activeRomJointIds=activeRomJointIds.filter(x=>x!=='${j.id}'); render();" class="text-xs font-semibold px-2 py-1 rounded-lg phcn-btn-outline">Ẩn</button>` : ''}
         </div>
-        ${j.motions.map(([id, label, rangeStr]) => `<div class="p-2.5 rounded-xl space-y-2" style="background:var(--g-bg)">
-          <div class="flex justify-between text-xs font-bold"><span>${esc(label)}</span><span class="mono" style="color:var(--g-muted)">${rangeStr}</span></div>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <label>Trái AROM (°)<input type="number" value="${esc(responses[id+'_L_a']??'')}" oninput="responses['${id}_L_a']=this.value; updateSumOnly();" class="phcn-input w-full h-10 mt-1 px-2" /></label>
-            <label>Trái PROM (°)<input type="number" value="${esc(responses[id+'_L_p']??'')}" oninput="responses['${id}_L_p']=this.value; updateSumOnly();" class="phcn-input w-full h-10 mt-1 px-2" /></label>
-            <label>Phải AROM (°)<input type="number" value="${esc(responses[id+'_R_a']??'')}" oninput="responses['${id}_R_a']=this.value; updateSumOnly();" class="phcn-input w-full h-10 mt-1 px-2" /></label>
-            <label>Phải PROM (°)<input type="number" value="${esc(responses[id+'_R_p']??'')}" oninput="responses['${id}_R_p']=this.value; updateSumOnly();" class="phcn-input w-full h-10 mt-1 px-2" /></label>
+        ${j.motions.map(([id, label, rangeStr]) => `<div class="p-3 rounded-xl space-y-2.5" style="background:var(--g-bg);border:1px solid var(--g-border)">
+          <div class="flex justify-between items-center text-xs font-bold"><span style="color:var(--g-text)">${esc(label)}</span><span class="mono px-2 py-0.5 rounded-md bg-white border border-[var(--g-border)]" style="color:var(--g-muted)">${rangeStr}</span></div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <label class="font-semibold" style="color:var(--g-text-2)">Trái AROM (°)<input type="number" value="${esc(responses[id+'_L_a']??'')}" oninput="responses['${id}_L_a']=this.value; updateSumOnly();" class="phcn-input w-full h-10 mt-1 px-2.5 bg-white font-bold mono" /></label>
+            <label class="font-semibold" style="color:var(--g-text-2)">Trái PROM (°)<input type="number" value="${esc(responses[id+'_L_p']??'')}" oninput="responses['${id}_L_p']=this.value; updateSumOnly();" class="phcn-input w-full h-10 mt-1 px-2.5 bg-white font-bold mono" /></label>
+            <label class="font-semibold" style="color:var(--g-text-2)">Phải AROM (°)<input type="number" value="${esc(responses[id+'_R_a']??'')}" oninput="responses['${id}_R_a']=this.value; updateSumOnly();" class="phcn-input w-full h-10 mt-1 px-2.5 bg-white font-bold mono" /></label>
+            <label class="font-semibold" style="color:var(--g-text-2)">Phải PROM (°)<input type="number" value="${esc(responses[id+'_R_p']??'')}" oninput="responses['${id}_R_p']=this.value; updateSumOnly();" class="phcn-input w-full h-10 mt-1 px-2.5 bg-white font-bold mono" /></label>
           </div>
         </div>`).join('')}
       </div>`).join('')}
     </div>`;
   } else if (t.kind === 'pain') {
+    const painBtnStyle = (n, active) => {
+      if (!active) return 'background:#ffffff;color:var(--g-text);border:1.5px solid var(--g-border);';
+      if (n <= 3) return 'background:#15803d;color:#ffffff;border:1.5px solid #15803d;box-shadow:0 2px 6px rgba(21,128,61,0.28);';
+      if (n <= 6) return 'background:#d97706;color:#ffffff;border:1.5px solid #d97706;box-shadow:0 2px 6px rgba(217,119,6,0.28);';
+      return 'background:#dc2626;color:#ffffff;border:1.5px solid #dc2626;box-shadow:0 2px 6px rgba(220,38,38,0.28);';
+    };
+    const painTint = (n) => n <= 3 ? 'background:#ecfdf5;border-color:#a7f3d0;color:#14532d' : n <= 6 ? 'background:#fffbeb;border-color:#fde68a;color:#92400e' : 'background:#fef2f2;border-color:#fecaca;color:#991b1b';
     body = `<div class="space-y-3">
-      <div class="phcn-card p-3.5 space-y-2 text-xs">
-        <label class="block font-bold">Vị trí đau (tùy chọn)<input value="${esc(responses.loc||'')}" oninput="responses.loc=this.value" placeholder="Chọn gợi ý hoặc tự nhập..." class="phcn-input w-full tap px-3 mt-1 font-normal" /></label>
+      <div class="phcn-card p-4 space-y-2.5 text-xs">
+        <label class="block font-bold" style="color:var(--g-text)">Vị trí đau (tùy chọn)<input value="${esc(responses.loc||'')}" oninput="responses.loc=this.value" placeholder="Chọn gợi ý hoặc tự nhập..." class="phcn-input w-full tap px-3 mt-1 font-normal" /></label>
         <div class="flex flex-wrap gap-1.5">
           ${(() => {
             const p = state.patients.find(x => x.id === selectedPtId);
@@ -3530,27 +3798,42 @@ function viewTest() {
           })()}
         </div>
       </div>
-      ${[['rest','Khi nghỉ ngơi (0–10)'],['move','Khi vận động / chịu lực (0–10)']].map(([key, title]) => `
-        <div class="phcn-card p-3.5 space-y-2">
-          <div class="flex justify-between items-center"><span class="font-extrabold text-sm">${title}</span><span class="mono text-xs font-bold" style="color:var(--g-primary)">${responses[key]!==undefined&&responses[key]!==''?responses[key]+'/10':'—'}</span></div>
-          <div class="grid grid-cols-6 sm:grid-cols-11 gap-1.5">
-            ${Array.from({length:11},(_,n)=>`<button onclick="responses['${key}']=${n}; render();" class="mono tap rounded-lg font-bold text-sm ${String(responses[key])===String(n)?'phcn-btn-primary':'phcn-btn-outline'}">${n}</button>`).join('')}
+      ${[['rest','Khi nghỉ ngơi (0–10)'],['move','Khi vận động / chịu lực (0–10)']].map(([key, title]) => {
+        const hasVal = responses[key] !== undefined && responses[key] !== '';
+        const numVal = hasVal ? Number(responses[key]) : null;
+        return `<div class="phcn-card p-4 space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="font-extrabold text-sm sm:text-base" style="color:var(--g-text)">${title}</span>
+            <span class="mono text-sm font-extrabold px-2.5 py-0.5 rounded-full" style="${hasVal?painTint(numVal):'background:var(--g-bg);color:var(--g-muted)'}">${hasVal?numVal+'/10':'—'}</span>
           </div>
-          ${responses[key]!==undefined&&responses[key]!=='' ? `<div class="p-2.5 rounded-lg text-xs font-semibold" style="background:var(--g-soft);color:var(--g-text)">Mức ${responses[key]}: ${PAIN_DESC[Number(responses[key])]}</div>` : ''}
+          <div class="grid grid-cols-6 sm:grid-cols-11 gap-1.5">
+            ${Array.from({length:11},(_,n)=>`<button onclick="responses['${key}']=${n}; render();" class="mono tap rounded-xl font-extrabold text-sm transition" style="${painBtnStyle(n, hasVal && numVal===n)}">${n}</button>`).join('')}
+          </div>
+          ${hasVal ? `<div class="p-2.5 rounded-xl border text-xs font-semibold" style="${painTint(numVal)}">Mức ${numVal}/10: ${PAIN_DESC[numVal]}</div>` : ''}
+        </div>`;
+      }).join('')}
+      <div class="phcn-card p-4 space-y-2">
+        <div class="flex justify-between items-center font-bold text-sm">
+          <span style="color:var(--g-text)">VAS bổ sung (0–100 mm)</span>
+          <span class="mono font-extrabold" style="color:var(--g-primary)">${responses.vas!==undefined&&responses.vas!==''?responses.vas+' mm':'—'}</span>
         </div>
-      `).join('')}
-      <div class="phcn-card p-3.5 space-y-1.5">
-        <div class="flex justify-between font-bold text-sm"><span>VAS bổ sung (0–100 mm)</span><span class="mono" style="color:var(--g-primary)">${responses.vas!==undefined&&responses.vas!==''?responses.vas+' mm':'—'}</span></div>
         <input type="range" min="0" max="100" value="${responses.vas||0}" oninput="responses.vas=Number(this.value); render();" class="w-full" style="accent-color:var(--g-primary)" />
+        <div class="flex justify-between text-[11px] font-medium" style="color:var(--g-muted)">
+          <span>0 mm • Không đau</span><span>50 mm • Đau vừa</span><span>100 mm • Tối đa</span>
+        </div>
       </div>
     </div>`;
   } else if (t.kind === 'sum' || t.kind === 'odi' || t.kind === 'quickdash') {
     const doneCnt = t.items.filter(it => responses[it[0]] !== undefined && responses[it[0]] !== '').length;
-    body = `<div class="space-y-2.5">
+    const pct = t.items.length ? Math.round((doneCnt / t.items.length) * 100) : 0;
+    body = `<div class="space-y-3">
       ${t.disambiguation ? `<div class="p-3 rounded-xl border text-xs font-bold" style="${sevStyle('severe')}">${esc(t.disambiguation)}</div>` : ''}
-      ${t.items.length > 1 ? `<div class="phcn-card px-3 py-2 flex items-center justify-between gap-2 text-xs" style="background:var(--g-soft)">
-        <span class="font-bold" style="color:var(--g-primary)">Đã chọn ${doneCnt}/${t.items.length} mục</span>
-        <button type="button" onclick="collapseAnswered=!collapseAnswered; expandedItems={}; render();" class="px-2.5 py-1 rounded-lg bg-white border border-[var(--g-border)] font-semibold" style="color:var(--g-text)">${collapseAnswered?'Mở tất cả':'Thu gọn mục đã chọn'}</button>
+      ${t.items.length > 1 ? `<div class="phcn-card p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span class="font-bold" style="color:var(--g-text)">Tiến độ chấm: <span class="mono" style="color:var(--g-primary)">${doneCnt}/${t.items.length}</span> mục <span class="mono font-semibold" style="color:var(--g-muted)">(${pct}%)</span></span>
+          <button type="button" onclick="collapseAnswered=!collapseAnswered; expandedItems={}; render();" class="px-2.5 py-1 rounded-lg phcn-btn-soft font-bold text-[11px]">${collapseAnswered?'Mở tất cả':'Thu gọn mục đã chọn'}</button>
+        </div>
+        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
       </div>` : ''}
       ${t.items.map(it => {
         const key = it[0];
@@ -3560,27 +3843,33 @@ function viewTest() {
         const chosenOpt = it[3].find(o => String(o[0]) === String(cur));
         const chosenLabel = cur === 'skip' ? 'Đã bỏ qua' : (chosenOpt ? chosenOpt[1] : String(cur));
         if (isCollapsed) {
-          return `<div class="phcn-card px-3.5 py-2.5 flex items-center justify-between gap-2" style="background:var(--g-soft);border-color:var(--g-border-strong)">
-            <div class="min-w-0">
-              <div class="text-xs font-bold truncate" style="color:var(--g-text)"><span style="color:var(--g-primary)">✓</span> <span class="mono mr-1" style="color:var(--g-primary)">${esc(key)}.</span>${esc(it[1])}</div>
-              <div class="text-xs font-semibold truncate mt-0.5" style="color:var(--g-primary)">${esc(chosenLabel)}</div>
+          return `<div class="phcn-card px-4 py-3 flex items-center justify-between gap-2.5" style="background:var(--g-soft);border-color:var(--g-border-strong)">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-white" style="background:var(--g-primary)">${ICONS.check}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold truncate" style="color:var(--g-text)"><span class="mono mr-1" style="color:var(--g-primary)">${esc(key)}.</span>${esc(it[1])}</div>
+                <div class="text-xs font-semibold truncate mt-0.5" style="color:var(--g-primary)">${esc(chosenLabel)}</div>
+              </div>
             </div>
-            <button type="button" onclick="expandedItems['${key}']=true; render();" class="px-2.5 py-1 rounded-lg bg-white border border-[var(--g-border)] text-xs font-bold shrink-0" style="color:var(--g-text-2)">Sửa</button>
+            <button type="button" onclick="expandedItems['${key}']=true; render();" class="px-3 py-1.5 rounded-lg bg-white border border-[var(--g-border)] text-xs font-bold shrink-0" style="color:var(--g-text-2)">Sửa</button>
           </div>`;
         }
-        return `<div class="phcn-card p-3.5 space-y-2">
+        return `<div class="phcn-card p-4 space-y-2.5">
           <div class="flex justify-between gap-2 items-start">
-            <div class="font-bold text-sm"><span class="mono mr-1.5" style="color:var(--g-primary)">${esc(key)}.</span>${esc(it[1])}</div>
+            <div class="font-extrabold text-sm sm:text-[15px] leading-snug" style="color:var(--g-text)"><span class="mono inline-flex items-center justify-center px-2 py-0.5 rounded-md mr-2 text-xs font-bold" style="background:var(--g-soft);color:var(--g-primary)">${esc(key)}</span>${esc(it[1])}</div>
             <div class="flex gap-1.5 shrink-0">
-              ${it[4] ? `<button onclick="responses['${key}']=responses['${key}']==='skip'?'':'skip'; delete expandedItems['${key}']; render();" class="text-xs px-2 py-1 rounded phcn-btn-outline">${cur==='skip'?'Đã bỏ qua':'Bỏ qua'}</button>` : ''}
-              ${isAnswered && t.items.length > 1 && expandedItems[key] ? `<button onclick="delete expandedItems['${key}']; render();" class="text-xs px-2 py-1 rounded phcn-btn-soft font-semibold">Thu gọn</button>` : ''}
+              ${it[4] ? `<button onclick="responses['${key}']=responses['${key}']==='skip'?'':'skip'; delete expandedItems['${key}']; render();" class="text-xs px-2.5 py-1 rounded-lg phcn-btn-outline font-semibold">${cur==='skip'?'Đã bỏ qua':'Bỏ qua'}</button>` : ''}
+              ${isAnswered && t.items.length > 1 && expandedItems[key] ? `<button onclick="delete expandedItems['${key}']; render();" class="text-xs px-2.5 py-1 rounded-lg phcn-btn-soft font-bold">Thu gọn</button>` : ''}
             </div>
           </div>
-          ${it[2] ? `<div class="text-xs" style="color:var(--g-muted)">${esc(it[2])}</div>` : ''}
-          <div class="space-y-1.5">
+          ${it[2] ? `<div class="text-xs leading-relaxed" style="color:var(--g-muted)">${esc(it[2])}</div>` : ''}
+          <div class="space-y-2 pt-0.5">
             ${it[3].map(o => {
               const sel = cur !== undefined && cur !== '' && cur !== 'skip' && String(cur) === String(o[0]);
-              return `<button onclick="responses['${key}']=${o[0]}; delete expandedItems['${key}']; render();" class="w-full text-left tap px-3 py-2 rounded-xl border text-xs sm:text-sm ${sel?'phcn-btn-primary font-semibold':'phcn-btn-outline'}">${esc(o[1])}</button>`;
+              return `<button type="button" onclick="responses['${key}']=${o[0]}; delete expandedItems['${key}']; render();" class="opt-card ${sel?'opt-card-sel':''} w-full text-left px-3.5 py-2.5 flex items-start gap-3 text-xs sm:text-sm">
+                <span class="mt-0.5 w-5 h-5 rounded-full shrink-0 flex items-center justify-center transition" style="${sel?'background:var(--g-primary);color:#ffffff;border:1.5px solid var(--g-primary);':'background:#ffffff;border:1.5px solid var(--g-border-strong);'}">${sel?ICONS.check:''}</span>
+                <span class="flex-1 leading-snug ${sel?'font-bold':'font-medium'}">${esc(o[1])}</span>
+              </button>`;
             }).join('')}
           </div>
         </div>`;
@@ -3597,62 +3886,70 @@ function viewTest() {
     body = `<div class="space-y-3">
       ${t.disambiguation ? `<div class="p-3 rounded-xl border text-xs font-bold" style="${sevStyle('severe')}">${esc(t.disambiguation)}</div>` : ''}
       ${isMmt ? `
-        <div class="phcn-card p-3 flex flex-wrap items-center justify-between gap-2" style="background:var(--g-soft)">
-          <div class="text-xs" style="color:var(--g-text-2)">Đang hiển thị <strong>cơ liên quan vùng chấn thương</strong> (${muscles.length} cử động).</div>
-          <button type="button" onclick="showMmtAddMenu=!showMmtAddMenu; render();" class="px-3 py-1.5 rounded-lg phcn-btn-primary text-xs font-bold shrink-0">+ Thêm cử động</button>
+        <div class="phcn-card p-3.5 flex flex-wrap items-center justify-between gap-2" style="background:var(--g-soft)">
+          <div class="text-xs" style="color:var(--g-text-2)">Đang hiển thị <strong style="color:var(--g-text)">cơ liên quan vùng chấn thương</strong> (${muscles.length} cử động).</div>
+          <button type="button" onclick="showMmtAddMenu=!showMmtAddMenu; render();" class="h-9 px-3.5 rounded-xl phcn-btn-primary text-xs font-bold shrink-0">+ Thêm cử động</button>
         </div>
-        ${showMmtAddMenu ? `<div class="phcn-card p-3 space-y-2.5 text-xs">
-          <div class="font-bold">Bổ sung cử động từ vùng khác:</div>
+        ${showMmtAddMenu ? `<div class="phcn-card p-3.5 space-y-2.5 text-xs">
+          <div class="font-bold" style="color:var(--g-text)">Bổ sung cử động từ vùng khác:</div>
           <div class="flex flex-wrap gap-1.5">
             ${hiddenMuscles.length ? hiddenMuscles.map(m => `<button type="button" onclick="activeMmtIds.push('${m[0]}'); render();" class="px-2.5 py-1 rounded-full font-semibold phcn-btn-soft">+ ${esc(m[2])}</button>`).join('') : `<span style="color:var(--g-muted)">Đã hiển thị hết các cử động mẫu.</span>`}
           </div>
           <div class="pt-2 border-t border-[var(--g-border)] space-y-1.5">
-            <div class="font-bold">Hoặc tự nhập cử động / nhóm cơ khác:</div>
+            <div class="font-bold" style="color:var(--g-text)">Hoặc tự nhập cử động / nhóm cơ khác:</div>
             <div class="flex gap-1.5">
               <input id="custom-mmt-input" value="${esc(customMmtName)}" oninput="customMmtName=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomMmt();}" placeholder="VD: Khép ngón tay, Gập háng khi ngồi..." class="phcn-input flex-1 min-w-0 tap px-3 text-xs" />
-              <button type="button" onclick="addCustomMmt()" class="px-3 tap rounded-xl phcn-btn-primary font-bold shrink-0">+ Thêm</button>
+              <button type="button" onclick="addCustomMmt()" class="px-3.5 tap rounded-xl phcn-btn-primary font-bold shrink-0">+ Thêm</button>
             </div>
           </div>
         </div>` : ''}
       ` : ''}
-      <div class="phcn-card p-3 text-xs space-y-1">${opts.map(o=>`<div><span class="mono font-bold mr-1.5" style="color:var(--g-primary)">${o[0]}</span>${esc(o[1])}</div>`).join('')}</div>
-      ${muscles.map(([id, reg, label]) => `<div class="phcn-card p-3 space-y-2">
+      <div class="phcn-card p-3.5 text-xs space-y-1.5" style="background:var(--g-bg)">
+        <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-muted)">Quy ước bậc điểm</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
+          ${opts.map(o=>`<div><span class="mono inline-block min-w-[22px] font-extrabold mr-1" style="color:var(--g-primary)">${o[0]}</span><span style="color:var(--g-text-2)">${esc(o[1])}</span></div>`).join('')}
+        </div>
+      </div>
+      ${muscles.map(([id, reg, label]) => `<div class="phcn-card p-4 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <div class="font-bold text-sm">${esc(label)} <span class="text-xs font-normal" style="color:var(--g-muted)">(${reg})</span></div>
-          ${isMmt && muscles.length > 1 ? `<button type="button" onclick="activeMmtIds=activeMmtIds.filter(x=>x!=='${id}'); delete responses['${id}_L']; delete responses['${id}_R']; render();" class="text-xs" style="color:var(--g-muted)">Ẩn</button>` : ''}
+          <div class="font-extrabold text-sm sm:text-[15px]" style="color:var(--g-text)">${esc(label)} <span class="text-xs font-medium" style="color:var(--g-muted)">(${reg})</span></div>
+          ${isMmt && muscles.length > 1 ? `<button type="button" onclick="activeMmtIds=activeMmtIds.filter(x=>x!=='${id}'); delete responses['${id}_L']; delete responses['${id}_R']; render();" class="text-xs font-semibold px-2 py-1 rounded-lg phcn-btn-outline">Ẩn</button>` : ''}
         </div>
         ${['L','R'].map(s => `<div class="flex items-center gap-1.5 flex-wrap">
-          <span class="text-xs font-semibold w-9" style="color:var(--g-muted)">${s==='L'?'Trái':'Phải'}:</span>
+          <span class="text-xs font-bold w-10" style="color:var(--g-text-2)">${s==='L'?'Trái':'Phải'}:</span>
           ${opts.map(o => {
             const k=id+'_'+s, sel=responses[k]===o[0];
-            return `<button onclick="responses['${k}']=responses['${k}']==='${o[0]}'?'':'${o[0]}'; render();" class="mono min-w-[38px] h-9 px-2 rounded-lg text-xs font-bold ${sel?'phcn-btn-primary':'phcn-btn-outline'}">${o[0]}</button>`;
+            return `<button onclick="responses['${k}']=responses['${k}']==='${o[0]}'?'':'${o[0]}'; render();" class="mono min-w-[42px] h-10 px-2.5 rounded-xl text-xs font-extrabold transition ${sel?'phcn-btn-primary':'phcn-btn-outline'}">${o[0]}</button>`;
           }).join('')}
         </div>`).join('')}
       </div>`).join('')}
     </div>`;
   }
 
-  return `<div class="space-y-3">
-    <button onclick="go('conditions','${condId}')" class="text-xs font-bold" style="color:var(--g-primary)">← Quay lại ${esc(getCondition(condId).short)}</button>
-    <div>
-      <span class="mono text-xs font-bold px-2 py-0.5 rounded-md" style="background:var(--g-soft);color:var(--g-primary)">${esc(t.abbr)}</span>
-      <h1 class="text-lg sm:text-xl font-extrabold mt-1">${esc(t.nameVi)}</h1>
-      <p class="text-xs" style="color:var(--g-muted)">${esc(t.version)}</p>
+  return `<div class="space-y-4">
+    <div class="flex items-center justify-between gap-2">
+      <button onclick="go('conditions','${condId}')" class="h-9 px-3 rounded-xl phcn-btn-soft text-xs font-bold inline-flex items-center gap-1">← Quay lại ${esc(getCondition(condId).short)}</button>
+      <span class="mono text-xs font-extrabold px-2.5 py-1 rounded-lg" style="background:var(--g-soft);color:var(--g-primary)">${esc(t.abbr)}</span>
     </div>
-    <div class="flex gap-2 border-b border-[var(--g-border)]">
-      <button onclick="testTab='run'; render();" class="px-3 py-2 text-xs sm:text-sm font-bold border-b-2" style="${testTab==='run'?'border-color:var(--g-primary);color:var(--g-primary)':'border-color:transparent;color:var(--g-muted)'}">Thực hiện test</button>
-      <button onclick="testTab='doc'; render();" class="px-3 py-2 text-xs sm:text-sm font-bold border-b-2" style="${testTab==='doc'?'border-color:var(--g-primary);color:var(--g-primary)':'border-color:transparent;color:var(--g-muted)'}">Hướng dẫn &amp; Nguồn</button>
+    <div>
+      <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight" style="color:var(--g-text)">${esc(t.nameVi)}</h1>
+      <p class="text-xs mt-0.5" style="color:var(--g-muted)">${esc(t.version)}</p>
+    </div>
+    <div class="inline-flex p-1 rounded-2xl bg-white border border-[var(--g-border)] gap-1">
+      <button onclick="testTab='run'; render();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${testTab==='run'?'phcn-btn-primary':'text-[var(--g-text-2)]'}">Thực hiện test</button>
+      <button onclick="testTab='doc'; render();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${testTab==='doc'?'phcn-btn-primary':'text-[var(--g-text-2)]'}">Hướng dẫn &amp; Nguồn</button>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
       <div class="lg:col-span-2 min-w-0">${body}</div>
-      <div class="lg:sticky lg:top-16 min-w-0" id="sum-panel">${sumHtml}</div>
+      <div class="lg:sticky lg:top-20 min-w-0" id="sum-panel">${sumHtml}</div>
     </div>
   </div>`;
 }
 
 function viewCompare() {
   if (!state.patients.length) return `<div class="phcn-card p-6 text-center space-y-3">
-    <div class="font-bold">Chưa có dữ liệu so sánh</div>
+    <div class="font-extrabold text-base" style="color:var(--g-text)">Chưa có dữ liệu so sánh</div>
+    <div class="text-xs" style="color:var(--g-muted)">Lưu ít nhất 2 lần lượng giá của cùng 1 bệnh nhân để xem biểu đồ tiến triển.</div>
     <button onclick="loadDemo(); go('compare');" class="tap px-4 rounded-xl phcn-btn-primary text-xs font-bold">Nạp dữ liệu mẫu &amp; Xem biểu đồ</button>
   </div>`;
   const cq = norm(compareSearch.trim());
@@ -3670,42 +3967,56 @@ function viewCompare() {
   const tDef = getTest(tid);
 
   return `<div class="space-y-4">
-    <h1 class="text-lg font-extrabold">So sánh &amp; Biểu đồ Tiến triển</h1>
-    <div class="space-y-2">
-      <div class="flex gap-1.5 items-center">
-        <input id="compare-pt-search" type="search" value="${esc(compareSearch)}" oninput="compareSearch=this.value; render(); setTimeout(function(){var el=document.getElementById('compare-pt-search'); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);}},0);" placeholder="🔎 Tìm bệnh nhân theo tên, địa chỉ, khoa, bệnh lý..." class="phcn-input flex-1 min-w-0 tap px-3 text-sm" />
-        ${compareSearch ? `<button type="button" onclick="compareSearch=''; render();" class="px-2.5 tap rounded-xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
+    <div>
+      <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-primary)">Theo dõi điều trị</div>
+      <h1 class="text-xl font-extrabold tracking-tight" style="color:var(--g-text)">So sánh &amp; Biểu đồ Tiến triển</h1>
+    </div>
+    <div class="phcn-card p-4 space-y-2.5">
+      <div class="flex gap-2 items-center">
+        <div class="relative flex-1 min-w-0">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color:var(--g-muted)">${ICONS.search}</span>
+          <input id="compare-pt-search" type="search" value="${esc(compareSearch)}" oninput="compareSearch=this.value; render(); setTimeout(function(){var el=document.getElementById('compare-pt-search'); if(el){el.focus(); el.setSelectionRange(el.value.length, el.value.length);}},0);" placeholder="Tìm bệnh nhân theo tên, địa chỉ, khoa, bệnh lý..." class="phcn-input w-full tap pl-10 pr-3 text-sm" />
+        </div>
+        ${compareSearch ? `<button type="button" onclick="compareSearch=''; render();" class="px-3 tap rounded-xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
       </div>
       ${cq && matchedPts.length ? `<div class="flex flex-wrap gap-1.5">
-        ${matchedPts.slice(0, 8).map(p => `<button type="button" onclick="selectedPtId='${p.id}'; compareSearch=''; render();" class="px-2.5 py-1 rounded-full text-xs font-bold ${p.id===pid?'phcn-chip-active':'phcn-btn-soft'}">${esc(p.name)}</button>`).join('')}
-      </div>` : (cq && !matchedPts.length ? `<div class="text-xs px-2" style="color:#b45309">Không tìm thấy bệnh nhân khớp “${esc(compareSearch)}”.</div>` : '')}
-      <select onchange="selectedPtId=this.value; render();" class="phcn-input w-full tap px-3 text-sm">
+        ${matchedPts.slice(0, 8).map(p => `<button type="button" onclick="selectedPtId='${p.id}'; compareSearch=''; render();" class="px-3 py-1 rounded-full text-xs font-bold ${p.id===pid?'phcn-chip-active':'phcn-btn-soft'}">${esc(p.name)}</button>`).join('')}
+      </div>` : (cq && !matchedPts.length ? `<div class="text-xs px-1" style="color:#b45309">Không tìm thấy bệnh nhân khớp “${esc(compareSearch)}”.</div>` : '')}
+      <select onchange="selectedPtId=this.value; render();" class="phcn-input w-full tap px-3 text-sm font-semibold">
         ${pool.map(p=>`<option value="${p.id}" ${p.id===pid?'selected':''}>${esc(p.name)} (${esc(p.conditionText||getCondition(p.conditionId).short)})</option>`).join('')}
       </select>
     </div>
-    ${!series.length ? `<div class="phcn-card p-5 text-center text-xs" style="color:var(--g-muted)">Chưa có kết quả định lượng cho bệnh nhân này.</div>` : (() => {
+    ${!series.length ? `<div class="phcn-card p-6 text-center text-xs" style="color:var(--g-muted)">Chưa có kết quả định lượng cho bệnh nhân này.</div>` : (() => {
       const first = series[0], last = series[series.length-1];
       const delta = Math.round((last.res.score-first.res.score)*100)/100;
-      const W=520,H=190,P=34,ys=series.map(s=>s.res.score);
+      const W=520,H=195,P=36,ys=series.map(s=>s.res.score);
       const minY=tDef?.min??Math.min(...ys), maxY=tDef?.max??Math.max(...ys,minY+1);
       const pts=series.map((s,i)=>({x:series.length===1?W/2:P+i*(W-P*2)/(series.length-1),y:H-P-((s.res.score-minY)/Math.max(1,maxY-minY))*(H-P*2),s}));
       const path=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
-      return `<div class="grid grid-cols-3 gap-2 text-center">
-        <div class="phcn-card p-3"><div class="text-xs" style="color:var(--g-muted)">Trước</div><div class="mono font-extrabold text-base mt-0.5">${esc(first.res.display)}</div></div>
-        <div class="phcn-card p-3"><div class="text-xs" style="color:var(--g-muted)">Sau</div><div class="mono font-extrabold text-base mt-0.5">${esc(last.res.display)}</div></div>
-        <div class="phcn-card p-3"><div class="text-xs" style="color:var(--g-muted)">Thay đổi (Δ)</div><div class="mono font-extrabold text-base mt-0.5" style="color:var(--g-primary)">${delta>0?'+':''}${delta}</div></div>
+      const areaPath = pts.length > 1 ? `${path} L${pts[pts.length-1].x.toFixed(1)},${H-P} L${pts[0].x.toFixed(1)},${H-P} Z` : '';
+      return `<div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="phcn-card p-3.5"><div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-muted)">Trước</div><div class="mono font-extrabold text-lg mt-1" style="color:var(--g-text)">${esc(first.res.display)}</div></div>
+        <div class="phcn-card p-3.5"><div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-muted)">Sau</div><div class="mono font-extrabold text-lg mt-1" style="color:var(--g-text)">${esc(last.res.display)}</div></div>
+        <div class="phcn-card p-3.5" style="background:var(--g-soft);border-color:var(--g-border-strong)"><div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-primary)">Thay đổi (Δ)</div><div class="mono font-extrabold text-lg mt-1" style="color:var(--g-primary)">${delta>0?'+':''}${delta}</div></div>
       </div>
-      <div class="phcn-card p-3.5">
-        <div class="font-bold text-sm mb-2">${esc(tDef?.nameVi||tid)}</div>
+      <div class="phcn-card p-4">
+        <div class="font-extrabold text-sm sm:text-base mb-2" style="color:var(--g-text)">${esc(tDef?.nameVi||tid)}</div>
         <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
-          <line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="#c6e4d0" stroke-width="1.5"/>
-          <line x1="${P}" y1="${P}" x2="${P}" y2="${H-P}" stroke="#c6e4d0" stroke-width="1.5"/>
-          <text x="${P-6}" y="${P+4}" text-anchor="end" fill="#587567" font-size="12">${maxY}</text>
-          <text x="${P-6}" y="${H-P+4}" text-anchor="end" fill="#587567" font-size="12">${minY}</text>
+          <defs>
+            <linearGradient id="phcnArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#15803d" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#15803d" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="#dcebe1" stroke-width="1.5"/>
+          <line x1="${P}" y1="${P}" x2="${P}" y2="${H-P}" stroke="#dcebe1" stroke-width="1.5"/>
+          <text x="${P-8}" y="${P+4}" text-anchor="end" fill="#5e7669" font-size="12">${maxY}</text>
+          <text x="${P-8}" y="${H-P+4}" text-anchor="end" fill="#5e7669" font-size="12">${minY}</text>
+          ${areaPath ? `<path d="${areaPath}" fill="url(#phcnArea)"/>` : ''}
           <path d="${path}" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          ${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#15803d" stroke="#fff" stroke-width="2"/>
-            <text x="${p.x}" y="${p.y-10}" text-anchor="middle" fill="#102a1d" font-size="12" font-weight="700">${p.s.res.score}</text>
-            <text x="${p.x}" y="${H-10}" text-anchor="middle" fill="#587567" font-size="11">${new Date(p.s.at).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})}</text>`).join('')}
+          ${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#15803d" stroke="#fff" stroke-width="2.5"/>
+            <text x="${p.x}" y="${p.y-11}" text-anchor="middle" fill="#0f2318" font-size="12" font-weight="700">${p.s.res.score}</text>
+            <text x="${p.x}" y="${H-10}" text-anchor="middle" fill="#5e7669" font-size="11">${new Date(p.s.at).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})}</text>`).join('')}
         </svg>
       </div>`;
     })()}

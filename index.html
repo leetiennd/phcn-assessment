@@ -4448,6 +4448,8 @@ function viewPatients() {
       assignedTherapist: editPt?.assignedTherapist || '',
       addingDept: false,
       newDept: '',
+      addingKtv: false,
+      newKtv: '',
       groupId: getGroupIdOfCondition(cid),
       conditionId: cid,
       conditionText: editPt?.conditionText || (editPt ? getCondition(cid).name : ''),
@@ -4459,6 +4461,7 @@ function viewPatients() {
       retestDate: editPt?.retestDate || '',
       showMore: hasExtra,
       showFx: Boolean(editPt?.fracture && Object.values(editPt.fracture).some(Boolean)) || cid === 'fracture',
+      fxSugKey: '',
       fx: {
         site: editPt?.fracture?.site || '',
         type: editPt?.fracture?.type || '',
@@ -4483,132 +4486,127 @@ function viewPatients() {
         <h1 class="text-xl font-extrabold tracking-tight" style="color:var(--g-text)">Bệnh nhân <span class="mono font-bold text-base" style="color:var(--g-muted)">(${state.patients.length})</span></h1>
       </div>
       <div class="flex flex-wrap gap-1.5">
-        ${!state.patients.length ? `<button onclick="loadDemo()" class="h-10 px-3.5 rounded-xl phcn-btn-soft text-xs font-bold">Dữ liệu mẫu</button>` : ''}
-        <button onclick="editingPtId=null; pfDraft=null; showPtForm=${formOpen && !editPt ? 'false' : 'true'}; render();" class="h-10 px-4 rounded-xl phcn-btn-primary text-xs font-bold inline-flex items-center gap-1.5">${formOpen && !editPt ? '<span>Đóng form</span>' : `${ICONS.userPlus}<span>Thêm bệnh nhân</span>`}</button>
+        ${!state.patients.length ? `<button onclick="loadDemo()" class="h-10 px-3.5 rounded-xl phcn-btn-soft text-xs font-bold">Mẫu</button>` : ''}
+        <button onclick="editingPtId=null; pfDraft=null; showPtForm=${formOpen && !editPt ? 'false' : 'true'}; render();" class="h-10 px-4 rounded-xl phcn-btn-primary text-xs font-extrabold inline-flex items-center gap-1.5">${formOpen && !editPt ? '<span>Đóng</span>' : `${ICONS.userPlus}<span>Thêm BN</span>`}</button>
       </div>
     </div>
 
-    ${formOpen ? `<div class="phcn-card p-4 sm:p-5 space-y-3.5 text-xs">
+    ${formOpen ? `<div class="phcn-card p-3.5 sm:p-4 space-y-2.5 text-xs">
       <div class="flex items-center justify-between">
-        <div>
-          <div class="font-extrabold text-sm sm:text-base" style="color:var(--g-text)">${editPt ? 'Cập nhật hồ sơ bệnh nhân' : 'Thêm bệnh nhân mới'}</div>
-          <div class="text-[11px] mt-0.5" style="color:var(--g-muted)">Chỉ cần điền Họ tên và Bệnh lý là lưu được ngay.</div>
-        </div>
-        ${(editPt || state.patients.length > 0) ? `<button onclick="editingPtId=null; showPtForm=false; pfDraft=null; render();" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-xs font-semibold shrink-0">${editPt?'Hủy':'Đóng'}</button>` : ''}
+        <span class="font-extrabold text-sm text-white">${editPt ? 'Sửa hồ sơ BN' : 'Thêm bệnh nhân'}</span>
+        ${(editPt || state.patients.length > 0) ? `<button onclick="editingPtId=null; showPtForm=false; pfDraft=null; render();" aria-label="Đóng" class="h-7 w-7 rounded-lg phcn-btn-outline text-xs font-bold inline-flex items-center justify-center">✕</button>` : ''}
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <label class="block font-bold" style="color:var(--g-text)">Họ tên / Định danh *<input id="pf-name" value="${esc(pfDraft.name)}" oninput="pfDraft.name=this.value" placeholder="VD: Nguyễn Văn A" class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
-        <div class="grid grid-cols-2 gap-2">
-          <label class="block font-bold" style="color:var(--g-text)">Tuổi<input id="pf-age" type="number" min="0" max="120" value="${esc(pfDraft.age)}" oninput="pfDraft.age=this.value" placeholder="VD: 55" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal" /></label>
-          <label class="block font-bold" style="color:var(--g-text)">Giới tính<select id="pf-gender" onchange="pfDraft.gender=this.value" class="phcn-input w-full tap px-2 mt-1 text-sm font-normal">
+
+      <div class="grid grid-cols-12 gap-2">
+        <div class="col-span-12 sm:col-span-6">
+          <input id="pf-name" value="${esc(pfDraft.name)}" oninput="pfDraft.name=this.value" placeholder="Họ tên bệnh nhân *" class="phcn-input w-full h-10 px-3 text-sm font-semibold" />
+        </div>
+        <div class="col-span-6 sm:col-span-3">
+          <input id="pf-age" type="number" min="0" max="120" value="${esc(pfDraft.age)}" oninput="pfDraft.age=this.value" placeholder="Tuổi" class="phcn-input w-full h-10 px-2.5 text-sm" />
+        </div>
+        <div class="col-span-6 sm:col-span-3">
+          <select id="pf-gender" onchange="pfDraft.gender=this.value" class="phcn-input w-full h-10 px-2 text-sm">
             <option value="male" ${pfDraft.gender==='male'?'selected':''}>Nam</option>
             <option value="female" ${pfDraft.gender==='female'?'selected':''}>Nữ</option>
             <option value="other" ${pfDraft.gender==='other'?'selected':''}>Khác</option>
-          </select></label>
-        </div>
-        <div class="space-y-1.5">
-          <label class="block font-bold" style="color:var(--g-text)">Khoa điều trị</label>
-          <div class="flex gap-1.5 items-center">
-            <select id="pf-dept" onchange="onDeptSelect(this.value)" class="phcn-input flex-1 min-w-0 tap px-2.5 text-sm font-normal">
-              <option value="" ${!pfDraft.department?'selected':''}>— Chọn khoa —</option>
-              ${depts.map(d => `<option value="${esc(d)}" ${pfDraft.department===d?'selected':''}>${esc(d)}</option>`).join('')}
-              <option value="__add__">+ Thêm khoa mới...</option>
-            </select>
-            <button type="button" onclick="pfDraft.addingDept=!pfDraft.addingDept; render(); setTimeout(function(){var el=document.getElementById('pf-new-dept'); if(el) el.focus();},20);" class="px-3 tap rounded-xl phcn-btn-soft text-xs font-bold shrink-0">+ Thêm</button>
-          </div>
-          ${pfDraft.addingDept ? `<div class="flex gap-1.5 items-center pt-1">
-            <input id="pf-new-dept" value="${esc(pfDraft.newDept||'')}" oninput="pfDraft.newDept=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddDept();}" placeholder="Nhập tên khoa mới (VD: Lão khoa, Nhi, Tim mạch...)" class="phcn-input flex-1 min-w-0 tap px-3 text-sm font-normal" />
-            <button type="button" onclick="confirmAddDept()" class="px-3 tap rounded-xl phcn-btn-primary text-xs font-bold shrink-0">Lưu khoa</button>
-            <button type="button" onclick="pfDraft.addingDept=false; pfDraft.newDept=''; render();" class="px-2.5 tap rounded-xl phcn-btn-outline text-xs font-semibold shrink-0">Hủy</button>
-          </div>` : ''}
-        </div>
-        <div class="space-y-1.5">
-          <label class="block font-bold" style="color:var(--g-text)">KTV / Người tập phụ trách</label>
-          <div class="flex gap-1.5 items-center">
-            <input id="pf-therapist" value="${esc(pfDraft.assignedTherapist||'')}" oninput="pfDraft.assignedTherapist=this.value" placeholder="Nhập hoặc chọn tên KTV..." class="phcn-input flex-1 min-w-0 tap px-3 text-sm font-normal" />
-            <button type="button" onclick="var v=(pfDraft.assignedTherapist||'').trim(); if(!v){toast('Nhập tên KTV trước.');}else{addTherapistName(v); saveState(); toast('Đã thêm KTV &quot;'+v+'&quot; vào danh sách!'); render();}" class="px-3 tap rounded-xl phcn-btn-soft text-xs font-bold shrink-0">+ Lưu KTV</button>
-          </div>
-          ${therapists.length ? `<div class="flex flex-wrap gap-1.5">
-            ${therapists.map(k => {
-              const safeK = esc(k).replace(/'/g, "\\'");
-              const sel = pfDraft.assignedTherapist === k;
-              return `<span class="inline-flex items-center rounded-full border text-[11px] font-semibold overflow-hidden" style="background:${sel?'rgba(16,185,129,0.22)':'rgba(15,23,42,0.85)'};border-color:${sel?'#2dd4bf':'var(--g-border)'};color:${sel?'#5eead4':'var(--g-text-2)'}">
-                <button type="button" onclick="pfDraft.assignedTherapist='${safeK}'; render();" class="px-2.5 py-1 font-semibold">${esc(k)}</button>
-                <button type="button" onclick="deleteTherapistName('${safeK}')" title="Xóa ${esc(k)}" class="px-1.5 py-1 font-bold border-l" style="border-color:rgba(148,163,184,0.22);color:#fb7185">✕</button>
-              </span>`;
-            }).join('')}
-          </div>` : ''}
-        </div>
-        <label class="block font-bold" style="color:var(--g-text)">1. Nhóm bệnh / Chuyên khoa<select id="pf-group" onchange="onFormGroupChange(this.value)" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
-          ${CONDITION_GROUPS.map(g => `<option value="${g.id}" ${pfDraft.groupId===g.id?'selected':''}>${g.name}</option>`).join('')}
-        </select></label>
-        <div class="space-y-1">
-          <label class="block font-bold" style="color:var(--g-text)">2. Bệnh cụ thể (nhập hoặc chọn gợi ý)<input id="pf-cond-text" value="${esc(pfDraft.conditionText||'')}" onfocus="pfDraft.showCondSug=true; var b=document.getElementById('pf-cond-sug-box'); if(b) b.innerHTML=renderCondTextSuggestions();" oninput="onCondTextInput(this.value)" placeholder="VD: Khớp gối, Đột quỵ, Gãy xương..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
-          <div id="pf-cond-sug-box">${renderCondTextSuggestions()}</div>
-        </div>
-        <div class="sm:col-span-2 space-y-1.5">
-          <label class="block font-bold" style="color:var(--g-text)">Ngày hẹn test lại / tái khám</label>
-          <div class="flex flex-wrap gap-1.5 items-center">
-            <input id="pf-retest" type="date" value="${esc(pfDraft.retestDate)}" oninput="pfDraft.retestDate=this.value" class="phcn-input tap px-2.5 text-sm font-normal flex-1 min-w-[130px]" />
-            <button type="button" onclick="pfDraft.retestDate=addDaysStr(7); render();" class="px-3 h-10 rounded-xl phcn-btn-soft text-xs font-bold">+7 ngày</button>
-            <button type="button" onclick="pfDraft.retestDate=addDaysStr(14); render();" class="px-3 h-10 rounded-xl phcn-btn-soft text-xs font-bold">+14 ngày</button>
-            <button type="button" onclick="pfDraft.retestDate=addDaysStr(30); render();" class="px-3 h-10 rounded-xl phcn-btn-soft text-xs font-bold">+30 ngày</button>
-          </div>
+          </select>
         </div>
 
-        <div class="sm:col-span-2 pt-1">
-          <button type="button" onclick="pfDraft.showMore=!pfDraft.showMore; render();" class="w-full py-2.5 px-3.5 rounded-xl phcn-btn-outline text-xs font-bold flex items-center justify-between">
-            <span>${showMoreBox ? 'Thu gọn thông tin chi tiết ▲' : '+ Thêm thông tin chi tiết (Địa chỉ, Chẩn đoán, Gãy xương...) ▾'}</span>
-            <span class="text-[11px] font-medium" style="color:var(--g-muted)">Tùy chọn</span>
-          </button>
+        <div class="col-span-6">
+          <select id="pf-group" onchange="onFormGroupChange(this.value)" aria-label="Nhóm bệnh" class="phcn-input w-full h-10 px-2.5 text-xs sm:text-sm font-semibold">
+            ${CONDITION_GROUPS.map(g => `<option value="${g.id}" ${pfDraft.groupId===g.id?'selected':''}>${g.name}</option>`).join('')}
+          </select>
         </div>
+        <div class="col-span-6">
+          <input id="pf-cond-text" value="${esc(pfDraft.conditionText||'')}" onfocus="pfDraft.showCondSug=true; var b=document.getElementById('pf-cond-sug-box'); if(b) b.innerHTML=renderCondTextSuggestions();" oninput="onCondTextInput(this.value)" placeholder="Bệnh cụ thể..." class="phcn-input w-full h-10 px-2.5 text-xs sm:text-sm" />
+        </div>
+        <div id="pf-cond-sug-box" class="col-span-12">${renderCondTextSuggestions()}</div>
 
-        ${showMoreBox ? `
-        <label class="block font-bold" style="color:var(--g-text)">Địa chỉ bệnh nhân<input id="pf-address" value="${esc(pfDraft.address||'')}" oninput="pfDraft.address=this.value" placeholder="VD: Phường/Xã, Quận/Huyện..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
-        <label class="block font-bold" style="color:var(--g-text)">Trạng thái<select id="pf-status" onchange="pfDraft.status=this.value" class="phcn-input w-full tap px-2.5 mt-1 text-sm font-normal">
-          <option value="new" ${pfDraft.status==='new'||pfDraft.status==='tested'?'selected':''}>Mới vào</option>
-          <option value="due" ${pfDraft.status==='due'?'selected':''}>Đến lúc test lại</option>
-          <option value="discharged" ${pfDraft.status==='discharged'?'selected':''}>Đã ra viện</option>
-        </select></label>
-        <div class="sm:col-span-2 space-y-1.5">
-          <label class="block font-bold" style="color:var(--g-text)">Chẩn đoán chi tiết<input id="pf-dx" value="${esc(pfDraft.dx)}" oninput="pfDraft.dx=this.value" placeholder="Tự nhập hoặc bấm nút gợi ý bên dưới..." class="phcn-input w-full tap px-3 mt-1 text-sm font-normal" /></label>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="pfDraft.showDxSug=!pfDraft.showDxSug; if(pfDraft.showDxSug && !pfDraft.dxSugCondId) pfDraft.dxSugCondId=pfDraft.conditionId; render();" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">
-              ${pfDraft.showDxSug ? 'Ẩn gợi ý chẩn đoán ▲' : '+ Chọn gợi ý chẩn đoán ▾'}
-            </button>
-            ${pfDraft.dx ? `<button type="button" onclick="pfDraft.dx=''; render();" class="px-2.5 py-1.5 rounded-lg text-xs" style="color:var(--g-muted)">Xóa nội dung</button>` : ''}
-          </div>
-          ${pfDraft.showDxSug ? `<div class="p-3 rounded-xl border space-y-2" style="background:var(--g-bg);border-color:var(--g-border)">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-bold" style="color:var(--g-muted)">Gợi ý từ mặt bệnh:</span>
-              <select onchange="pfDraft.dxSugCondId=this.value; render();" class="phcn-input h-9 px-2 text-xs font-semibold flex-1 min-w-[160px] bg-white">
-                ${CONDITIONS.map(c => `<option value="${c.id}" ${dxSugCid===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
-              </select>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              ${dxChips.map(s => `<button type="button" onclick="appendDxSuggestion('${esc(s).replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-full text-xs phcn-btn-soft font-semibold">+ ${esc(s)}</button>`).join('')}
-            </div>
+        <div class="col-span-6 space-y-1.5">
+          <select id="pf-dept" onchange="onDeptSelect(this.value)" aria-label="Khoa" class="phcn-input w-full h-10 px-2.5 text-xs sm:text-sm">
+            <option value="" ${!pfDraft.department?'selected':''}>Khoa...</option>
+            ${depts.map(d => `<option value="${esc(d)}" ${pfDraft.department===d?'selected':''}>Khoa ${esc(d)}</option>`).join('')}
+            <option value="__add__">+ Thêm khoa mới...</option>
+          </select>
+          ${pfDraft.addingDept ? `<div class="flex gap-1">
+            <input id="pf-new-dept" value="${esc(pfDraft.newDept||'')}" oninput="pfDraft.newDept=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddDept();}" placeholder="Tên khoa..." class="phcn-input flex-1 min-w-0 h-9 px-2.5 text-xs" />
+            <button type="button" onclick="confirmAddDept()" class="px-2.5 h-9 rounded-xl phcn-btn-primary text-xs font-bold shrink-0">Lưu</button>
           </div>` : ''}
         </div>
-        ${!showFxBox ? `<div class="sm:col-span-2">
-          <button type="button" onclick="pfDraft.showFx=true; render();" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-semibold">+ Bổ sung thông tin gãy xương (nếu có kèm theo)</button>
-        </div>` : `<div class="sm:col-span-2 p-3.5 rounded-xl space-y-2.5 border" style="background:var(--g-soft);border-color:var(--g-border-strong);">
-          <div class="flex items-center justify-between">
-            <strong class="text-xs" style="color:var(--g-primary)">Đánh giá Gãy xương / Kết hợp xương</strong>
-            ${pfDraft.conditionId!=='fracture' ? `<button type="button" onclick="pfDraft.showFx=false; render();" class="text-xs underline" style="color:var(--g-muted)">Ẩn</button>` : ''}
-          </div>
-          ${[['site','Vị trí gãy','VD: Mâm chày phải, đầu dưới xương quay...'],['type','Kiểu gãy','VD: Gãy kín, chéo, phạm khớp...'],['callus','Mức độ can xương','VD: Can mềm / can cứng tốt...'],['time','Thời gian từ khi gãy / mổ','VD: Tuần 4 sau mổ...'],['fixation','Kiểu kết hợp xương / cố định','VD: Nẹp vít, đinh nội tủy, bó bột...']].map(([k, lbl, ph]) => `
-            <div class="space-y-1">
-              <label class="block font-semibold">${lbl}<input value="${esc(pfDraft.fx[k]||'')}" oninput="pfDraft.fx.${k}=this.value" placeholder="${ph}" class="phcn-input w-full h-10 px-2.5 mt-1 text-xs font-normal bg-white" /></label>
-              <div class="flex flex-wrap gap-1">
-                ${(FRACTURE_SUGGESTIONS[k]||[]).map(s => `<button type="button" onclick="appendFx('${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-xs bg-white border border-[var(--g-border)]" style="color:var(--g-primary)">+ ${esc(s)}</button>`).join('')}
-              </div>
-            </div>
-          `).join('')}
-        </div>`}
-        ` : ''}
+        <div class="col-span-6 space-y-1.5">
+          <select id="pf-therapist" onchange="onFormKtvSelect(this.value)" aria-label="KTV phụ trách" class="phcn-input w-full h-10 px-2.5 text-xs sm:text-sm">
+            <option value="" ${!pfDraft.assignedTherapist?'selected':''}>KTV phụ trách...</option>
+            ${therapists.map(k => `<option value="${esc(k)}" ${pfDraft.assignedTherapist===k?'selected':''}>${esc(k)}</option>`).join('')}
+            ${pfDraft.assignedTherapist && !therapists.includes(pfDraft.assignedTherapist) ? `<option value="${esc(pfDraft.assignedTherapist)}" selected>${esc(pfDraft.assignedTherapist)}</option>` : ''}
+            <option value="__add__">+ Thêm KTV mới...</option>
+          </select>
+          ${pfDraft.addingKtv ? `<div class="flex gap-1">
+            <input id="pf-new-ktv" value="${esc(pfDraft.newKtv||'')}" oninput="pfDraft.newKtv=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmAddFormKtv();}" placeholder="Tên KTV..." class="phcn-input flex-1 min-w-0 h-9 px-2.5 text-xs" />
+            <button type="button" onclick="confirmAddFormKtv()" class="px-2.5 h-9 rounded-xl phcn-btn-primary text-xs font-bold shrink-0">Lưu</button>
+          </div>` : ''}
+        </div>
+
+        <div class="col-span-12 flex items-center gap-1.5 flex-wrap">
+          <span class="text-[11px] font-bold shrink-0" style="color:var(--g-muted)">Hẹn test lại:</span>
+          <input id="pf-retest" type="date" value="${esc(pfDraft.retestDate)}" oninput="pfDraft.retestDate=this.value" class="phcn-input h-9 px-2.5 text-xs flex-1 min-w-[125px]" />
+          <button type="button" onclick="pfDraft.retestDate=addDaysStr(7); render();" class="px-2.5 h-9 rounded-xl phcn-btn-soft text-[11px] font-bold">+7n</button>
+          <button type="button" onclick="pfDraft.retestDate=addDaysStr(14); render();" class="px-2.5 h-9 rounded-xl phcn-btn-soft text-[11px] font-bold">+14n</button>
+          <button type="button" onclick="pfDraft.retestDate=addDaysStr(30); render();" class="px-2.5 h-9 rounded-xl phcn-btn-soft text-[11px] font-bold">+30n</button>
+        </div>
       </div>
-      <button onclick="savePatient()" class="w-full tap rounded-xl phcn-btn-primary text-sm font-bold">${editPt ? 'Lưu cập nhật' : 'Lưu hồ sơ bệnh nhân'}</button>
+
+      <button type="button" onclick="pfDraft.showMore=!pfDraft.showMore; render();" class="w-full h-9 px-3 rounded-xl phcn-btn-outline text-[11px] font-semibold flex items-center justify-between" style="color:var(--g-muted)">
+        <span>${showMoreBox ? 'Thu gọn chi tiết ▲' : '+ Địa chỉ · Chẩn đoán · Gãy xương ▾'}</span>
+        <span>Tùy chọn</span>
+      </button>
+
+      ${showMoreBox ? `<div class="grid grid-cols-12 gap-2 pt-1">
+        <div class="col-span-7">
+          <input id="pf-address" value="${esc(pfDraft.address||'')}" oninput="pfDraft.address=this.value" placeholder="Địa chỉ..." class="phcn-input w-full h-9 px-2.5 text-xs" />
+        </div>
+        <div class="col-span-5">
+          <select id="pf-status" onchange="pfDraft.status=this.value" aria-label="Trạng thái" class="phcn-input w-full h-9 px-2 text-xs">
+            <option value="new" ${pfDraft.status==='new'||pfDraft.status==='tested'?'selected':''}>Mới vào</option>
+            <option value="due" ${pfDraft.status==='due'?'selected':''}>Cần test lại</option>
+            <option value="discharged" ${pfDraft.status==='discharged'?'selected':''}>Ra viện</option>
+          </select>
+        </div>
+        <div class="col-span-12 space-y-1.5">
+          <div class="flex gap-1.5">
+            <input id="pf-dx" value="${esc(pfDraft.dx)}" oninput="pfDraft.dx=this.value" placeholder="Chẩn đoán chi tiết..." class="phcn-input flex-1 min-w-0 h-9 px-2.5 text-xs" />
+            <button type="button" onclick="pfDraft.showDxSug=!pfDraft.showDxSug; if(pfDraft.showDxSug && !pfDraft.dxSugCondId) pfDraft.dxSugCondId=pfDraft.conditionId; render();" class="px-2.5 h-9 rounded-xl phcn-btn-soft text-[11px] font-bold shrink-0">Gợi ý ${pfDraft.showDxSug?'▲':'▾'}</button>
+          </div>
+          ${pfDraft.showDxSug ? `<div class="p-2.5 rounded-xl border space-y-1.5" style="background:var(--g-bg);border-color:var(--g-border)">
+            <select onchange="pfDraft.dxSugCondId=this.value; render();" class="phcn-input w-full h-8 px-2 text-xs font-semibold">
+              ${CONDITIONS.map(c => `<option value="${c.id}" ${dxSugCid===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+            </select>
+            <div class="flex flex-wrap gap-1">
+              ${dxChips.map(s => `<button type="button" onclick="appendDxSuggestion('${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-[11px] phcn-btn-soft font-semibold">+ ${esc(s)}</button>`).join('')}
+            </div>
+          </div>` : ''}
+        </div>
+
+        ${!showFxBox ? `<div class="col-span-12">
+          <button type="button" onclick="pfDraft.showFx=true; render();" class="px-2.5 h-8 rounded-lg phcn-btn-outline text-[11px] font-semibold">+ Thêm gãy xương</button>
+        </div>` : `<div class="col-span-12 p-3 rounded-xl space-y-2 border" style="background:var(--g-soft);border-color:var(--g-border-strong);">
+          <div class="flex items-center justify-between">
+            <strong class="text-[11px]" style="color:var(--g-primary)">Thông tin gãy xương</strong>
+            ${pfDraft.conditionId!=='fracture' ? `<button type="button" onclick="pfDraft.showFx=false; render();" class="text-[11px] underline" style="color:var(--g-muted)">Ẩn</button>` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            ${[['site','Vị trí gãy'],['type','Kiểu gãy'],['callus','Mức độ can'],['time','Thời gian'],['fixation','Kết hợp xương']].map(([k, lbl]) => `
+              <div class="${k==='fixation'?'sm:col-span-2':''} space-y-1">
+                <input value="${esc(pfDraft.fx[k]||'')}" onfocus="pfDraft.fxSugKey='${k}'; render();" oninput="pfDraft.fx.${k}=this.value" placeholder="${lbl}..." class="phcn-input w-full h-9 px-2.5 text-xs" />
+                ${pfDraft.fxSugKey === k ? `<div class="flex flex-wrap gap-1">
+                  ${(FRACTURE_SUGGESTIONS[k]||[]).slice(0, 10).map(s => `<button type="button" onmousedown="event.preventDefault(); appendFx('${k}','${esc(s).replace(/'/g,"\\'")}');" onclick="appendFx('${k}','${esc(s).replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full text-[10px] phcn-btn-soft">+ ${esc(s)}</button>`).join('')}
+                </div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>`}
+      </div>` : ''}
+
+      <button onclick="savePatient()" class="w-full h-11 rounded-xl phcn-btn-primary text-sm font-extrabold">${editPt ? 'Lưu cập nhật' : 'Lưu bệnh nhân'}</button>
     </div>` : ''}
 
     ${state.patients.length ? `<div class="flex items-center gap-2">
@@ -5548,6 +5546,30 @@ function confirmAddDept() {
   pfDraft.newDept = '';
   saveState();
   toast(`Đã thêm khoa "${raw}"!`);
+  render();
+}
+function onFormKtvSelect(val) {
+  if (!pfDraft) return;
+  if (val === '__add__') {
+    pfDraft.addingKtv = true;
+    pfDraft.newKtv = '';
+    render();
+    setTimeout(() => { const el = document.getElementById('pf-new-ktv'); if (el) el.focus(); }, 20);
+    return;
+  }
+  pfDraft.addingKtv = false;
+  pfDraft.assignedTherapist = val;
+}
+function confirmAddFormKtv() {
+  if (!pfDraft) return;
+  const raw = (pfDraft.newKtv || document.getElementById('pf-new-ktv')?.value || '').trim();
+  if (!raw) return toast('Nhập tên KTV mới.');
+  addTherapistName(raw);
+  pfDraft.assignedTherapist = raw;
+  pfDraft.addingKtv = false;
+  pfDraft.newKtv = '';
+  saveState();
+  toast(`Đã thêm KTV "${raw}"!`);
   render();
 }
 function savePatient() {

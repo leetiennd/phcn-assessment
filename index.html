@@ -15,32 +15,54 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --g-bg: #070d19;
-      --g-card: rgba(17, 27, 46, 0.88);
+      --g-bg: #060b16;
+      --g-card: rgba(16, 26, 46, 0.86);
       --g-surface: #0d1628;
-      --g-soft: rgba(16, 185, 129, 0.13);
-      --g-soft-2: rgba(16, 185, 129, 0.22);
-      --g-border: rgba(148, 163, 184, 0.16);
-      --g-border-strong: rgba(45, 212, 191, 0.42);
+      --g-soft: rgba(16, 185, 129, 0.14);
+      --g-soft-2: rgba(16, 185, 129, 0.24);
+      --g-border: rgba(148, 163, 184, 0.17);
+      --g-border-strong: rgba(45, 212, 191, 0.48);
       --g-primary: #2dd4bf;
       --g-primary-hover: #14b8a6;
       --g-emerald: #10b981;
       --g-cyan: #38bdf8;
+      --g-violet: #a855f7;
       --g-text: #f8fafc;
       --g-text-2: #cbd5e1;
-      --g-muted: #8ea3bf;
-      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.36);
-      --shadow-glow: 0 0 22px rgba(16, 185, 129, 0.28);
+      --g-muted: #93a7c4;
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --shadow-glow: 0 0 26px rgba(16, 185, 129, 0.34);
       color-scheme: dark;
     }
     * { box-sizing: border-box; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      50% { opacity: 0.85; transform: scale(1.12); box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+    }
+    @keyframes auraFloat {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes ringPop {
+      from { opacity: 0.35; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
     html, body {
       font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       margin: 0;
       padding: 0;
       background:
-        radial-gradient(circle at 50% -8%, rgba(16, 185, 129, 0.15) 0%, rgba(56, 189, 248, 0.06) 36%, transparent 65%),
-        #070d19 !important;
+        radial-gradient(ellipse 68% 42% at 15% -6%, rgba(16, 185, 129, 0.22) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 38% at 88% -4%, rgba(56, 189, 248, 0.18) 0%, transparent 58%),
+        radial-gradient(ellipse 55% 45% at 50% 42%, rgba(139, 92, 246, 0.09) 0%, transparent 65%),
+        #060b16 !important;
       background-attachment: fixed;
       color: var(--g-text) !important;
       -webkit-tap-highlight-color: transparent;
@@ -49,75 +71,122 @@
       line-height: 1.5;
     }
     h1, h2, h3 { letter-spacing: -0.025em; }
+    button { transition: transform 120ms ease, filter 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 160ms ease; }
+    button:active { transform: scale(0.97); }
     .mono { font-family: "Be Vietnam Pro", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
     .tap { min-height: 44px; }
     .tab-strip { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .tab-strip::-webkit-scrollbar { display: none; }
+    .view-anim { animation: fadeSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 9999px;
+      background: #34d399;
+      animation: livePulse 2s ease-in-out infinite;
+    }
     /* Dark safety override for utility bg-white outside printable report sheet */
     .dark-app .bg-white { background-color: #111b2e !important; color: var(--g-text); }
     .dark-app .bg-slate-50\/70 { background-color: #0d1628 !important; }
     .glass-bar {
-      background: rgba(7, 13, 25, 0.84);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(6, 11, 22, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
     }
     .bio-hero {
+      position: relative;
+      overflow: hidden;
       background:
-        radial-gradient(circle at 28% 35%, rgba(16, 185, 129, 0.16) 0%, transparent 55%),
-        radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
-        linear-gradient(155deg, rgba(19, 31, 52, 0.94) 0%, rgba(11, 19, 36, 0.96) 100%);
-      border: 1px solid rgba(45, 212, 191, 0.36);
-      border-radius: 26px;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        radial-gradient(circle at 18% 22%, rgba(16, 185, 129, 0.26) 0%, transparent 52%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 55% 110%, rgba(168, 85, 247, 0.18) 0%, transparent 55%),
+        linear-gradient(145deg, rgba(17, 29, 52, 0.96) 0%, rgba(9, 16, 32, 0.98) 100%);
+      border: 1px solid rgba(45, 212, 191, 0.42);
+      border-radius: 28px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52), 0 0 36px rgba(16, 185, 129, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
+    .bio-hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 10%; right: 10%; height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.85), rgba(56, 189, 248, 0.85), rgba(168, 85, 247, 0.75), transparent);
+      pointer-events: none;
+    }
+    .bio-rings-wrap { animation: ringPop 320ms cubic-bezier(0.22, 1, 0.36, 1); }
     .phcn-card {
       background: var(--g-card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--g-border);
       border-radius: 20px;
       box-shadow: var(--shadow-card);
+      transition: border-color 180ms ease, box-shadow 200ms ease, transform 180ms ease;
+    }
+    .phcn-card-lift:hover {
+      border-color: rgba(45, 212, 191, 0.42);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48), 0 0 22px rgba(16, 185, 129, 0.12);
+      transform: translateY(-2px);
+    }
+    .bento-tile {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(19, 31, 56, 0.92) 0%, rgba(11, 19, 36, 0.94) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 180ms ease;
+    }
+    .bento-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(45, 212, 191, 0.5);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(45, 212, 191, 0.15);
+    }
+    .spark-bar {
+      width: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #38bdf8 0%, #10b981 100%);
+      transition: height 280ms ease;
+    }
+    .spark-bar.is-today {
+      background: linear-gradient(180deg, #5eead4 0%, #06b6d4 100%);
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.65);
     }
     .phcn-btn-primary {
-      background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-      color: #03201e;
-      border: 1px solid rgba(52, 211, 153, 0.55);
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.32);
-      transition: filter 140ms ease, opacity 140ms ease, box-shadow 140ms ease;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #10b981 0%, #06b6d4 55%, #38bdf8 100%);
+      background-size: 160% 160%;
+      color: #021c1a;
+      border: 1px solid rgba(94, 234, 212, 0.65);
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
-    .phcn-btn-primary:hover { filter: brightness(1.07); box-shadow: 0 0 24px rgba(56, 189, 248, 0.42); }
-    .phcn-btn-primary:active { opacity: 0.9; }
+    .phcn-btn-primary:hover { filter: brightness(1.08); box-shadow: 0 6px 26px rgba(56, 189, 248, 0.48); }
+    .phcn-btn-primary:active { opacity: 0.92; }
     .phcn-btn-done {
       background: linear-gradient(135deg, #059669 0%, #10b981 100%);
       color: #ffffff;
       border: 1px solid rgba(52, 211, 153, 0.65);
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.36);
-      transition: filter 140ms ease, opacity 140ms ease;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.38);
     }
     .phcn-btn-soft {
-      background: rgba(16, 185, 129, 0.13);
+      background: rgba(16, 185, 129, 0.14);
       color: #5eead4;
-      border: 1px solid rgba(45, 212, 191, 0.28);
-      transition: background-color 140ms ease, border-color 140ms ease;
+      border: 1px solid rgba(45, 212, 191, 0.32);
     }
-    .phcn-btn-soft:hover { background: rgba(16, 185, 129, 0.22); border-color: rgba(45, 212, 191, 0.48); }
+    .phcn-btn-soft:hover { background: rgba(16, 185, 129, 0.24); border-color: rgba(45, 212, 191, 0.55); }
     .phcn-btn-outline {
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      transition: background-color 140ms ease, border-color 140ms ease;
+      border: 1px solid rgba(148, 163, 184, 0.24);
     }
-    .phcn-btn-outline:hover { background: rgba(30, 41, 59, 0.85); border-color: rgba(148, 163, 184, 0.38); }
+    .phcn-btn-outline:hover { background: rgba(30, 41, 59, 0.9); border-color: rgba(148, 163, 184, 0.44); }
     .phcn-btn-glow-outline {
-      background: rgba(16, 185, 129, 0.1);
+      background: rgba(16, 185, 129, 0.12);
       color: #e2f9f5;
-      border: 1px solid rgba(45, 212, 191, 0.55);
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.18);
-      transition: background-color 140ms ease, box-shadow 140ms ease;
+      border: 1px solid rgba(45, 212, 191, 0.58);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.22);
     }
-    .phcn-btn-glow-outline:hover { background: rgba(16, 185, 129, 0.18); box-shadow: 0 0 22px rgba(45, 212, 191, 0.3); }
+    .phcn-btn-glow-outline:hover { background: rgba(16, 185, 129, 0.22); box-shadow: 0 0 24px rgba(45, 212, 191, 0.38); }
     .phcn-input {
-      background: #0c1425;
+      background: #0b1324;
       color: #f8fafc;
       border: 1.5px solid rgba(148, 163, 184, 0.22);
       border-radius: 14px;
@@ -129,49 +198,47 @@
     .phcn-input::placeholder { color: #64748b; }
     select.phcn-input option { background: #0f172a; color: #f8fafc; }
     input[type="date"].phcn-input { min-width: 0; width: 100%; -webkit-appearance: none; appearance: none; display: block; }
-    .phcn-input:focus { border-color: #2dd4bf; box-shadow: 0 0 0 3.5px rgba(45, 212, 191, 0.16); }
+    .phcn-input:focus { border-color: #2dd4bf; box-shadow: 0 0 0 3.5px rgba(45, 212, 191, 0.18); }
     .phcn-chip {
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      border: 1px solid rgba(148, 163, 184, 0.22);
     }
-    .phcn-chip:hover { border-color: rgba(45, 212, 191, 0.45); color: #5eead4; }
+    .phcn-chip:hover { border-color: rgba(45, 212, 191, 0.5); color: #5eead4; }
     .phcn-chip-active {
       background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-      color: #03201e;
-      border: 1px solid rgba(52, 211, 153, 0.65);
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+      color: #021c1a;
+      border: 1px solid rgba(94, 234, 212, 0.7);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.36);
     }
-    .st-new { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .st-tested { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.48); }
-    .st-due { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.48); box-shadow: 0 0 14px rgba(245, 158, 11, 0.14); }
+    .st-new { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.42); }
+    .st-tested { background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.55); }
+    .st-due { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.55); box-shadow: 0 0 16px rgba(245, 158, 11, 0.18); }
     .st-discharged { background: rgba(148, 163, 184, 0.14); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.28); }
-    .phcn-warn-box { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(251, 191, 36, 0.34); color: #fcd34d; }
-    .phcn-danger-btn { background: rgba(244, 63, 94, 0.14); color: #fb7185; border: 1px solid rgba(251, 113, 133, 0.35); }
+    .phcn-warn-box { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(251, 191, 36, 0.36); color: #fcd34d; }
+    .phcn-danger-btn { background: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(251, 113, 133, 0.38); }
     .opt-card {
-      background: rgba(13, 22, 40, 0.85);
+      background: rgba(13, 22, 40, 0.86);
       color: #e2e8f0;
       border: 1.5px solid rgba(148, 163, 184, 0.18);
       border-radius: 14px;
-      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
     }
-    .opt-card:hover { border-color: rgba(45, 212, 191, 0.45); background: rgba(19, 32, 56, 0.92); }
+    .opt-card:hover { border-color: rgba(45, 212, 191, 0.5); background: rgba(19, 32, 56, 0.94); }
     .opt-card-sel {
-      background: rgba(16, 185, 129, 0.15);
+      background: rgba(16, 185, 129, 0.18);
       color: #ffffff;
       border: 1.5px solid #2dd4bf;
-      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14), 0 0 18px rgba(16, 185, 129, 0.16);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16), 0 0 20px rgba(16, 185, 129, 0.2);
     }
     .pt-avatar {
-      width: 42px; height: 42px;
+      width: 44px; height: 44px;
       border-radius: 9999px;
       display: flex; align-items: center; justify-content: center;
       font-weight: 800; font-size: 14px;
       background: radial-gradient(circle at 30% 30%, #1e293b 0%, #0b1324 100%);
       color: #5eead4;
-      border: 1.5px solid rgba(45, 212, 191, 0.65);
-      box-shadow: 0 0 14px rgba(45, 212, 191, 0.24);
+      border: 2px solid rgba(45, 212, 191, 0.72);
+      box-shadow: 0 0 16px rgba(45, 212, 191, 0.28);
       flex-shrink: 0;
     }
     .icon-badge {
@@ -189,9 +256,9 @@
     .prog-fill {
       height: 100%;
       border-radius: 9999px;
-      background: linear-gradient(90deg, #10b981 0%, #38bdf8 100%);
-      box-shadow: 0 0 12px rgba(45, 212, 191, 0.45);
-      transition: width 260ms ease;
+      background: linear-gradient(90deg, #10b981 0%, #06b6d4 55%, #38bdf8 100%);
+      box-shadow: 0 0 14px rgba(45, 212, 191, 0.55);
+      transition: width 280ms ease;
     }
     .stage-seg-bar {
       display: grid;
@@ -307,12 +374,13 @@
   <div id="app" class="min-h-full max-w-5xl mx-auto px-3.5 sm:px-6 pb-28 sm:pb-16">
     <header class="no-print glass-bar sticky top-0 z-30 -mx-3.5 sm:-mx-6 px-3.5 sm:px-6 py-3 border-b border-[var(--g-border)] flex items-center justify-between gap-2">
       <button onclick="go('home')" class="flex items-center gap-2.5 text-left min-w-0 group">
-        <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(17,27,46,0.95);border:1px solid rgba(45,212,191,0.4);color:#2dd4bf;box-shadow:0 0 16px rgba(16,185,129,0.22);">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
+        <span class="relative w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,rgba(16,185,129,0.25) 0%,rgba(6,182,212,0.22) 100%);border:1px solid rgba(94,234,212,0.55);color:#5eead4;box-shadow:0 0 22px rgba(16,185,129,0.32);">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
+          <span class="live-dot absolute -top-0.5 -right-0.5" style="width:7px;height:7px;"></span>
         </span>
         <span class="min-w-0 leading-tight">
-          <span class="block font-extrabold text-base tracking-tight truncate text-white">TEST PHCN</span>
-          <span class="block text-[11px] font-medium truncate" style="color:var(--g-muted)">Lượng giá &amp; PHCN</span>
+          <span class="block font-extrabold text-base tracking-tight truncate bg-clip-text text-transparent" style="background-image:linear-gradient(90deg,#ffffff 0%,#99f6e4 70%,#38bdf8 100%)">TEST PHCN</span>
+          <span class="block text-[11px] font-medium truncate" style="color:var(--g-muted)">Lượng giá &amp; Phục hồi chức năng</span>
         </span>
       </button>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -329,7 +397,7 @@
     </header>
 
     <nav class="no-print hidden sm:flex items-center justify-between gap-2 py-3.5 mb-2" aria-label="Điều hướng">
-      <div class="inline-flex items-center gap-1 p-1.5 rounded-2xl border" style="background:rgba(15,23,42,0.85);border-color:var(--g-border)">
+      <div class="inline-flex items-center gap-1 p-1.5 rounded-2xl border" style="background:rgba(15,23,42,0.88);border-color:var(--g-border);box-shadow:0 8px 24px rgba(0,0,0,0.32)">
         <button data-nav="home" onclick="go('home')" class="nav-tab inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           <span>Trang chủ</span>
@@ -340,7 +408,7 @@
         </button>
         <button data-nav="daily" onclick="go('daily')" class="nav-tab inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-          <span>Lịch tập ngày</span>
+          <span>Lịch tập</span>
         </button>
         <button data-nav="catalog" onclick="go('catalog')" class="nav-tab inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
@@ -1455,6 +1523,7 @@ let dailyPtCustomDate = '';
 let dailyEditingStageId = '';
 let dailyStageAddDate = {};
 let dailyPtTableWide = false;
+let catDomainFilter = 'all';
 let largeText = (() => { try { return localStorage.getItem('phcn_large_text') === '1'; } catch { return false; } })();
 let swTimer = null, swMs = 0, swStart = 0;
 let cdTimer = null, cdMs = 360000, cdEnd = 0;
@@ -2475,14 +2544,113 @@ function ptInitials(name) {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
+function getSpecialtyTheme(condId) {
+  if (['stroke', 'sci'].includes(condId)) {
+    return { key: 'neuro', label: 'Thần kinh', color: '#c084fc', ring: 'rgba(168,85,247,0.75)', glow: 'rgba(168,85,247,0.28)', bg: 'rgba(168,85,247,0.16)', grad: 'linear-gradient(135deg,#a855f7,#6366f1)' };
+  }
+  if (['lbp', 'neck'].includes(condId)) {
+    return { key: 'spine', label: 'Cột sống', color: '#38bdf8', ring: 'rgba(56,189,248,0.75)', glow: 'rgba(56,189,248,0.26)', bg: 'rgba(56,189,248,0.16)', grad: 'linear-gradient(135deg,#38bdf8,#3b82f6)' };
+  }
+  if (condId === 'cp') {
+    return { key: 'peds', label: 'Nhi khoa', color: '#f472b6', ring: 'rgba(244,114,182,0.78)', glow: 'rgba(244,114,182,0.26)', bg: 'rgba(244,114,182,0.16)', grad: 'linear-gradient(135deg,#f472b6,#fb7185)' };
+  }
+  if (condId === 'copd') {
+    return { key: 'cardio', label: 'Tim phổi', color: '#fbbf24', ring: 'rgba(251,191,36,0.78)', glow: 'rgba(245,158,11,0.26)', bg: 'rgba(245,158,11,0.16)', grad: 'linear-gradient(135deg,#fbbf24,#f97316)' };
+  }
+  return { key: 'msk', label: 'Cơ xương khớp', color: '#34d399', ring: 'rgba(45,212,191,0.75)', glow: 'rgba(16,185,129,0.28)', bg: 'rgba(16,185,129,0.15)', grad: 'linear-gradient(135deg,#10b981,#06b6d4)' };
+}
+function getTestCategoryTheme(testId) {
+  if (['mas_cs', 'bbs', 'bi', 'mas', 'fac'].includes(testId)) {
+    return { domain: 'neuro', label: 'Thần kinh', color: '#c084fc', bg: 'rgba(168,85,247,0.16)', border: 'rgba(168,85,247,0.38)', bar: 'linear-gradient(90deg,#a855f7,#6366f1)' };
+  }
+  if (['gmfcs', 'macs'].includes(testId)) {
+    return { domain: 'peds', label: 'Nhi khoa', color: '#f472b6', bg: 'rgba(244,114,182,0.16)', border: 'rgba(244,114,182,0.38)', bar: 'linear-gradient(90deg,#f472b6,#fb7185)' };
+  }
+  if (['mmrc', 'borg'].includes(testId)) {
+    return { domain: 'cardio', label: 'Tim phổi', color: '#fbbf24', bg: 'rgba(245,158,11,0.16)', border: 'rgba(251,191,36,0.38)', bar: 'linear-gradient(90deg,#fbbf24,#f97316)' };
+  }
+  return { domain: 'msk', label: 'Cơ xương khớp', color: '#34d399', bg: 'rgba(16,185,129,0.15)', border: 'rgba(45,212,191,0.36)', bar: 'linear-gradient(90deg,#10b981,#38bdf8)' };
+}
+function getStageAccent(idx) {
+  const palette = [
+    { color: '#5eead4', bg: 'rgba(16,185,129,0.16)', border: 'rgba(45,212,191,0.45)' },
+    { color: '#38bdf8', bg: 'rgba(56,189,248,0.16)', border: 'rgba(56,189,248,0.45)' },
+    { color: '#c084fc', bg: 'rgba(168,85,247,0.16)', border: 'rgba(168,85,247,0.45)' },
+    { color: '#fbbf24', bg: 'rgba(245,158,11,0.16)', border: 'rgba(251,191,36,0.45)' },
+  ];
+  return palette[idx % palette.length];
+}
+function getPatient7DayStrip(pid) {
+  const today = todayStr();
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = shiftDateStr(today, -i);
+    const l = getPatientDayLog(pid, d);
+    days.push({ date: d, status: !l ? 'none' : (l.status === 'rest' ? 'rest' : 'done'), isToday: i === 0 });
+  }
+  let streak = 0;
+  for (let i = 0; i < 30; i++) {
+    const d = shiftDateStr(today, -i);
+    const l = getPatientDayLog(pid, d);
+    if (l && l.status !== 'rest') streak++;
+    else if (i === 0) continue;
+    else break;
+  }
+  return { days, streak, weekDone: days.filter(x => x.status === 'done').length };
+}
+function render7DayMiniStrip(pid) {
+  const { days, streak, weekDone } = getPatient7DayStrip(pid);
+  if (!weekDone && !days.some(d => d.status !== 'none')) return '';
+  return `<div class="flex items-center gap-2 pt-0.5">
+    <div class="flex items-center gap-1" title="7 ngày gần nhất">
+      ${days.map(d => {
+        const bg = d.status === 'done' ? '#34d399' : d.status === 'rest' ? '#fbbf24' : 'rgba(148,163,184,0.22)';
+        const glow = d.status === 'done' ? '0 0 7px rgba(52,211,153,0.65)' : 'none';
+        return `<span class="rounded-full" style="width:${d.isToday?'9px':'7px'};height:${d.isToday?'9px':'7px'};background:${bg};box-shadow:${glow};${d.isToday?'outline:1.5px solid rgba(255,255,255,0.45);outline-offset:1px;':''}"></span>`;
+      }).join('')}
+    </div>
+    <span class="mono text-[10px] font-bold" style="color:#93a7c4">${weekDone}/7n</span>
+    ${streak >= 2 ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:rgba(249,115,22,0.18);color:#fdba74;border:1px solid rgba(251,146,60,0.42)">🔥 ${streak} ngày liên tiếp</span>` : ''}
+  </div>`;
+}
+function getWeeklyActivityBars() {
+  const today = todayStr();
+  const activePts = state.patients.filter(p => getEffectiveStatus(p) !== 'discharged');
+  const bars = [];
+  let maxVal = 1;
+  for (let i = 6; i >= 0; i--) {
+    const d = shiftDateStr(today, -i);
+    const [y, m, day] = d.split('-').map(Number);
+    const wd = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][new Date(y, m - 1, day).getDay()];
+    const cnt = activePts.reduce((acc, p) => {
+      const l = getPatientDayLog(p.id, d);
+      return acc + (l && l.status !== 'rest' ? 1 : 0);
+    }, 0);
+    if (cnt > maxVal) maxVal = cnt;
+    bars.push({ date: d, label: wd, count: cnt, isToday: i === 0 });
+  }
+  return { bars, maxVal, totalWeek: bars.reduce((a, b) => a + b.count, 0) };
+}
+function getViGreeting() {
+  const h = new Date().getHours();
+  if (h < 12) return 'Chào buổi sáng';
+  if (h < 18) return 'Chào buổi chiều';
+  return 'Chào buổi tối';
+}
+
 function renderTestCard(t) {
-  return `<button onclick="go('test','${t.id}')" class="phcn-card p-4 text-left flex flex-col justify-between gap-3 w-full hover:border-[var(--g-border-strong)] transition group">
-    <div class="flex items-center justify-between gap-2">
-      <span class="mono text-xs font-extrabold px-2.5 py-1 rounded-lg" style="background:var(--g-soft);color:var(--g-primary)">${esc(t.abbr)}</span>
-      <span class="inline-flex items-center gap-0.5 text-xs font-bold" style="color:var(--g-primary)">Chấm ${ICONS.chevronRight}</span>
+  const th = getTestCategoryTheme(t.id);
+  return `<button onclick="go('test','${t.id}')" class="phcn-card phcn-card-lift relative overflow-hidden p-4 text-left flex flex-col justify-between gap-3 w-full group">
+    <span class="absolute top-0 left-0 right-0 h-[3px]" style="background:${th.bar}"></span>
+    <div class="flex items-center justify-between gap-2 pt-0.5">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="mono text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0" style="background:${th.bg};color:${th.color};border:1px solid ${th.border}">${esc(t.abbr)}</span>
+        <span class="text-[10px] font-bold truncate" style="color:var(--g-muted)">${esc(th.label)}</span>
+      </div>
+      <span class="inline-flex items-center gap-0.5 text-xs font-bold shrink-0" style="color:${th.color}">Chấm ${ICONS.chevronRight}</span>
     </div>
     <div>
-      <div class="font-bold text-sm leading-snug" style="color:var(--g-text)">${esc(t.nameVi)}</div>
+      <div class="font-bold text-sm leading-snug text-white">${esc(t.nameVi)}</div>
       <div class="text-xs mt-0.5 line-clamp-1" style="color:var(--g-muted)">${esc(t.nameEn)}</div>
     </div>
   </button>`;
@@ -2524,8 +2692,9 @@ function render() {
     const active = b.dataset.nav === page
       || (b.dataset.nav === 'catalog' && page === 'test')
       || (b.dataset.nav === 'patients' && page === 'conditions');
-    b.style.background = active ? 'var(--g-primary)' : 'transparent';
-    b.style.color = active ? '#ffffff' : 'var(--g-text-2)';
+    b.style.background = active ? 'linear-gradient(135deg,#10b981 0%,#06b6d4 100%)' : 'transparent';
+    b.style.color = active ? '#021c1a' : 'var(--g-text-2)';
+    b.style.boxShadow = active ? '0 4px 16px rgba(16,185,129,0.34)' : 'none';
   });
   document.querySelectorAll('.bnav-tab').forEach(b => {
     const active = b.dataset.nav === page
@@ -2547,13 +2716,13 @@ function render() {
   }
 
   const v = document.getElementById('view');
-  if (page === 'home') v.innerHTML = viewHome();
-  else if (page === 'patients') v.innerHTML = viewPatients();
-  else if (page === 'daily') v.innerHTML = viewDaily();
-  else if (page === 'conditions') v.innerHTML = viewConditions();
-  else if (page === 'catalog') v.innerHTML = viewCatalog();
-  else if (page === 'test') v.innerHTML = viewTest();
-  else if (page === 'compare') v.innerHTML = viewCompare();
+  if (page === 'home') v.innerHTML = `<div class="view-anim">${viewHome()}</div>`;
+  else if (page === 'patients') v.innerHTML = `<div class="view-anim">${viewPatients()}</div>`;
+  else if (page === 'daily') v.innerHTML = `<div class="view-anim">${viewDaily()}</div>`;
+  else if (page === 'conditions') v.innerHTML = `<div class="view-anim">${viewConditions()}</div>`;
+  else if (page === 'catalog') v.innerHTML = `<div class="view-anim">${viewCatalog()}</div>`;
+  else if (page === 'test') v.innerHTML = `<div class="view-anim">${viewTest()}</div>`;
+  else if (page === 'compare') v.innerHTML = `<div class="view-anim">${viewCompare()}</div>`;
 }
 
 function renderHomeSearchResults() {
@@ -2660,6 +2829,7 @@ function startQuickTestForPatient(pid, cid, tid) {
 function renderHomePatientCard(p, mode) {
   const eff = getEffectiveStatus(p);
   const cond = getCondition(p.conditionId);
+  const sp = getSpecialtyTheme(cond.id);
   const tests = cond.testIds.map(getTest).filter(Boolean);
   const logCnt = (state.dailyLogs?.[p.id] || []).length;
   const todayLog = getPatientDayLog(p.id, todayStr());
@@ -2667,28 +2837,31 @@ function renderHomePatientCard(p, mode) {
   const firstTest = tests[0];
   const expanded = homeExpandedPtId === p.id;
   const avStyle = eff === 'due'
-    ? 'color:#fbbf24;border-color:rgba(251,191,36,0.75);box-shadow:0 0 14px rgba(245,158,11,0.28)'
+    ? 'color:#fbbf24;border-color:rgba(251,191,36,0.82);box-shadow:0 0 18px rgba(245,158,11,0.34)'
     : eff === 'discharged'
       ? 'color:#94a3b8;border-color:rgba(148,163,184,0.4);box-shadow:none'
-      : '';
+      : `color:${sp.color};border-color:${sp.ring};box-shadow:0 0 18px ${sp.glow}`;
   const metaParts = [
     p.conditionText || cond.short,
     p.department ? `Khoa ${p.department}` : '',
-    todayLog ? (todayLog.status === 'rest' ? 'Nghỉ hôm nay' : 'Đã tập') : (p.assignedTherapist || ''),
+    todayLog ? (todayLog.status === 'rest' ? 'Nghỉ hôm nay' : '✓ Đã tập hôm nay') : (p.assignedTherapist || ''),
     p.retestDate && eff !== 'discharged' ? `Hẹn ${p.retestDate.slice(5).split('-').reverse().join('/')}${dLeft !== null && dLeft <= 0 ? ' · Đến hạn' : ''}` : '',
   ].filter(Boolean);
+  const stripHtml = eff !== 'discharged' ? render7DayMiniStrip(p.id) : '';
 
-  return `<div class="phcn-card p-3.5 space-y-2.5 transition" style="border-color:${eff==='due'?'rgba(251,191,36,0.42)':expanded?'rgba(45,212,191,0.5)':'var(--g-border)'}">
+  return `<div class="phcn-card phcn-card-lift p-3.5 space-y-2.5 transition" style="border-color:${eff==='due'?'rgba(251,191,36,0.48)':expanded?sp.ring:'var(--g-border)'}">
     <div class="flex items-center justify-between gap-2.5">
       <button type="button" onclick="homeExpandedPtId = homeExpandedPtId==='${p.id}' ? '' : '${p.id}'; render();" class="flex items-center gap-3 min-w-0 flex-1 text-left">
         <div class="pt-avatar shrink-0" style="${avStyle}">${esc(ptInitials(p.name))}</div>
         <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-1.5 min-w-0">
+          <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
             <span class="font-extrabold text-sm sm:text-[15px] truncate text-white">${esc(p.name)}</span>
             ${p.age ? `<span class="text-xs font-medium shrink-0" style="color:var(--g-muted)">${p.age}t</span>` : ''}
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0" style="background:${sp.bg};color:${sp.color}">${esc(sp.label)}</span>
             ${eff === 'due' ? `<span class="w-2 h-2 rounded-full shrink-0" style="background:#fbbf24;box-shadow:0 0 8px #fbbf24"></span>` : ''}
           </div>
           <div class="text-xs truncate mt-0.5" style="color:var(--g-muted)">${esc(metaParts.join(' · '))}</div>
+          ${stripHtml}
         </div>
       </button>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -2726,73 +2899,148 @@ function viewHome() {
   const activePts = state.patients.filter(p => getEffectiveStatus(p) !== 'discharged');
   const todayDone = activePts.filter(p => { const l = getPatientDayLog(p.id, today); return l && l.status !== 'rest'; }).length;
   const pct = activePts.length ? Math.round((todayDone / activePts.length) * 100) : 0;
-  const ringR = 46;
-  const ringC = 2 * Math.PI * ringR;
-  const ringOffset = ringC * (1 - pct / 100);
+  const onTrackPct = activePts.length ? Math.round(((activePts.length - due.length) / activePts.length) * 100) : 100;
+  const outerR = 52;
+  const outerC = 2 * Math.PI * outerR;
+  const outerOffset = outerC * (1 - pct / 100);
+  const innerR = 39;
+  const innerC = 2 * Math.PI * innerR;
+  const innerOffset = innerC * (1 - onTrackPct / 100);
+  const weekly = getWeeklyActivityBars();
+  const ktvLabel = (dailyActiveTherapist || evaluator || '').trim();
   const feedList = homeStatusPanel
     ? state.patients.filter(p => getEffectiveStatus(p) === homeStatusPanel)
     : [...due, ...activePts.filter(p => getEffectiveStatus(p) !== 'due')];
   const shownFeed = homeShowAllDue ? feedList : feedList.slice(0, 6);
 
   return `<div class="space-y-4">
-    <section class="bio-hero p-5 sm:p-6">
+    <section class="bio-hero p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider" style="color:#5eead4">
+            <span class="live-dot"></span>
+            <span>${esc(fmtViDate(today))}</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">
+            ${esc(getViGreeting())}${ktvLabel ? `, <span style="color:#5eead4">${esc(ktvLabel)}</span>` : ' — Khoa PHCN'}
+          </h1>
+        </div>
+        <button type="button" onclick="openNewPatientForm()" class="h-10 px-4 rounded-full phcn-btn-primary text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0">
+          ${ICONS.userPlus}<span>+ Thêm BN</span>
+        </button>
+      </div>
+
       <div class="grid grid-cols-12 gap-4 items-center">
-        <div class="col-span-7 flex flex-col items-center text-center space-y-2.5">
-          <div class="relative w-[116px] h-[116px] flex items-center justify-center">
-            <svg viewBox="0 0 116 116" class="w-full h-full -rotate-90">
+        <div class="col-span-6 sm:col-span-5 flex flex-col items-center text-center space-y-2">
+          <div class="bio-rings-wrap relative w-[132px] h-[132px] flex items-center justify-center">
+            <svg viewBox="0 0 132 132" class="w-full h-full -rotate-90">
               <defs>
                 <linearGradient id="bioRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#10b981"/>
+                  <stop offset="55%" stop-color="#06b6d4"/>
                   <stop offset="100%" stop-color="#38bdf8"/>
                 </linearGradient>
+                <linearGradient id="bioInnerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a855f7"/>
+                  <stop offset="100%" stop-color="#f472b6"/>
+                </linearGradient>
                 <filter id="bioGlow" x="-25%" y="-25%" width="150%" height="150%">
-                  <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                  <feGaussianBlur stdDeviation="3.2" result="blur"/>
                   <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
                 </filter>
               </defs>
-              <circle cx="58" cy="58" r="${ringR}" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="9"/>
-              <circle cx="58" cy="58" r="${ringR}" fill="none" stroke="url(#bioRingGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${ringC.toFixed(1)}" stroke-dashoffset="${ringOffset.toFixed(1)}" filter="url(#bioGlow)"/>
+              <circle cx="66" cy="66" r="${outerR}" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="10"/>
+              <circle cx="66" cy="66" r="${outerR}" fill="none" stroke="url(#bioRingGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${outerC.toFixed(1)}" stroke-dashoffset="${outerOffset.toFixed(1)}" filter="url(#bioGlow)"/>
+              <circle cx="66" cy="66" r="${innerR}" fill="none" stroke="rgba(168,85,247,0.18)" stroke-width="7"/>
+              <circle cx="66" cy="66" r="${innerR}" fill="none" stroke="url(#bioInnerGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${innerC.toFixed(1)}" stroke-dashoffset="${innerOffset.toFixed(1)}" filter="url(#bioGlow)"/>
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center">
               <span class="mono text-2xl sm:text-3xl font-extrabold text-white leading-none">${pct}%</span>
+              <span class="text-[10px] font-bold mt-1" style="color:#5eead4">Hôm nay</span>
             </div>
           </div>
-          <div class="text-xs font-medium" style="color:var(--g-text-2)">
-            <span class="mono font-extrabold" style="color:#38bdf8">${todayDone}/${activePts.length}</span> đã tập hôm nay
+          <div class="flex items-center justify-center gap-3 text-[11px] font-semibold">
+            <span class="inline-flex items-center gap-1" style="color:#5eead4"><span class="w-2 h-2 rounded-full" style="background:#10b981;box-shadow:0 0 6px #10b981"></span>Tập ${todayDone}/${activePts.length}</span>
+            <span class="inline-flex items-center gap-1" style="color:#e879f9"><span class="w-2 h-2 rounded-full" style="background:#c084fc;box-shadow:0 0 6px #c084fc"></span>Đúng hẹn ${onTrackPct}%</span>
           </div>
-          <button type="button" onclick="dailyDate=todayStr(); go('daily');" class="h-9 px-4 rounded-full phcn-btn-glow-outline text-xs font-bold inline-flex items-center gap-1.5">
-            <span>Lịch tập</span><span>→</span>
-          </button>
         </div>
 
-        <div class="col-span-5 pl-4 border-l space-y-3.5" style="border-color:rgba(148,163,184,0.18)">
-          <div>
-            <div class="text-[11px] font-medium" style="color:var(--g-muted)">Đang điều trị</div>
-            <div class="mono text-2xl font-extrabold text-white mt-0.5">${activePts.length}</div>
+        <div class="col-span-6 sm:col-span-7 space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-3 rounded-2xl border" style="background:rgba(15,23,42,0.72);border-color:rgba(56,189,248,0.28)">
+              <div class="text-[10px] font-bold uppercase tracking-wider" style="color:#93a7c4">Đang điều trị</div>
+              <div class="mono text-2xl font-extrabold text-white mt-0.5">${activePts.length}</div>
+            </div>
+            <button type="button" onclick="openDueModal()" class="p-3 rounded-2xl border text-left" style="background:${due.length?'rgba(245,158,11,0.14)':'rgba(16,185,129,0.12)'};border-color:${due.length?'rgba(251,191,36,0.45)':'rgba(45,212,191,0.32)'}">
+              <div class="text-[10px] font-bold uppercase tracking-wider" style="color:${due.length?'#fbbf24':'#5eead4'}">Cần test lại</div>
+              <div class="mono text-2xl font-extrabold mt-0.5" style="color:${due.length?'#fbbf24':'#34d399'}">${String(due.length).padStart(2,'0')}</div>
+            </button>
           </div>
-          <div>
-            <div class="text-[11px] font-medium" style="color:var(--g-muted)">Cần test lại</div>
-            <div class="mono text-2xl font-extrabold mt-0.5" style="color:${due.length?'#fbbf24':'#34d399'}">${String(due.length).padStart(2,'0')}</div>
+
+          <div class="p-3 rounded-2xl border space-y-2" style="background:rgba(11,19,36,0.75);border-color:rgba(148,163,184,0.16)">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold" style="color:#cbd5e1">Nhịp tập 7 ngày qua</span>
+              <span class="mono font-extrabold" style="color:#38bdf8">${weekly.totalWeek} buổi</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 items-end h-11 pt-1">
+              ${weekly.bars.map(b => {
+                const hPct = b.count ? Math.max(24, Math.round((b.count / weekly.maxVal) * 100)) : 12;
+                return `<div class="flex flex-col items-center gap-1 h-full justify-end" title="${esc(b.date)}: ${b.count} buổi">
+                  <div class="w-full max-w-[14px] h-8 rounded-full flex items-end overflow-hidden" style="background:rgba(148,163,184,0.12)">
+                    <div class="spark-bar ${b.isToday?'is-today':''}" style="height:${hPct}%;opacity:${b.count?1:0.25}"></div>
+                  </div>
+                  <span class="text-[9px] font-bold" style="color:${b.isToday?'#5eead4':'#64748b'}">${b.label}</span>
+                </div>`;
+              }).join('')}
+            </div>
           </div>
-          <button type="button" onclick="openNewPatientForm()" class="w-full h-9 px-3 rounded-full phcn-btn-primary text-xs font-extrabold inline-flex items-center justify-center gap-1">
-            <span>+ Thêm BN</span>
-          </button>
         </div>
       </div>
     </section>
 
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <button type="button" onclick="dailyViewMode='by_patient'; go('daily');" class="bento-tile p-3.5 text-left flex items-center gap-3">
+        <span class="icon-badge" style="background:linear-gradient(135deg,rgba(16,185,129,0.28),rgba(6,182,212,0.22));border:1px solid rgba(52,211,153,0.45);color:#5eead4;box-shadow:0 0 16px rgba(16,185,129,0.25)">${ICONS.calendar}</span>
+        <span class="min-w-0">
+          <span class="block font-extrabold text-xs sm:text-sm text-white truncate">Bảng lịch tập</span>
+          <span class="block text-[10px] truncate" style="color:var(--g-muted)">Theo BN &amp; KTV</span>
+        </span>
+      </button>
+      <button type="button" onclick="go('catalog')" class="bento-tile p-3.5 text-left flex items-center gap-3">
+        <span class="icon-badge" style="background:linear-gradient(135deg,rgba(168,85,247,0.28),rgba(99,102,241,0.22));border:1px solid rgba(192,132,252,0.45);color:#d8b4fe;box-shadow:0 0 16px rgba(168,85,247,0.24)">${ICONS.clipboard}</span>
+        <span class="min-w-0">
+          <span class="block font-extrabold text-xs sm:text-sm text-white truncate">Kho ${TESTS.length} Test</span>
+          <span class="block text-[10px] truncate" style="color:var(--g-muted)">Chấm tự động</span>
+        </span>
+      </button>
+      <button type="button" onclick="go('compare')" class="bento-tile p-3.5 text-left flex items-center gap-3">
+        <span class="icon-badge" style="background:linear-gradient(135deg,rgba(56,189,248,0.28),rgba(59,130,246,0.22));border:1px solid rgba(56,189,248,0.45);color:#7dd3fc;box-shadow:0 0 16px rgba(56,189,248,0.24)">${ICONS.trend}</span>
+        <span class="min-w-0">
+          <span class="block font-extrabold text-xs sm:text-sm text-white truncate">So sánh</span>
+          <span class="block text-[10px] truncate" style="color:var(--g-muted)">Biểu đồ tiến triển</span>
+        </span>
+      </button>
+      <button type="button" onclick="openSyncModal()" class="bento-tile p-3.5 text-left flex items-center gap-3">
+        <span class="icon-badge" style="background:linear-gradient(135deg,rgba(245,158,11,0.26),rgba(249,115,22,0.22));border:1px solid rgba(251,191,36,0.45);color:#fcd34d;box-shadow:0 0 16px rgba(245,158,11,0.22)">${ICONS.cloud}</span>
+        <span class="min-w-0">
+          <span class="block font-extrabold text-xs sm:text-sm text-white truncate">${syncCfg.enabled ? 'Đã đồng bộ' : 'Đồng bộ'}</span>
+          <span class="block text-[10px] truncate" style="color:var(--g-muted)">Zalo / Cloud khoa</span>
+        </span>
+      </button>
+    </div>
+
     <div class="grid grid-cols-3 gap-2">
       ${[
-        ['new', 'Mới vào', counts.new, '#10b981', 'rgba(16,185,129,0.14)', 'rgba(16,185,129,0.38)'],
-        ['due', 'Cần test', counts.due, '#fbbf24', 'rgba(245,158,11,0.15)', 'rgba(251,191,36,0.52)'],
-        ['discharged', 'Ra viện', counts.discharged, '#94a3b8', 'rgba(148,163,184,0.12)', 'rgba(148,163,184,0.3)'],
+        ['new', 'Mới vào', counts.new, '#10b981', 'rgba(16,185,129,0.16)', 'rgba(16,185,129,0.44)'],
+        ['due', 'Cần test', counts.due, '#fbbf24', 'rgba(245,158,11,0.18)', 'rgba(251,191,36,0.58)'],
+        ['discharged', 'Ra viện', counts.discharged, '#94a3b8', 'rgba(148,163,184,0.12)', 'rgba(148,163,184,0.32)'],
       ].map(([st, lbl, cnt, dotCol, bgTint, bdCol]) => {
         const active = homeStatusPanel === st;
         const glowDue = st === 'due' && cnt > 0;
-        return `<button type="button" onclick="homeStatusPanel = homeStatusPanel==='${st}' ? '' : '${st}'; render();" class="h-11 px-2.5 rounded-full border flex items-center justify-center gap-1.5 text-xs font-bold transition" style="background:${active || glowDue ? bgTint : 'rgba(17,27,46,0.82)'};border-color:${active || glowDue ? bdCol : 'var(--g-border)'};${active?'box-shadow:0 0 18px rgba(45,212,191,0.24);':glowDue?'box-shadow:0 0 18px rgba(245,158,11,0.2);':''}">
+        return `<button type="button" onclick="homeStatusPanel = homeStatusPanel==='${st}' ? '' : '${st}'; render();" class="h-11 px-2.5 rounded-full border flex items-center justify-center gap-1.5 text-xs font-bold transition" style="background:${active || glowDue ? bgTint : 'rgba(17,27,46,0.84)'};border-color:${active || glowDue ? bdCol : 'var(--g-border)'};${active?'box-shadow:0 0 20px rgba(45,212,191,0.28);':glowDue?'box-shadow:0 0 20px rgba(245,158,11,0.24);':''}">
           <span class="w-2 h-2 rounded-full shrink-0" style="background:${dotCol};box-shadow:0 0 8px ${dotCol}"></span>
           <span class="truncate text-white">${lbl}</span>
-          <span class="mono text-[11px] font-extrabold px-1.5 py-0.5 rounded-full" style="background:rgba(255,255,255,0.08);color:${dotCol}">${String(cnt).padStart(2,'0')}</span>
+          <span class="mono text-[11px] font-extrabold px-1.5 py-0.5 rounded-full" style="background:rgba(255,255,255,0.09);color:${dotCol}">${String(cnt).padStart(2,'0')}</span>
         </button>`;
       }).join('')}
     </div>
@@ -3547,10 +3795,15 @@ function renderPatientStageTable(pt, stages, therapists) {
             const span = logs.length + 1;
             const sepCls = sIdx > 0 ? 'stage-sep' : '';
             const safeSid = esc(st.id);
+            const acc = getStageAccent(sIdx);
+            const doneInStage = logs.filter(l => l.status !== 'rest').length;
             const metaCells = `
-              <td rowspan="${span}" class="stage-meta-cell">
+              <td rowspan="${span}" class="stage-meta-cell" style="border-left:3px solid ${acc.color}">
                 <div class="flex items-start justify-between gap-1.5 mb-1.5">
-                  <span class="font-extrabold text-xs" style="color:#5eead4">${esc(st.name)}</span>
+                  <div class="space-y-1">
+                    <span class="inline-block font-extrabold text-[11px] px-2 py-0.5 rounded-full" style="background:${acc.bg};color:${acc.color};border:1px solid ${acc.border}">${esc(st.name)}</span>
+                    <div class="mono text-[10px] font-bold" style="color:var(--g-muted)">${doneInStage} buổi đã tập</div>
+                  </div>
                   <button type="button" onclick="dailyEditingStageId = dailyEditingStageId==='${safeSid}' ? '' : '${safeSid}'; render();" class="px-2 py-0.5 rounded-lg phcn-btn-soft text-[10px] font-bold shrink-0">Sửa</button>
                 </div>
                 <div class="leading-relaxed text-[12px]" style="color:var(--g-text)">${fmtMultilineHtml(st.goal, 'Chưa ghi mục tiêu')}</div>
@@ -3612,12 +3865,17 @@ function renderPatientStageTable(pt, stages, therapists) {
   </div>`;
 
   const mobileStack = `<div class="${dailyPtTableWide ? 'hidden' : 'md:hidden'} space-y-3">
-    ${stageRows.map(({ st, logs }) => {
+    ${stageRows.map(({ st, sIdx, logs }) => {
       const safeSid = esc(st.id);
-      return `<div class="phcn-card overflow-hidden">
-        <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b border-[var(--g-border)]" style="background:rgba(16,185,129,0.12)">
-          <span class="font-extrabold text-xs" style="color:#5eead4">${esc(st.name)}</span>
-          <button type="button" onclick="dailyEditingStageId = dailyEditingStageId==='${safeSid}' ? '' : '${safeSid}'; render();" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">Sửa giai đoạn</button>
+      const acc = getStageAccent(sIdx);
+      const doneInStage = logs.filter(l => l.status !== 'rest').length;
+      return `<div class="phcn-card overflow-hidden" style="border-color:${acc.border}">
+        <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b border-[var(--g-border)]" style="background:${acc.bg}">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-extrabold text-xs truncate" style="color:${acc.color}">${esc(st.name)}</span>
+            <span class="mono text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0" style="background:rgba(15,23,42,0.7);color:${acc.color}">${doneInStage} buổi</span>
+          </div>
+          <button type="button" onclick="dailyEditingStageId = dailyEditingStageId==='${safeSid}' ? '' : '${safeSid}'; render();" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold shrink-0">Sửa giai đoạn</button>
         </div>
         <div class="p-3.5 space-y-2.5 text-xs">
           <div class="p-2.5 rounded-xl border" style="background:var(--g-bg);border-color:var(--g-border)">
@@ -4393,29 +4651,33 @@ function viewPatients() {
         ].filter(Boolean) : [];
         const dLeft = eff !== 'discharged' ? daysUntilStr(p.retestDate) : null;
         const expanded = ptExpandedId === p.id;
+        const sp = getSpecialtyTheme(cond.id);
         const avStyle = eff === 'due'
-          ? 'color:#fbbf24;border-color:rgba(251,191,36,0.75);box-shadow:0 0 14px rgba(245,158,11,0.28)'
+          ? 'color:#fbbf24;border-color:rgba(251,191,36,0.82);box-shadow:0 0 18px rgba(245,158,11,0.34)'
           : eff === 'discharged'
             ? 'color:#94a3b8;border-color:rgba(148,163,184,0.4);box-shadow:none'
-            : '';
+            : `color:${sp.color};border-color:${sp.ring};box-shadow:0 0 18px ${sp.glow}`;
         const metaParts = [
           p.conditionText || cond.short,
           p.department ? `Khoa ${p.department}` : '',
-          todayLog ? (todayLog.status === 'rest' ? 'Nghỉ hôm nay' : 'Tập hôm nay') : (p.assignedTherapist || ''),
+          todayLog ? (todayLog.status === 'rest' ? 'Nghỉ hôm nay' : '✓ Tập hôm nay') : (p.assignedTherapist || ''),
           p.retestDate && eff !== 'discharged' ? `Hẹn ${p.retestDate.slice(5).split('-').reverse().join('/')}` : '',
         ].filter(Boolean);
+        const stripHtml = eff !== 'discharged' ? render7DayMiniStrip(p.id) : '';
 
-        return `<div class="phcn-card p-3.5 sm:p-4 space-y-2.5" style="${expanded?'border-color:var(--g-border-strong);':''}">
+        return `<div class="phcn-card phcn-card-lift p-3.5 sm:p-4 space-y-2.5" style="${expanded?`border-color:${sp.ring};`:''}">
           <div class="flex items-center justify-between gap-2.5">
             <button type="button" onclick="ptExpandedId = ptExpandedId==='${p.id}' ? '' : '${p.id}'; render();" class="flex items-center gap-3 min-w-0 flex-1 text-left">
               <div class="pt-avatar shrink-0" style="${avStyle}">${esc(ptInitials(p.name))}</div>
               <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 min-w-0">
+                <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
                   <span class="font-extrabold text-sm sm:text-[15px] truncate text-white">${esc(p.name)}</span>
                   ${p.age ? `<span class="text-xs font-medium shrink-0" style="color:var(--g-muted)">${p.age}t</span>` : ''}
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0" style="background:${sp.bg};color:${sp.color}">${esc(sp.label)}</span>
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${STATUS_META[eff].cls}">${STATUS_META[eff].label}</span>
                 </div>
                 <div class="text-xs truncate mt-0.5" style="color:var(--g-muted)">${esc(metaParts.join(' · '))}</div>
+                ${stripHtml}
               </div>
             </button>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -4674,11 +4936,32 @@ function viewConditions() {
 
 function viewCatalog() {
   const q = norm(query);
-  const list = TESTS.filter(t => !q || norm(t.abbr+' '+t.nameVi+' '+t.nameEn).includes(q));
+  const domains = [
+    ['all', 'Tất cả', '#5eead4', 'rgba(16,185,129,0.18)', 'rgba(45,212,191,0.45)'],
+    ['msk', 'Cơ xương khớp', '#34d399', 'rgba(16,185,129,0.16)', 'rgba(52,211,153,0.45)'],
+    ['neuro', 'Thần kinh', '#c084fc', 'rgba(168,85,247,0.18)', 'rgba(192,132,252,0.48)'],
+    ['cardio', 'Tim phổi', '#fbbf24', 'rgba(245,158,11,0.18)', 'rgba(251,191,36,0.48)'],
+    ['peds', 'Nhi khoa', '#f472b6', 'rgba(244,114,182,0.18)', 'rgba(244,114,182,0.48)'],
+  ];
+  const list = TESTS.filter(t => {
+    if (catDomainFilter !== 'all' && getTestCategoryTheme(t.id).domain !== catDomainFilter) return false;
+    return !q || norm(t.abbr+' '+t.nameVi+' '+t.nameEn).includes(q);
+  });
   return `<div class="space-y-4">
     <div>
-      <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-primary)">Thư viện lượng giá</div>
-      <h1 class="text-xl font-extrabold tracking-tight" style="color:var(--g-text)">Kho Test PHCN <span class="mono font-bold text-base" style="color:var(--g-muted)">(${list.length})</span></h1>
+      <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-primary)">Thư viện lượng giá chuẩn</div>
+      <h1 class="text-xl font-extrabold tracking-tight" style="color:var(--g-text)">Kho Test PHCN <span class="mono font-bold text-base" style="color:var(--g-muted)">(${list.length}/${TESTS.length})</span></h1>
+    </div>
+    <div class="flex gap-1.5 overflow-x-auto pb-1 tab-strip">
+      ${domains.map(([k, lbl, col, bg, bd]) => {
+        const active = catDomainFilter === k;
+        const cnt = k === 'all' ? TESTS.length : TESTS.filter(t => getTestCategoryTheme(t.id).domain === k).length;
+        return `<button type="button" onclick="catDomainFilter='${k}'; render();" class="px-3.5 h-9 rounded-full text-xs font-bold shrink-0 inline-flex items-center gap-1.5 border" style="background:${active?bg:'rgba(15,23,42,0.78)'};border-color:${active?bd:'var(--g-border)'};color:${active?col:'#cbd5e1'};${active?`box-shadow:0 0 16px ${bg};`:''}">
+          <span class="w-2 h-2 rounded-full" style="background:${col}"></span>
+          <span>${lbl}</span>
+          <span class="mono text-[10px] opacity-80">${cnt}</span>
+        </button>`;
+      }).join('')}
     </div>
     <div class="relative">
       <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color:var(--g-muted)">${ICONS.search}</span>

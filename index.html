@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TEST PHCN – Lượng giá, Nghiệm pháp &amp; Bài tập</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M10 34h12l6-14 8 24 6-10h12' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1324'/%3E%3Cpath d='M10 34h12l6-14 8 24 6-10h12' fill='none' stroke='%232dd4bf' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#070d19" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TEST PHCN" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,28 +15,33 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --g-bg: #f4f6fb;
-      --g-card: #ffffff;
-      --g-soft: #eef2ff;
-      --g-soft-2: #e0e7ff;
-      --g-border: #e5e9f2;
-      --g-border-strong: #c7d2fe;
-      --g-primary: #4f46e5;
-      --g-primary-hover: #4338ca;
+      --g-bg: #070d19;
+      --g-card: rgba(17, 27, 46, 0.88);
+      --g-surface: #0d1628;
+      --g-soft: rgba(16, 185, 129, 0.13);
+      --g-soft-2: rgba(16, 185, 129, 0.22);
+      --g-border: rgba(148, 163, 184, 0.16);
+      --g-border-strong: rgba(45, 212, 191, 0.42);
+      --g-primary: #2dd4bf;
+      --g-primary-hover: #14b8a6;
       --g-emerald: #10b981;
-      --g-text: #0f172a;
-      --g-text-2: #475569;
-      --g-muted: #64748b;
-      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.045);
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-float: 0 14px 36px rgba(49, 46, 129, 0.16);
+      --g-cyan: #38bdf8;
+      --g-text: #f8fafc;
+      --g-text-2: #cbd5e1;
+      --g-muted: #8ea3bf;
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.36);
+      --shadow-glow: 0 0 22px rgba(16, 185, 129, 0.28);
+      color-scheme: dark;
     }
     * { box-sizing: border-box; }
     html, body {
       font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       margin: 0;
       padding: 0;
-      background: var(--g-bg) !important;
+      background:
+        radial-gradient(circle at 50% -8%, rgba(16, 185, 129, 0.15) 0%, rgba(56, 189, 248, 0.06) 36%, transparent 65%),
+        #070d19 !important;
+      background-attachment: fixed;
       color: var(--g-text) !important;
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
@@ -48,105 +53,125 @@
     .tap { min-height: 44px; }
     .tab-strip { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .tab-strip::-webkit-scrollbar { display: none; }
+    /* Dark safety override for utility bg-white outside printable report sheet */
+    .dark-app .bg-white { background-color: #111b2e !important; color: var(--g-text); }
+    .dark-app .bg-slate-50\/70 { background-color: #0d1628 !important; }
     .glass-bar {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 13, 25, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
-    .hero-indigo {
-      background: radial-gradient(circle at 90% 10%, rgba(129, 140, 248, 0.42) 0%, transparent 50%),
-                  linear-gradient(135deg, #312e81 0%, #4338ca 48%, #6366f1 100%);
-      color: #ffffff;
-      border-radius: 24px;
-      box-shadow: 0 14px 34px rgba(79, 70, 229, 0.24);
+    .bio-hero {
+      background:
+        radial-gradient(circle at 28% 35%, rgba(16, 185, 129, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+        linear-gradient(155deg, rgba(19, 31, 52, 0.94) 0%, rgba(11, 19, 36, 0.96) 100%);
+      border: 1px solid rgba(45, 212, 191, 0.36);
+      border-radius: 26px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
     .phcn-card {
       background: var(--g-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--g-border);
       border-radius: 20px;
       box-shadow: var(--shadow-card);
     }
     .phcn-btn-primary {
-      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-      color: #ffffff;
-      border: 1px solid #4f46e5;
-      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.24);
+      background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      color: #03201e;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.32);
       transition: filter 140ms ease, opacity 140ms ease, box-shadow 140ms ease;
     }
-    .phcn-btn-primary:hover { filter: brightness(0.95); }
+    .phcn-btn-primary:hover { filter: brightness(1.07); box-shadow: 0 0 24px rgba(56, 189, 248, 0.42); }
     .phcn-btn-primary:active { opacity: 0.9; }
     .phcn-btn-done {
       background: linear-gradient(135deg, #059669 0%, #10b981 100%);
       color: #ffffff;
-      border: 1px solid #059669;
-      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.65);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.36);
       transition: filter 140ms ease, opacity 140ms ease;
     }
-    .phcn-btn-done:hover { filter: brightness(0.95); }
     .phcn-btn-soft {
-      background: var(--g-soft);
-      color: var(--g-primary);
-      border: 1px solid #e0e7ff;
+      background: rgba(16, 185, 129, 0.13);
+      color: #5eead4;
+      border: 1px solid rgba(45, 212, 191, 0.28);
       transition: background-color 140ms ease, border-color 140ms ease;
     }
-    .phcn-btn-soft:hover { background: var(--g-soft-2); }
+    .phcn-btn-soft:hover { background: rgba(16, 185, 129, 0.22); border-color: rgba(45, 212, 191, 0.48); }
     .phcn-btn-outline {
-      background: #ffffff;
-      color: var(--g-text);
-      border: 1px solid var(--g-border);
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.22);
       transition: background-color 140ms ease, border-color 140ms ease;
     }
-    .phcn-btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .phcn-btn-outline:hover { background: rgba(30, 41, 59, 0.85); border-color: rgba(148, 163, 184, 0.38); }
+    .phcn-btn-glow-outline {
+      background: rgba(16, 185, 129, 0.1);
+      color: #e2f9f5;
+      border: 1px solid rgba(45, 212, 191, 0.55);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.18);
+      transition: background-color 140ms ease, box-shadow 140ms ease;
+    }
+    .phcn-btn-glow-outline:hover { background: rgba(16, 185, 129, 0.18); box-shadow: 0 0 22px rgba(45, 212, 191, 0.3); }
     .phcn-input {
-      background: #ffffff;
-      color: var(--g-text);
-      border: 1.5px solid #dce2ee;
+      background: #0c1425;
+      color: #f8fafc;
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
       border-radius: 14px;
       outline: none;
       max-width: 100%;
+      color-scheme: dark;
       transition: border-color 140ms ease, box-shadow 140ms ease;
     }
+    .phcn-input::placeholder { color: #64748b; }
+    select.phcn-input option { background: #0f172a; color: #f8fafc; }
     input[type="date"].phcn-input { min-width: 0; width: 100%; -webkit-appearance: none; appearance: none; display: block; }
-    .phcn-input:focus { border-color: var(--g-primary); box-shadow: 0 0 0 3.5px rgba(79, 70, 229, 0.14); }
+    .phcn-input:focus { border-color: #2dd4bf; box-shadow: 0 0 0 3.5px rgba(45, 212, 191, 0.16); }
     .phcn-chip {
-      background: #ffffff;
-      color: var(--g-text-2);
-      border: 1px solid var(--g-border);
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.2);
       transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
-    .phcn-chip:hover { border-color: var(--g-border-strong); color: var(--g-primary); }
+    .phcn-chip:hover { border-color: rgba(45, 212, 191, 0.45); color: #5eead4; }
     .phcn-chip-active {
-      background: var(--g-primary);
-      color: #ffffff;
-      border: 1px solid var(--g-primary);
-      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.22);
+      background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      color: #03201e;
+      border: 1px solid rgba(52, 211, 153, 0.65);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
     }
-    .st-new { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
-    .st-tested { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
-    .st-due { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-    .st-discharged { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .st-new { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .st-tested { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.48); }
+    .st-due { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.48); box-shadow: 0 0 14px rgba(245, 158, 11, 0.14); }
+    .st-discharged { background: rgba(148, 163, 184, 0.14); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.28); }
+    .phcn-warn-box { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(251, 191, 36, 0.34); color: #fcd34d; }
+    .phcn-danger-btn { background: rgba(244, 63, 94, 0.14); color: #fb7185; border: 1px solid rgba(251, 113, 133, 0.35); }
     .opt-card {
-      background: #ffffff;
-      color: var(--g-text);
-      border: 1.5px solid var(--g-border);
+      background: rgba(13, 22, 40, 0.85);
+      color: #e2e8f0;
+      border: 1.5px solid rgba(148, 163, 184, 0.18);
       border-radius: 14px;
       transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
     }
-    .opt-card:hover { border-color: var(--g-border-strong); background: #f8faff; }
+    .opt-card:hover { border-color: rgba(45, 212, 191, 0.45); background: rgba(19, 32, 56, 0.92); }
     .opt-card-sel {
-      background: var(--g-soft);
-      color: var(--g-text);
-      border: 1.5px solid var(--g-primary);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+      background: rgba(16, 185, 129, 0.15);
+      color: #ffffff;
+      border: 1.5px solid #2dd4bf;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14), 0 0 18px rgba(16, 185, 129, 0.16);
     }
     .pt-avatar {
-      width: 40px; height: 40px;
-      border-radius: 14px;
+      width: 42px; height: 42px;
+      border-radius: 9999px;
       display: flex; align-items: center; justify-content: center;
       font-weight: 800; font-size: 14px;
-      background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
-      color: #4338ca;
-      border: 1px solid #c7d2fe;
+      background: radial-gradient(circle at 30% 30%, #1e293b 0%, #0b1324 100%);
+      color: #5eead4;
+      border: 1.5px solid rgba(45, 212, 191, 0.65);
+      box-shadow: 0 0 14px rgba(45, 212, 191, 0.24);
       flex-shrink: 0;
     }
     .icon-badge {
@@ -158,63 +183,89 @@
     .prog-track {
       width: 100%; height: 8px;
       border-radius: 9999px;
-      background: #e2e8f0;
+      background: rgba(148, 163, 184, 0.16);
       overflow: hidden;
     }
     .prog-fill {
       height: 100%;
       border-radius: 9999px;
-      background: linear-gradient(90deg, #4f46e5 0%, #818cf8 100%);
+      background: linear-gradient(90deg, #10b981 0%, #38bdf8 100%);
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.45);
       transition: width 260ms ease;
     }
     html.text-lg-mode { font-size: 18px; }
     .bottom-nav {
       position: fixed;
-      left: 0; right: 0; bottom: 0;
+      left: 14px; right: 14px;
+      bottom: max(12px, env(safe-area-inset-bottom, 0px));
       z-index: 35;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid var(--g-border);
-      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 26px;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.6);
     }
-    .bnav-tab { position: relative; transition: color 140ms ease, background-color 140ms ease; }
-    .bnav-tab.is-active { background: var(--g-soft) !important; color: var(--g-primary) !important; }
+    .bnav-tab { position: relative; color: #8ea3bf; transition: color 140ms ease, background-color 140ms ease; }
+    .bnav-tab.is-active { background: rgba(16, 185, 129, 0.14) !important; color: #2dd4bf !important; }
+    .bnav-tab.is-active::after {
+      content: "";
+      position: absolute;
+      bottom: 4px; left: 50%; transform: translateX(-50%);
+      width: 5px; height: 5px;
+      border-radius: 9999px;
+      background: #2dd4bf;
+      box-shadow: 0 0 8px #2dd4bf;
+    }
+    /* Printable PDF sheet always stays crisp white paper with dark ink */
+    .print-sheet {
+      --g-bg: #f8fafc;
+      --g-card: #ffffff;
+      --g-soft: #ecfdf5;
+      --g-border: #cbd5e1;
+      --g-border-strong: #94a3b8;
+      --g-primary: #0f766e;
+      --g-text: #0f172a;
+      --g-text-2: #334155;
+      --g-muted: #64748b;
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+    .print-sheet * { color-scheme: light; }
     @media print {
       .no-print { display: none !important; }
-      body, .phcn-card { background: #ffffff !important; box-shadow: none !important; }
+      html, body, .phcn-card { background: #ffffff !important; color: #0f172a !important; box-shadow: none !important; }
       .print-sheet { border: none !important; padding: 0 !important; }
     }
   </style>
 </head>
-<body class="antialiased">
-  <div id="app" class="min-h-full max-w-5xl mx-auto px-3.5 sm:px-6 pb-24 sm:pb-16">
-    <header class="no-print glass-bar sticky top-0 z-30 -mx-3.5 sm:-mx-6 px-3.5 sm:px-6 py-2.5 border-b border-[var(--g-border)] flex items-center justify-between gap-2">
+<body class="antialiased dark-app">
+  <div id="app" class="min-h-full max-w-5xl mx-auto px-3.5 sm:px-6 pb-28 sm:pb-16">
+    <header class="no-print glass-bar sticky top-0 z-30 -mx-3.5 sm:-mx-6 px-3.5 sm:px-6 py-3 border-b border-[var(--g-border)] flex items-center justify-between gap-2">
       <button onclick="go('home')" class="flex items-center gap-2.5 text-left min-w-0 group">
-        <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,#4338ca 0%,#6366f1 100%);color:#fff;box-shadow:0 3px 10px rgba(79,70,229,0.28);">
+        <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(17,27,46,0.95);border:1px solid rgba(45,212,191,0.4);color:#2dd4bf;box-shadow:0 0 16px rgba(16,185,129,0.22);">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
         </span>
         <span class="min-w-0 leading-tight">
-          <span class="block font-extrabold text-sm sm:text-base tracking-tight truncate" style="color:var(--g-text)">TEST PHCN</span>
-          <span class="block text-[11px] font-medium truncate" style="color:var(--g-muted)">Đánh giá &amp; Phục hồi chức năng</span>
+          <span class="block font-extrabold text-base tracking-tight truncate text-white">TEST PHCN</span>
+          <span class="block text-[11px] font-medium truncate" style="color:var(--g-muted)">Lượng giá &amp; PHCN</span>
         </span>
       </button>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="font-pill" onclick="toggleLargeText()" title="Bật/tắt chữ lớn dễ đọc" aria-label="Cỡ chữ lớn" class="h-9 px-2.5 rounded-full text-xs font-extrabold shrink-0 phcn-btn-outline flex items-center justify-center">A+</button>
-        <button onclick="openHelpModal()" title="Hướng dẫn sử dụng nhanh" aria-label="Hướng dẫn nhanh" class="h-9 w-9 rounded-full shrink-0 phcn-btn-outline flex items-center justify-center" style="color:var(--g-text-2)">
+        <button id="font-pill" onclick="toggleLargeText()" title="Bật/tắt chữ lớn dễ đọc" aria-label="Cỡ chữ lớn" class="h-9 px-2.5 rounded-xl text-xs font-extrabold shrink-0 phcn-btn-outline flex items-center justify-center">A+</button>
+        <button onclick="openHelpModal()" title="Hướng dẫn sử dụng nhanh" aria-label="Hướng dẫn nhanh" class="h-9 w-9 rounded-xl shrink-0 phcn-btn-outline flex items-center justify-center">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </button>
-        <button id="sync-pill" onclick="openSyncModal()" class="h-9 px-3 rounded-full text-xs font-bold shrink-0 phcn-btn-soft flex items-center gap-1.5">
+        <button id="sync-pill" onclick="openSyncModal()" class="h-9 px-3 rounded-xl text-xs font-bold shrink-0 phcn-btn-soft flex items-center gap-1.5">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
           <span>Đồng bộ</span>
         </button>
-        <button id="due-pill" onclick="openDueModal()" class="hidden h-9 px-3 rounded-full text-xs font-bold shrink-0 st-due flex items-center gap-1"></button>
+        <button id="due-pill" onclick="openDueModal()" class="hidden h-9 px-3 rounded-xl text-xs font-bold shrink-0 st-due flex items-center gap-1"></button>
       </div>
     </header>
 
     <nav class="no-print hidden sm:flex items-center justify-between gap-2 py-3.5 mb-2" aria-label="Điều hướng">
-      <div class="inline-flex items-center gap-1 p-1.5 rounded-2xl bg-white border border-[var(--g-border)] shadow-sm">
+      <div class="inline-flex items-center gap-1 p-1.5 rounded-2xl border" style="background:rgba(15,23,42,0.85);border-color:var(--g-border)">
         <button data-nav="home" onclick="go('home')" class="nav-tab inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           <span>Trang chủ</span>
@@ -241,61 +292,61 @@
     <main id="view" class="pt-4 sm:pt-1"></main>
   </div>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav class="no-print bottom-nav sm:hidden grid grid-cols-5 gap-1 px-2 pt-1.5 pb-1.5" aria-label="Điều hướng điện thoại">
-    <button data-nav="home" onclick="go('home')" class="bnav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold gap-0.5">
+  <!-- Mobile Floating Dark Glass Pill Dock -->
+  <nav class="no-print bottom-nav sm:hidden grid grid-cols-5 gap-1 p-1.5" aria-label="Điều hướng điện thoại">
+    <button data-nav="home" onclick="go('home')" class="bnav-tab flex flex-col items-center justify-center py-2 rounded-2xl text-[10px] font-bold gap-0.5">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>Trang chủ</span>
     </button>
-    <button data-nav="patients" onclick="go('patients')" class="bnav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold gap-0.5">
+    <button data-nav="patients" onclick="go('patients')" class="bnav-tab flex flex-col items-center justify-center py-2 rounded-2xl text-[10px] font-bold gap-0.5">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <span>Bệnh nhân</span>
     </button>
-    <button data-nav="daily" onclick="go('daily')" class="bnav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold gap-0.5">
+    <button data-nav="daily" onclick="go('daily')" class="bnav-tab flex flex-col items-center justify-center py-2 rounded-2xl text-[10px] font-bold gap-0.5">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
       <span>Lịch tập</span>
     </button>
-    <button data-nav="catalog" onclick="go('catalog')" class="bnav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold gap-0.5">
+    <button data-nav="catalog" onclick="go('catalog')" class="bnav-tab flex flex-col items-center justify-center py-2 rounded-2xl text-[10px] font-bold gap-0.5">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
       <span>Test</span>
     </button>
-    <button data-nav="compare" onclick="go('compare')" class="bnav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold gap-0.5">
+    <button data-nav="compare" onclick="go('compare')" class="bnav-tab flex flex-col items-center justify-center py-2 rounded-2xl text-[10px] font-bold gap-0.5">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
       <span>So sánh</span>
     </button>
   </nav>
 
   <!-- Quick Help Modal -->
-  <div id="help-modal" onclick="if(event.target===this) closeHelpModal();" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs p-3 flex items-end sm:items-center justify-center">
-    <div class="w-full max-w-lg bg-white border border-[var(--g-border)] rounded-3xl overflow-hidden shadow-2xl max-h-[88vh] flex flex-col">
-      <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2 shrink-0" style="background:var(--g-soft);border-color:var(--g-border)">
-        <strong class="text-sm inline-flex items-center gap-2" style="color:var(--g-text)">
-          <span class="w-7 h-7 rounded-xl inline-flex items-center justify-center text-white" style="background:var(--g-primary)">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+  <div id="help-modal" onclick="if(event.target===this) closeHelpModal();" class="no-print fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm p-3 flex items-end sm:items-center justify-center">
+    <div class="w-full max-w-lg border rounded-3xl overflow-hidden shadow-2xl max-h-[88vh] flex flex-col" style="background:#0e1729;border-color:rgba(45,212,191,0.3)">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2 shrink-0" style="background:rgba(16,185,129,0.1);border-color:var(--g-border)">
+        <strong class="text-sm inline-flex items-center gap-2 text-white">
+          <span class="w-7 h-7 rounded-xl inline-flex items-center justify-center" style="background:linear-gradient(135deg,#10b981,#06b6d4);color:#03201e">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </span>
           <span>Hướng dẫn sử dụng nhanh</span>
         </strong>
-        <button onclick="closeHelpModal()" class="px-3 py-1.5 rounded-xl bg-white border border-[var(--g-border)] text-xs font-bold" style="color:var(--g-text)">Đóng</button>
+        <button onclick="closeHelpModal()" class="px-3 py-1.5 rounded-xl phcn-btn-outline text-xs font-bold">Đóng</button>
       </div>
       <div class="p-4 sm:p-5 overflow-y-auto space-y-2.5 text-xs leading-relaxed">
-        <div class="p-3.5 rounded-2xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
+        <div class="p-3.5 rounded-2xl border space-y-1" style="background:rgba(15,23,42,0.75);border-color:var(--g-border)">
           <div class="font-extrabold text-sm" style="color:var(--g-primary)">1. Thêm bệnh nhân (10 giây)</div>
-          <div style="color:var(--g-text-2)">Bấm <strong>Thêm bệnh nhân</strong> ngay trên Trang chủ, chỉ cần điền Tên và Bệnh lý rồi lưu.</div>
+          <div style="color:var(--g-text-2)">Bấm <strong>+ Thêm BN</strong> ngay trên Trang chủ, chỉ cần điền Tên và Bệnh lý rồi lưu.</div>
         </div>
-        <div class="p-3.5 rounded-2xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
+        <div class="p-3.5 rounded-2xl border space-y-1" style="background:rgba(15,23,42,0.75);border-color:var(--g-border)">
           <div class="font-extrabold text-sm" style="color:var(--g-primary)">2. Chấm Test, ICF &amp; Mục tiêu</div>
-          <div style="color:var(--g-text-2)">Bấm <strong>Test ngay</strong> trên thẻ bệnh nhân để chấm luôn, hoặc bấm <strong>⋯</strong> để mở đầy đủ ICF, Mục tiêu, Nghiệm pháp, Bài tập và lịch sử PDF.</div>
+          <div style="color:var(--g-text-2)">Bấm <strong>Test ngay</strong> trên thẻ bệnh nhân để chấm luôn, hoặc chạm vào tên BN / <strong>⋯</strong> để mở ICF, Mục tiêu, Nghiệm pháp, Bài tập và lịch sử PDF.</div>
         </div>
-        <div class="p-3.5 rounded-2xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
+        <div class="p-3.5 rounded-2xl border space-y-1" style="background:rgba(15,23,42,0.75);border-color:var(--g-border)">
           <div class="font-extrabold text-sm" style="color:var(--g-primary)">3. Chấm tập ngày &amp; quản lý KTV</div>
-          <div style="color:var(--g-text-2)">Mở <strong>Lịch tập</strong>, chọn tên KTV rồi chạm <strong>Chấm đã tập</strong> (nút đổi xanh ngay lập tức). Bấm <strong>+ Thêm / Xóa KTV</strong> để quản lý danh sách KTV trong khoa.</div>
+          <div style="color:var(--g-text-2)">Mở <strong>Lịch tập</strong>, chọn tên KTV rồi chạm <strong>Chấm đã tập</strong> (đổi xanh phát sáng ngay lập tức). Bấm <strong>+ Thêm / Xóa KTV</strong> để quản lý danh sách KTV trong khoa.</div>
         </div>
-        <div class="p-3.5 rounded-2xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
+        <div class="p-3.5 rounded-2xl border space-y-1" style="background:rgba(15,23,42,0.75);border-color:var(--g-border)">
           <div class="font-extrabold text-sm" style="color:var(--g-primary)">4. Đồng bộ nhiều máy &amp; Chữ lớn</div>
-          <div style="color:var(--g-text-2)">Bấm nút <strong>Đồng bộ</strong> trên góc phải để chuyển/gộp dữ liệu qua Zalo (không cần tài khoản) hoặc bật Cloud dùng chung cả khoa. Bấm <strong>A+</strong> để phóng to chữ.</div>
+          <div style="color:var(--g-text-2)">Bấm <strong>Đồng bộ</strong> góc phải để gửi/gộp dữ liệu qua Zalo (không cần tài khoản) hoặc bật Cloud dùng chung cả khoa. Bấm <strong>A+</strong> để phóng to chữ.</div>
         </div>
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button type="button" onclick="closeHelpModal(); openNewPatientForm();" class="tap rounded-2xl phcn-btn-primary text-xs font-bold">+ Thêm bệnh nhân</button>
+          <button type="button" onclick="closeHelpModal(); openNewPatientForm();" class="tap rounded-2xl phcn-btn-primary text-xs font-extrabold">+ Thêm bệnh nhân</button>
           <button type="button" onclick="closeHelpModal(); dailyDate=todayStr(); go('daily');" class="tap rounded-2xl phcn-btn-soft text-xs font-bold">Mở lịch tập hôm nay</button>
         </div>
       </div>
@@ -303,39 +354,39 @@
   </div>
 
   <!-- Cloud Sync & Backup Modal -->
-  <div id="sync-modal" onclick="if(event.target===this) closeSyncModal();" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs p-3 flex items-end sm:items-center justify-center">
-    <div class="w-full max-w-lg bg-white border border-[var(--g-border)] rounded-3xl overflow-hidden shadow-2xl max-h-[88vh] flex flex-col">
-      <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2 shrink-0" style="background:var(--g-soft);border-color:var(--g-border)">
-        <strong class="text-sm inline-flex items-center gap-2" style="color:var(--g-text)">
-          <span class="w-7 h-7 rounded-xl inline-flex items-center justify-center text-white" style="background:var(--g-primary)">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+  <div id="sync-modal" onclick="if(event.target===this) closeSyncModal();" class="no-print fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm p-3 flex items-end sm:items-center justify-center">
+    <div class="w-full max-w-lg border rounded-3xl overflow-hidden shadow-2xl max-h-[88vh] flex flex-col" style="background:#0e1729;border-color:rgba(45,212,191,0.3)">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2 shrink-0" style="background:rgba(16,185,129,0.1);border-color:var(--g-border)">
+        <strong class="text-sm inline-flex items-center gap-2 text-white">
+          <span class="w-7 h-7 rounded-xl inline-flex items-center justify-center" style="background:linear-gradient(135deg,#10b981,#06b6d4);color:#03201e">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
           </span>
           <span>Đồng bộ dữ liệu nhiều máy</span>
         </strong>
-        <button onclick="closeSyncModal()" class="px-3 py-1.5 rounded-xl bg-white border border-[var(--g-border)] text-xs font-bold" style="color:var(--g-text)">Đóng</button>
+        <button onclick="closeSyncModal()" class="px-3 py-1.5 rounded-xl phcn-btn-outline text-xs font-bold">Đóng</button>
       </div>
       <div id="sync-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-xs"></div>
     </div>
   </div>
 
   <!-- Due Retest Modal -->
-  <div id="due-modal" onclick="if(event.target===this) closeDueModal();" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs p-3 flex items-end sm:items-center justify-center">
-    <div class="w-full max-w-lg bg-white border border-[var(--g-border)] rounded-3xl overflow-hidden shadow-2xl max-h-[85vh] flex flex-col">
-      <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2 shrink-0" style="background:#fffbeb;border-color:#fde68a">
-        <strong id="due-modal-title" class="text-sm inline-flex items-center gap-2" style="color:#92400e">Bệnh nhân cần test lại</strong>
-        <button onclick="closeDueModal()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-bold" style="color:#92400e">Đóng</button>
+  <div id="due-modal" onclick="if(event.target===this) closeDueModal();" class="no-print fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm p-3 flex items-end sm:items-center justify-center">
+    <div class="w-full max-w-lg border rounded-3xl overflow-hidden shadow-2xl max-h-[85vh] flex flex-col" style="background:#0e1729;border-color:rgba(251,191,36,0.4)">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between gap-2 shrink-0" style="background:rgba(245,158,11,0.14);border-color:rgba(251,191,36,0.28)">
+        <strong id="due-modal-title" class="text-sm inline-flex items-center gap-2" style="color:#fbbf24">Bệnh nhân cần test lại</strong>
+        <button onclick="closeDueModal()" class="px-3 py-1.5 rounded-xl phcn-btn-outline text-xs font-bold" style="color:#fbbf24;border-color:rgba(251,191,36,0.35)">Đóng</button>
       </div>
       <div id="due-modal-body" class="p-4 overflow-y-auto space-y-2.5 text-xs"></div>
     </div>
   </div>
 
-  <!-- Report Modal -->
-  <div id="report-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs p-3 overflow-y-auto">
-    <div class="max-w-2xl mx-auto bg-white border border-[var(--g-border)] rounded-3xl overflow-hidden my-4 shadow-2xl">
-      <div class="no-print px-5 py-3.5 border-b border-[var(--g-border)] flex items-center justify-between gap-2" style="background:var(--g-soft)">
-        <strong class="text-sm" style="color:var(--g-text)">Phiếu Kết quả Lượng giá PHCN</strong>
+  <!-- Report Modal (Clean White Printable Sheet) -->
+  <div id="report-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm p-3 overflow-y-auto">
+    <div class="max-w-2xl mx-auto rounded-3xl overflow-hidden my-4 shadow-2xl border" style="background:#ffffff;border-color:#cbd5e1;color:#0f172a">
+      <div class="no-print px-5 py-3.5 border-b flex items-center justify-between gap-2" style="background:#0e1729;border-color:rgba(148,163,184,0.2)">
+        <strong class="text-sm text-white">Phiếu Kết quả Lượng giá PHCN (Bản in)</strong>
         <div class="flex gap-2">
-          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl phcn-btn-primary text-xs font-bold">In / Lưu PDF</button>
+          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl phcn-btn-primary text-xs font-extrabold">In / Lưu PDF</button>
           <button onclick="closeReport()" class="px-3 py-1.5 rounded-xl phcn-btn-outline text-xs font-bold">Đóng</button>
         </div>
       </div>
@@ -344,7 +395,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="no-print fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl text-xs font-bold shadow-xl max-w-[92vw] text-center" style="background:#0f172a;color:#fff"></div>
+  <div id="toast" class="no-print fixed bottom-24 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl text-xs font-bold shadow-2xl max-w-[92vw] text-center border" style="background:rgba(15,23,42,0.95);color:#5eead4;border-color:rgba(45,212,191,0.45)"></div>
 
 <script>
 const STATUS_META = {
@@ -1731,7 +1782,7 @@ function payloadFingerprint(s) {
 function updateSyncPill() {
   const pill = document.getElementById('sync-pill');
   if (!pill) return;
-  const baseCls = 'h-9 px-3 rounded-full text-xs font-bold shrink-0 inline-flex items-center gap-1.5 active:scale-95 transition';
+  const baseCls = 'h-9 px-3 rounded-xl text-xs font-bold shrink-0 inline-flex items-center gap-1.5 active:scale-95 transition';
   if (!syncCfg.enabled) {
     pill.style.background = ''; pill.style.color = ''; pill.style.border = '';
     pill.innerHTML = `${ICONS.cloud}<span>Đồng bộ</span>`;
@@ -1745,7 +1796,7 @@ function updateSyncPill() {
   } else if (syncStatus.state === 'error') {
     pill.innerHTML = `${ICONS.cloud}<span>Lỗi đồng bộ</span>`;
     pill.className = baseCls;
-    pill.style.background = '#fef2f2'; pill.style.color = '#b91c1c'; pill.style.border = '1px solid #fecaca';
+    pill.style.background = 'rgba(244,63,94,0.16)'; pill.style.color = '#fb7185'; pill.style.border = '1px solid rgba(251,113,133,0.45)';
     return;
   } else {
     pill.style.background = ''; pill.style.color = ''; pill.style.border = '';
@@ -2108,7 +2159,7 @@ function renderSyncModalBody() {
           </div>
           ${syncCfg.enabled ? `<button type="button" onclick="syncWithCloud({silent:false,push:true})" class="px-3 h-8 rounded-xl phcn-btn-primary text-[11px] font-bold shrink-0">Đồng bộ ngay</button>` : ''}
         </div>
-        ${syncCfg.enabled ? `<div class="p-2.5 rounded-xl text-[11px] font-semibold" style="background:${syncStatus.state==='error'?'#fef2f2':'var(--g-soft)'};color:${syncStatus.state==='error'?'#b91c1c':'var(--g-primary)'}">
+        ${syncCfg.enabled ? `<div class="p-2.5 rounded-xl text-[11px] font-semibold" style="background:${syncStatus.state==='error'?'rgba(244,63,94,0.16)':'var(--g-soft)'};color:${syncStatus.state==='error'?'#fb7185':'var(--g-primary)'}">
           ${syncStatus.state==='syncing' ? 'Đang đồng bộ với máy chủ...'
             : syncStatus.state==='error' ? 'Lỗi: ' + esc(syncStatus.err)
             : `Đang kết nối phòng <strong>${esc(syncCfg.room)}</strong>${syncStatus.lastAt ? ` · Cập nhật lúc ${esc(syncStatus.lastAt)}` : ''}`}
@@ -2200,10 +2251,10 @@ function go(p, extra) {
 }
 
 function sevStyle(sev) {
-  if (sev==='good') return 'background:#dcfce7;color:#15803d;border-color:#86efac';
-  if (sev==='moderate') return 'background:#fef3c7;color:#b45309;border-color:#fcd34d';
-  if (sev==='severe') return 'background:#fee2e2;color:#b91c1c;border-color:#fca5a5';
-  return 'background:#e6f6ec;color:#102a1d;border-color:#c6e4d0';
+  if (sev==='good') return 'background:rgba(16,185,129,0.16);color:#34d399;border-color:rgba(52,211,153,0.42)';
+  if (sev==='moderate') return 'background:rgba(245,158,11,0.16);color:#fbbf24;border-color:rgba(251,191,36,0.45)';
+  if (sev==='severe') return 'background:rgba(244,63,94,0.16);color:#fb7185;border-color:rgba(251,113,133,0.45)';
+  return 'background:rgba(56,189,248,0.14);color:#7dd3fc;border-color:rgba(56,189,248,0.36)';
 }
 
 function compute(t, resp) {
@@ -2477,7 +2528,7 @@ function renderDueModalBody() {
   if (titleEl) titleEl.textContent = `Cần test lại (${due.length} bệnh nhân)`;
   if (!bodyEl) return;
   if (!due.length) {
-    bodyEl.innerHTML = `<div class="p-6 text-center rounded-xl" style="background:var(--g-bg);color:var(--g-muted)">Không còn bệnh nhân nào đến hạn test lại.</div>`;
+    bodyEl.innerHTML = `<div class="p-6 text-center rounded-2xl border" style="background:rgba(15,23,42,0.7);border-color:var(--g-border);color:var(--g-muted)">Không còn bệnh nhân nào đến hạn test lại.</div>`;
     return;
   }
   bodyEl.innerHTML = due.map(p => {
@@ -2485,27 +2536,27 @@ function renderDueModalBody() {
     const tests = cond.testIds.map(getTest).filter(Boolean);
     const dLeft = daysUntilStr(p.retestDate);
     const dueLabel = dLeft === 0 ? 'Hôm nay' : dLeft < 0 ? `Quá hạn ${Math.abs(dLeft)} ngày` : (p.retestDate || 'Cần test lại');
-    return `<div class="p-3.5 rounded-2xl border bg-white space-y-2.5" style="border-color:#fde68a;background:#fffdf7">
-      <div class="flex items-start gap-2.5">
-        <div class="pt-avatar" style="background:#fef3c7;color:#b45309;border-color:#fde68a">${esc(ptInitials(p.name))}</div>
+    return `<div class="p-3.5 rounded-2xl border space-y-2.5" style="background:rgba(245,158,11,0.08);border-color:rgba(251,191,36,0.36)">
+      <div class="flex items-start gap-3">
+        <div class="pt-avatar" style="color:#fbbf24;border-color:rgba(251,191,36,0.65);box-shadow:0 0 12px rgba(245,158,11,0.25)">${esc(ptInitials(p.name))}</div>
         <div class="min-w-0 flex-1">
-          <div class="font-extrabold text-sm" style="color:var(--g-text)">${esc(p.name)}${p.age?` <span class="text-xs font-normal" style="color:var(--g-muted)">(${p.age}t)</span>`:''}</div>
-          <div class="text-xs mt-0.5" style="color:var(--g-text-2)">${esc(p.conditionText || p.dx || cond.name)}${p.department?` • Khoa ${esc(p.department)}`:''}</div>
-          <div class="text-[11px] font-bold mt-0.5" style="color:#b45309">Hẹn: ${esc(p.retestDate||'—')} (${dueLabel})</div>
+          <div class="font-extrabold text-sm text-white">${esc(p.name)}${p.age?` <span class="text-xs font-normal" style="color:var(--g-muted)">(${p.age}t)</span>`:''}</div>
+          <div class="text-xs mt-0.5" style="color:var(--g-text-2)">${esc(p.conditionText || p.dx || cond.name)}${p.department?` · Khoa ${esc(p.department)}`:''}</div>
+          <div class="text-[11px] font-bold mt-0.5" style="color:#fbbf24">Hẹn: ${esc(p.retestDate||'—')} (${dueLabel})</div>
         </div>
       </div>
       <div class="space-y-1.5">
         <div class="text-[11px] font-bold" style="color:var(--g-muted)">Chạm vào bài test để làm ngay:</div>
         <div class="flex flex-wrap gap-1.5">
-          ${tests.map(t => `<button type="button" onclick="jumpDueTest('${p.id}','${t.id}')" class="px-3 py-1.5 rounded-xl phcn-btn-primary text-xs font-bold">${esc(t.abbr)}</button>`).join('')}
+          ${tests.map(t => `<button type="button" onclick="jumpDueTest('${p.id}','${t.id}')" class="px-3 py-1.5 rounded-full phcn-btn-primary text-xs font-extrabold">${esc(t.abbr)}</button>`).join('')}
         </div>
       </div>
-      <div class="flex flex-wrap gap-1.5 pt-2 border-t border-amber-200/60">
+      <div class="flex flex-wrap gap-1.5 pt-2 border-t" style="border-color:rgba(251,191,36,0.2)">
         <button type="button" onclick="jumpDueWorkspace('${p.id}','${cond.id}','icf')" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">1. ICF</button>
         <button type="button" onclick="jumpDueWorkspace('${p.id}','${cond.id}','goals')" class="px-2.5 py-1 rounded-lg phcn-btn-soft text-[11px] font-bold">3. Mục tiêu</button>
         <button type="button" onclick="jumpDueWorkspace('${p.id}','${cond.id}','logs')" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-bold">Nhật ký</button>
-        <button type="button" onclick="postponeRetest('${p.id}', 7)" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +7 ngày</button>
-        <button type="button" onclick="postponeRetest('${p.id}', 14)" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +14 ngày</button>
+        <button type="button" onclick="postponeRetest('${p.id}', 7)" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +7n</button>
+        <button type="button" onclick="postponeRetest('${p.id}', 14)" class="px-2.5 py-1 rounded-lg phcn-btn-outline text-[11px] font-semibold">Dời +14n</button>
       </div>
     </div>`;
   }).join('');
@@ -2544,33 +2595,33 @@ function renderHomePatientCard(p, mode) {
   const firstTest = tests[0];
   const expanded = homeExpandedPtId === p.id;
   const avStyle = eff === 'due'
-    ? 'background:#fef3c7;color:#b45309;border-color:#fde68a'
+    ? 'color:#fbbf24;border-color:rgba(251,191,36,0.75);box-shadow:0 0 14px rgba(245,158,11,0.28)'
     : eff === 'discharged'
-      ? 'background:#f1f5f9;color:#475569;border-color:#cbd5e1'
+      ? 'color:#94a3b8;border-color:rgba(148,163,184,0.4);box-shadow:none'
       : '';
   const metaParts = [
     p.conditionText || cond.short,
-    p.department ? p.department : '',
-    todayLog ? (todayLog.status === 'rest' ? 'Nghỉ hôm nay' : 'Đã tập hôm nay') : (p.assignedTherapist || ''),
-    p.retestDate && eff !== 'discharged' ? `Hẹn ${p.retestDate.slice(5).split('-').reverse().join('/')}${dLeft !== null && dLeft <= 0 ? ' (đến hạn)' : ''}` : '',
+    p.department ? `Khoa ${p.department}` : '',
+    todayLog ? (todayLog.status === 'rest' ? 'Nghỉ hôm nay' : 'Đã tập') : (p.assignedTherapist || ''),
+    p.retestDate && eff !== 'discharged' ? `Hẹn ${p.retestDate.slice(5).split('-').reverse().join('/')}${dLeft !== null && dLeft <= 0 ? ' · Đến hạn' : ''}` : '',
   ].filter(Boolean);
 
-  return `<div class="p-3.5 rounded-2xl border bg-white space-y-2.5 transition" style="border-color:${mode==='due'?'#fde68a':expanded?'var(--g-border-strong)':'var(--g-border)'};box-shadow:0 1px 3px rgba(15,23,42,0.04)">
+  return `<div class="phcn-card p-3.5 space-y-2.5 transition" style="border-color:${eff==='due'?'rgba(251,191,36,0.42)':expanded?'rgba(45,212,191,0.5)':'var(--g-border)'}">
     <div class="flex items-center justify-between gap-2.5">
       <button type="button" onclick="homeExpandedPtId = homeExpandedPtId==='${p.id}' ? '' : '${p.id}'; render();" class="flex items-center gap-3 min-w-0 flex-1 text-left">
         <div class="pt-avatar shrink-0" style="${avStyle}">${esc(ptInitials(p.name))}</div>
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-1.5 min-w-0">
-            <span class="font-extrabold text-sm sm:text-[15px] truncate" style="color:var(--g-text)">${esc(p.name)}</span>
+            <span class="font-extrabold text-sm sm:text-[15px] truncate text-white">${esc(p.name)}</span>
             ${p.age ? `<span class="text-xs font-medium shrink-0" style="color:var(--g-muted)">${p.age}t</span>` : ''}
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${STATUS_META[eff].cls}">${STATUS_META[eff].label}</span>
+            ${eff === 'due' ? `<span class="w-2 h-2 rounded-full shrink-0" style="background:#fbbf24;box-shadow:0 0 8px #fbbf24"></span>` : ''}
           </div>
           <div class="text-xs truncate mt-0.5" style="color:var(--g-muted)">${esc(metaParts.join(' · '))}</div>
         </div>
       </button>
       <div class="flex items-center gap-1.5 shrink-0">
-        ${firstTest && eff !== 'discharged' ? `<button type="button" onclick="startQuickTestForPatient('${p.id}','${cond.id}','${firstTest.id}')" class="h-9 px-3 rounded-xl phcn-btn-primary text-xs font-bold inline-flex items-center gap-1">${ICONS.play}<span>Test</span></button>` : ''}
-        <button type="button" onclick="homeExpandedPtId = homeExpandedPtId==='${p.id}' ? '' : '${p.id}'; render();" aria-label="Mở thêm tùy chọn" class="h-9 w-9 rounded-xl phcn-btn-outline text-xs font-bold inline-flex items-center justify-center" style="color:var(--g-text-2)">${expanded ? '▲' : '⋯'}</button>
+        ${firstTest && eff !== 'discharged' ? `<button type="button" onclick="startQuickTestForPatient('${p.id}','${cond.id}','${firstTest.id}')" class="h-9 px-3.5 rounded-full phcn-btn-primary text-xs font-extrabold inline-flex items-center gap-1"><span>Test ngay</span></button>` : ''}
+        <button type="button" onclick="homeExpandedPtId = homeExpandedPtId==='${p.id}' ? '' : '${p.id}'; render();" aria-label="Mở thêm tùy chọn" class="h-9 w-9 rounded-full phcn-btn-outline text-xs font-bold inline-flex items-center justify-center">${expanded ? '▲' : '⋯'}</button>
       </div>
     </div>
 
@@ -2578,7 +2629,7 @@ function renderHomePatientCard(p, mode) {
       ${tests.length && eff !== 'discharged' ? `<div class="space-y-1.5">
         <div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-muted)">Chọn bài test phù hợp</div>
         <div class="flex flex-wrap gap-1.5">
-          ${tests.map(t => `<button type="button" onclick="startQuickTestForPatient('${p.id}','${cond.id}','${t.id}')" class="px-3 py-1.5 rounded-xl phcn-btn-soft text-xs font-bold">${esc(t.abbr)}</button>`).join('')}
+          ${tests.map(t => `<button type="button" onclick="startQuickTestForPatient('${p.id}','${cond.id}','${t.id}')" class="px-3 py-1.5 rounded-full phcn-btn-soft text-xs font-bold">${esc(t.abbr)}</button>`).join('')}
         </div>
       </div>` : ''}
       <div class="flex flex-wrap items-center gap-1.5">
@@ -2602,115 +2653,105 @@ function viewHome() {
   const activePts = state.patients.filter(p => getEffectiveStatus(p) !== 'discharged');
   const todayDone = activePts.filter(p => { const l = getPatientDayLog(p.id, today); return l && l.status !== 'rest'; }).length;
   const pct = activePts.length ? Math.round((todayDone / activePts.length) * 100) : 0;
-  const shownDue = homeShowAllDue ? due : due.slice(0, 3);
-  const panelList = homeStatusPanel ? state.patients.filter(p => getEffectiveStatus(p) === homeStatusPanel) : [];
+  const ringR = 46;
+  const ringC = 2 * Math.PI * ringR;
+  const ringOffset = ringC * (1 - pct / 100);
+  const feedList = homeStatusPanel
+    ? state.patients.filter(p => getEffectiveStatus(p) === homeStatusPanel)
+    : [...due, ...activePts.filter(p => getEffectiveStatus(p) !== 'due')];
+  const shownFeed = homeShowAllDue ? feedList : feedList.slice(0, 6);
 
   return `<div class="space-y-4">
-    <section class="hero-indigo p-5 sm:p-6 space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-200">${esc(fmtViDate(today))}</div>
-          <h1 class="text-xl sm:text-2xl font-extrabold mt-1 leading-tight text-white">Xin chào${evaluator ? ', ' + esc(evaluator) : ''}!</h1>
-          <p class="text-xs sm:text-sm text-indigo-100/90 mt-1">${activePts.length ? `Hôm nay đã tập ${todayDone}/${activePts.length} bệnh nhân` : 'Sẵn sàng quản lý lượng giá & lịch tập PHCN'}</p>
+    <section class="bio-hero p-5 sm:p-6">
+      <div class="grid grid-cols-12 gap-4 items-center">
+        <div class="col-span-7 flex flex-col items-center text-center space-y-2.5">
+          <div class="relative w-[116px] h-[116px] flex items-center justify-center">
+            <svg viewBox="0 0 116 116" class="w-full h-full -rotate-90">
+              <defs>
+                <linearGradient id="bioRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
+                </linearGradient>
+                <filter id="bioGlow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <circle cx="58" cy="58" r="${ringR}" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="9"/>
+              <circle cx="58" cy="58" r="${ringR}" fill="none" stroke="url(#bioRingGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${ringC.toFixed(1)}" stroke-dashoffset="${ringOffset.toFixed(1)}" filter="url(#bioGlow)"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="mono text-2xl sm:text-3xl font-extrabold text-white leading-none">${pct}%</span>
+            </div>
+          </div>
+          <div class="text-xs font-medium" style="color:var(--g-text-2)">
+            <span class="mono font-extrabold" style="color:#38bdf8">${todayDone}/${activePts.length}</span> đã tập hôm nay
+          </div>
+          <button type="button" onclick="dailyDate=todayStr(); go('daily');" class="h-9 px-4 rounded-full phcn-btn-glow-outline text-xs font-bold inline-flex items-center gap-1.5">
+            <span>Lịch tập</span><span>→</span>
+          </button>
         </div>
-        ${activePts.length ? `<div class="shrink-0 px-3.5 py-2 rounded-2xl text-right" style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(8px)">
-          <div class="mono text-xl font-extrabold leading-none text-white">${pct}%</div>
-          <div class="text-[10px] font-semibold text-indigo-100 mt-0.5">hoàn thành</div>
-        </div>` : ''}
-      </div>
 
-      ${activePts.length ? `<div class="w-full h-2 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.2)">
-        <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%;background:#ffffff"></div>
-      </div>` : ''}
-
-      <div class="grid grid-cols-2 gap-2.5 pt-0.5">
-        <button type="button" onclick="dailyDate=todayStr(); go('daily');" class="h-11 px-3.5 rounded-2xl bg-white text-indigo-700 font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-sm hover:bg-indigo-50 transition">
-          ${ICONS.calendar}<span>Lịch tập hôm nay</span>
-        </button>
-        <button type="button" onclick="openNewPatientForm()" class="h-11 px-3.5 rounded-2xl font-bold text-xs sm:text-sm text-white inline-flex items-center justify-center gap-2 transition" style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);">
-          ${ICONS.userPlus}<span>Thêm bệnh nhân</span>
-        </button>
+        <div class="col-span-5 pl-4 border-l space-y-3.5" style="border-color:rgba(148,163,184,0.18)">
+          <div>
+            <div class="text-[11px] font-medium" style="color:var(--g-muted)">Đang điều trị</div>
+            <div class="mono text-2xl font-extrabold text-white mt-0.5">${activePts.length}</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-medium" style="color:var(--g-muted)">Cần test lại</div>
+            <div class="mono text-2xl font-extrabold mt-0.5" style="color:${due.length?'#fbbf24':'#34d399'}">${String(due.length).padStart(2,'0')}</div>
+          </div>
+          <button type="button" onclick="openNewPatientForm()" class="w-full h-9 px-3 rounded-full phcn-btn-primary text-xs font-extrabold inline-flex items-center justify-center gap-1">
+            <span>+ Thêm BN</span>
+          </button>
+        </div>
       </div>
     </section>
+
+    <div class="grid grid-cols-3 gap-2">
+      ${[
+        ['new', 'Mới vào', counts.new, '#10b981', 'rgba(16,185,129,0.14)', 'rgba(16,185,129,0.38)'],
+        ['due', 'Cần test', counts.due, '#fbbf24', 'rgba(245,158,11,0.15)', 'rgba(251,191,36,0.52)'],
+        ['discharged', 'Ra viện', counts.discharged, '#94a3b8', 'rgba(148,163,184,0.12)', 'rgba(148,163,184,0.3)'],
+      ].map(([st, lbl, cnt, dotCol, bgTint, bdCol]) => {
+        const active = homeStatusPanel === st;
+        const glowDue = st === 'due' && cnt > 0;
+        return `<button type="button" onclick="homeStatusPanel = homeStatusPanel==='${st}' ? '' : '${st}'; render();" class="h-11 px-2.5 rounded-full border flex items-center justify-center gap-1.5 text-xs font-bold transition" style="background:${active || glowDue ? bgTint : 'rgba(17,27,46,0.82)'};border-color:${active || glowDue ? bdCol : 'var(--g-border)'};${active?'box-shadow:0 0 18px rgba(45,212,191,0.24);':glowDue?'box-shadow:0 0 18px rgba(245,158,11,0.2);':''}">
+          <span class="w-2 h-2 rounded-full shrink-0" style="background:${dotCol};box-shadow:0 0 8px ${dotCol}"></span>
+          <span class="truncate text-white">${lbl}</span>
+          <span class="mono text-[11px] font-extrabold px-1.5 py-0.5 rounded-full" style="background:rgba(255,255,255,0.08);color:${dotCol}">${String(cnt).padStart(2,'0')}</span>
+        </button>`;
+      }).join('')}
+    </div>
 
     <div class="space-y-2">
       <div class="relative flex items-center gap-2">
         <span class="absolute left-4 pointer-events-none" style="color:var(--g-muted)">${ICONS.search}</span>
-        <input id="home-pt-search" type="search" value="${esc(homeSearch)}" oninput="homeSearch=this.value; var r=document.getElementById('home-search-results'); if(r) r.innerHTML=renderHomeSearchResults();" placeholder="Tìm nhanh bệnh nhân, khoa, KTV..." class="phcn-input flex-1 min-w-0 h-12 pl-11 pr-3 text-sm shadow-sm" />
-        ${homeSearch ? `<button type="button" onclick="homeSearch=''; render();" class="px-3.5 h-12 rounded-2xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
+        <input id="home-pt-search" type="search" value="${esc(homeSearch)}" oninput="homeSearch=this.value; var r=document.getElementById('home-search-results'); if(r) r.innerHTML=renderHomeSearchResults();" placeholder="Tìm nhanh bệnh nhân, khoa, KTV..." class="phcn-input flex-1 min-w-0 h-11 pl-11 pr-3 text-sm" />
+        ${homeSearch ? `<button type="button" onclick="homeSearch=''; render();" class="px-3.5 h-11 rounded-2xl phcn-btn-outline text-xs font-bold shrink-0">Xóa</button>` : ''}
       </div>
       <div id="home-search-results">${renderHomeSearchResults()}</div>
     </div>
 
-    <div class="grid grid-cols-4 gap-2">
-      <button type="button" onclick="go('patients')" class="phcn-card p-3 flex flex-col items-center text-center gap-1.5 hover:border-indigo-300 transition">
-        <span class="icon-badge" style="background:#eef2ff;color:#4f46e5">${ICONS.user}</span>
-        <span class="text-[11px] sm:text-xs font-bold" style="color:var(--g-text)">Bệnh nhân</span>
-      </button>
-      <button type="button" onclick="go('catalog')" class="phcn-card p-3 flex flex-col items-center text-center gap-1.5 hover:border-indigo-300 transition">
-        <span class="icon-badge" style="background:#f3e8ff;color:#7c3aed">${ICONS.clipboard}</span>
-        <span class="text-[11px] sm:text-xs font-bold" style="color:var(--g-text)">Kho Test</span>
-      </button>
-      <button type="button" onclick="go('compare')" class="phcn-card p-3 flex flex-col items-center text-center gap-1.5 hover:border-indigo-300 transition">
-        <span class="icon-badge" style="background:#e0f2fe;color:#0284c7">${ICONS.trend}</span>
-        <span class="text-[11px] sm:text-xs font-bold" style="color:var(--g-text)">Biểu đồ</span>
-      </button>
-      <button type="button" onclick="openSyncModal()" class="phcn-card p-3 flex flex-col items-center text-center gap-1.5 hover:border-indigo-300 transition">
-        <span class="icon-badge" style="background:#ecfdf5;color:#059669">${ICONS.cloud}</span>
-        <span class="text-[11px] sm:text-xs font-bold" style="color:var(--g-text)">Đồng bộ</span>
-      </button>
-    </div>
-
-    ${!state.patients.length ? `<section class="phcn-card p-5 space-y-3.5" style="background:linear-gradient(180deg,#ffffff 0%,#eef2ff 100%);border-color:var(--g-border-strong)">
-      <div>
-        <div class="font-extrabold text-sm sm:text-base" style="color:var(--g-primary)">Bắt đầu trong 30 giây</div>
-        <div class="text-xs mt-0.5" style="color:var(--g-text-2)">Thêm bệnh nhân đầu tiên hoặc dùng thử với 2 hồ sơ mẫu.</div>
+    ${!state.patients.length ? `<section class="phcn-card p-5 space-y-3.5 text-center" style="border-color:rgba(45,212,191,0.35)">
+      <div class="font-extrabold text-sm sm:text-base text-white">Bắt đầu ngay trong 30 giây</div>
+      <div class="text-xs" style="color:var(--g-muted)">Thêm bệnh nhân đầu tiên hoặc nạp 2 hồ sơ mẫu để trải nghiệm giao diện mới.</div>
+      <div class="flex justify-center flex-wrap gap-2">
+        <button type="button" onclick="openNewPatientForm()" class="tap px-4 rounded-full phcn-btn-primary text-xs font-extrabold">+ Thêm bệnh nhân</button>
+        <button type="button" onclick="loadDemo()" class="tap px-4 rounded-full phcn-btn-soft text-xs font-bold">Nạp dữ liệu mẫu</button>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="openNewPatientForm()" class="tap px-4 rounded-xl phcn-btn-primary text-xs font-bold">+ Thêm bệnh nhân</button>
-        <button type="button" onclick="loadDemo()" class="tap px-4 rounded-xl bg-white border border-[var(--g-border-strong)] text-xs font-bold" style="color:var(--g-primary)">Nạp dữ liệu mẫu</button>
-      </div>
-    </section>` : ''}
-
-    ${due.length ? `<section class="space-y-2.5">
-      <div class="flex items-center justify-between gap-2 px-1">
-        <h2 class="inline-flex items-center gap-1.5 font-extrabold text-sm" style="color:#b45309;">${ICONS.bell}<span>Cần test lại (${due.length})</span></h2>
-        ${due.length > 3 ? `<button type="button" onclick="homeShowAllDue=!homeShowAllDue; render();" class="text-xs font-bold" style="color:var(--g-primary);">${homeShowAllDue?'Thu gọn':'Xem hết'}</button>` : ''}
-      </div>
-      <div class="space-y-2">
-        ${shownDue.map(p => renderHomePatientCard(p, 'due')).join('')}
-      </div>
-    </section>` : ''}
-
-    <section class="space-y-2.5">
-      <div class="grid grid-cols-3 gap-2.5">
-        ${[
-          ['new', '#4f46e5'],
-          ['due', '#d97706'],
-          ['discharged', '#64748b'],
-        ].map(([st, dotCol]) => {
-          const active = homeStatusPanel === st;
-          return `
-          <button type="button" onclick="homeStatusPanel = homeStatusPanel==='${st}' ? '' : '${st}'; render();" class="phcn-card p-3.5 text-left space-y-1.5 transition" style="${active?'border-color:var(--g-primary);box-shadow:0 0 0 2.5px rgba(79,70,229,0.16);background:var(--g-soft);':''}">
-            <div class="flex items-center justify-between gap-1">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold" style="color:${dotCol}"><span class="w-2 h-2 rounded-full shrink-0" style="background:${dotCol}"></span><span class="truncate">${STATUS_META[st].label}</span></span>
-              <span class="text-[10px] font-bold" style="color:var(--g-muted)">${active?'▲':'▾'}</span>
-            </div>
-            <div class="mono text-2xl font-extrabold leading-none" style="color:var(--g-text)">${counts[st]}</div>
-          </button>`;
-        }).join('')}
-      </div>
-
-      ${homeStatusPanel ? `<div class="space-y-2 pt-1">
-        <div class="flex items-center justify-between px-1">
-          <span class="text-xs font-bold" style="color:var(--g-text-2)">${STATUS_META[homeStatusPanel].label} (${panelList.length})</span>
-          <button type="button" onclick="homeStatusPanel=''; render();" class="text-xs font-bold" style="color:var(--g-primary)">Đóng</button>
+    </section>` : `<section class="space-y-2.5">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest" style="color:var(--g-muted)">${homeStatusPanel ? `${STATUS_META[homeStatusPanel].label} (${feedList.length})` : `Danh sách bệnh nhân (${feedList.length})`}</h2>
+        <div class="flex items-center gap-3">
+          ${homeStatusPanel ? `<button type="button" onclick="homeStatusPanel=''; render();" class="text-xs font-bold" style="color:var(--g-primary)">Xem tất cả</button>` : ''}
+          ${feedList.length > 6 ? `<button type="button" onclick="homeShowAllDue=!homeShowAllDue; render();" class="text-xs font-bold" style="color:var(--g-primary)">${homeShowAllDue ? 'Thu gọn' : 'Xem hết'}</button>` : ''}
         </div>
-        ${panelList.length
-          ? `<div class="space-y-2">${panelList.map(p => renderHomePatientCard(p, homeStatusPanel)).join('')}</div>`
-          : `<div class="phcn-card text-xs text-center py-5" style="color:var(--g-muted)">Chưa có bệnh nhân ở trạng thái này.</div>`}
-      </div>` : ''}
-    </section>
+      </div>
+      ${shownFeed.length
+        ? `<div class="space-y-2.5">${shownFeed.map(p => renderHomePatientCard(p, getEffectiveStatus(p))).join('')}</div>`
+        : `<div class="phcn-card p-6 text-center text-xs" style="color:var(--g-muted)">Chưa có bệnh nhân ở trạng thái này.</div>`}
+    </section>`}
   </div>`;
 }
 
@@ -3092,9 +3133,9 @@ function viewDaily() {
               ${therapists.map(k => {
                 const isAct = dailyActiveTherapist === k;
                 const safeK = esc(k).replace(/'/g, "\\'");
-                return `<span class="inline-flex items-center rounded-full border text-xs font-semibold overflow-hidden" style="background:${isAct?'var(--g-primary)':'var(--g-bg)'};border-color:${isAct?'var(--g-primary)':'var(--g-border-strong)'};color:${isAct?'#ffffff':'var(--g-text)'}">
+                return `<span class="inline-flex items-center rounded-full border text-xs font-semibold overflow-hidden" style="background:${isAct?'rgba(16,185,129,0.22)':'rgba(15,23,42,0.85)'};border-color:${isAct?'#2dd4bf':'var(--g-border)'};color:${isAct?'#5eead4':'var(--g-text)'}">
                   <button type="button" onclick="setDailyActiveTherapist('${safeK}')" class="px-2.5 py-1.5 font-bold">${esc(k)}</button>
-                  <button type="button" onclick="deleteTherapistName('${safeK}')" title="Xóa ${esc(k)}" class="px-2 py-1.5 font-extrabold border-l" style="border-color:${isAct?'rgba(255,255,255,0.3)':'var(--g-border)'};color:${isAct?'#fecaca':'#b91c1c'}">✕</button>
+                  <button type="button" onclick="deleteTherapistName('${safeK}')" title="Xóa ${esc(k)}" class="px-2 py-1.5 font-extrabold border-l" style="border-color:rgba(148,163,184,0.22);color:#fb7185">✕</button>
                 </span>`;
               }).join('')}
             </div>` : `<div class="text-[11px]" style="color:var(--g-muted)">Chưa có tên KTV nào. Nhập tên ở ô trên rồi bấm <strong>+ Thêm</strong>.</div>`}
@@ -3104,14 +3145,14 @@ function viewDaily() {
 
       <div class="grid grid-cols-4 gap-2">
         ${[
-          ['all', 'Tổng BN', counts.all, 'var(--g-text)', 'var(--g-bg)', '#64748b'],
-          ['pending', 'Chưa tập', counts.pending, '#0369a1', '#f0f9ff', '#0284c7'],
-          ['done', 'Đã tập', counts.done, '#15803d', '#ecfdf5', '#15803d'],
-          ['rest', 'Nghỉ tập', counts.rest, '#b45309', '#fffbeb', '#d97706'],
+          ['all', 'Tổng BN', counts.all, '#f8fafc', 'rgba(148,163,184,0.14)', '#94a3b8'],
+          ['pending', 'Chưa tập', counts.pending, '#38bdf8', 'rgba(56,189,248,0.14)', '#38bdf8'],
+          ['done', 'Đã tập', counts.done, '#34d399', 'rgba(16,185,129,0.16)', '#10b981'],
+          ['rest', 'Nghỉ tập', counts.rest, '#fbbf24', 'rgba(245,158,11,0.15)', '#f59e0b'],
         ].map(([k, lbl, cnt, col, bg, dot]) => {
           const active = dailyStatusFilter === k;
-          return `<button type="button" onclick="dailyStatusFilter='${k}'; render();" class="p-2.5 rounded-xl border text-center transition" style="background:${active?bg:'#ffffff'};border-color:${active?dot:'var(--g-border)'};${active?'box-shadow:0 0 0 2px rgba(79,70,229,0.14);':''}">
-            <div class="inline-flex items-center justify-center gap-1 text-[11px] font-bold" style="color:${col}"><span class="w-1.5 h-1.5 rounded-full" style="background:${dot}"></span>${lbl}</div>
+          return `<button type="button" onclick="dailyStatusFilter='${k}'; render();" class="p-2.5 rounded-xl border text-center transition" style="background:${active?bg:'rgba(13,22,40,0.82)'};border-color:${active?dot:'var(--g-border)'};${active?'box-shadow:0 0 16px rgba(45,212,191,0.18);':''}">
+            <div class="inline-flex items-center justify-center gap-1 text-[11px] font-bold" style="color:${col}"><span class="w-1.5 h-1.5 rounded-full" style="background:${dot};box-shadow:0 0 6px ${dot}"></span>${lbl}</div>
             <div class="mono text-lg sm:text-xl font-extrabold mt-0.5" style="color:${col}">${cnt}</div>
           </button>`;
         }).join('')}
@@ -3339,9 +3380,9 @@ function viewPatients() {
             ${therapists.map(k => {
               const safeK = esc(k).replace(/'/g, "\\'");
               const sel = pfDraft.assignedTherapist === k;
-              return `<span class="inline-flex items-center rounded-full border text-[11px] font-semibold overflow-hidden" style="background:${sel?'var(--g-primary)':'var(--g-soft)'};border-color:${sel?'var(--g-primary)':'var(--g-border)'};color:${sel?'#ffffff':'var(--g-primary)'}">
+              return `<span class="inline-flex items-center rounded-full border text-[11px] font-semibold overflow-hidden" style="background:${sel?'rgba(16,185,129,0.22)':'rgba(15,23,42,0.85)'};border-color:${sel?'#2dd4bf':'var(--g-border)'};color:${sel?'#5eead4':'var(--g-text-2)'}">
                 <button type="button" onclick="pfDraft.assignedTherapist='${safeK}'; render();" class="px-2.5 py-1 font-semibold">${esc(k)}</button>
-                <button type="button" onclick="deleteTherapistName('${safeK}')" title="Xóa ${esc(k)}" class="px-1.5 py-1 font-bold border-l" style="border-color:${sel?'rgba(255,255,255,0.3)':'var(--g-border)'};color:${sel?'#fecaca':'#b91c1c'}">✕</button>
+                <button type="button" onclick="deleteTherapistName('${safeK}')" title="Xóa ${esc(k)}" class="px-1.5 py-1 font-bold border-l" style="border-color:rgba(148,163,184,0.22);color:#fb7185">✕</button>
               </span>`;
             }).join('')}
           </div>` : ''}
@@ -3459,9 +3500,9 @@ function viewPatients() {
         const dLeft = eff !== 'discharged' ? daysUntilStr(p.retestDate) : null;
         const expanded = ptExpandedId === p.id;
         const avStyle = eff === 'due'
-          ? 'background:#fef3c7;color:#b45309;border-color:#fde68a'
+          ? 'color:#fbbf24;border-color:rgba(251,191,36,0.75);box-shadow:0 0 14px rgba(245,158,11,0.28)'
           : eff === 'discharged'
-            ? 'background:#f1f5f9;color:#475569;border-color:#cbd5e1'
+            ? 'color:#94a3b8;border-color:rgba(148,163,184,0.4);box-shadow:none'
             : '';
         const metaParts = [
           p.conditionText || cond.short,
@@ -3476,7 +3517,7 @@ function viewPatients() {
               <div class="pt-avatar shrink-0" style="${avStyle}">${esc(ptInitials(p.name))}</div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 min-w-0">
-                  <span class="font-extrabold text-sm sm:text-[15px] truncate" style="color:var(--g-text)">${esc(p.name)}</span>
+                  <span class="font-extrabold text-sm sm:text-[15px] truncate text-white">${esc(p.name)}</span>
                   ${p.age ? `<span class="text-xs font-medium shrink-0" style="color:var(--g-muted)">${p.age}t</span>` : ''}
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${STATUS_META[eff].cls}">${STATUS_META[eff].label}</span>
                 </div>
@@ -3484,8 +3525,8 @@ function viewPatients() {
               </div>
             </button>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="startQuickTestForPatient('${p.id}')" class="h-9 px-3 rounded-xl phcn-btn-primary text-xs font-bold inline-flex items-center gap-1">${ICONS.play}<span>Test ngay</span></button>
-              <button type="button" onclick="ptExpandedId = ptExpandedId==='${p.id}' ? '' : '${p.id}'; render();" aria-label="Mở chi tiết hồ sơ" class="h-9 px-2.5 rounded-xl phcn-btn-outline text-xs font-bold">${expanded ? '▲' : '⋯'}</button>
+              <button type="button" onclick="startQuickTestForPatient('${p.id}')" class="h-9 px-3.5 rounded-full phcn-btn-primary text-xs font-extrabold inline-flex items-center gap-1"><span>Test ngay</span></button>
+              <button type="button" onclick="ptExpandedId = ptExpandedId==='${p.id}' ? '' : '${p.id}'; render();" aria-label="Mở chi tiết hồ sơ" class="h-9 w-9 rounded-full phcn-btn-outline text-xs font-bold inline-flex items-center justify-center">${expanded ? '▲' : '⋯'}</button>
             </div>
           </div>
 
@@ -3498,11 +3539,11 @@ function viewPatients() {
 
           ${expanded ? `<div class="pt-3 border-t border-[var(--g-border)] space-y-3 text-xs">
             <div class="space-y-1" style="color:var(--g-text-2)">
-              ${grp?.name ? `<div><span style="color:var(--g-muted)">Nhóm bệnh:</span> <strong>${esc(grp.name)}</strong></div>` : ''}
+              ${grp?.name ? `<div><span style="color:var(--g-muted)">Nhóm bệnh:</span> <strong class="text-white">${esc(grp.name)}</strong></div>` : ''}
               ${p.dx ? `<div><span style="color:var(--g-muted)">Chẩn đoán:</span> ${esc(p.dx)}</div>` : ''}
               ${p.address ? `<div class="inline-flex items-center gap-1">${ICONS.mapPin}<span>${esc(p.address)}</span></div>` : ''}
               ${fxParts.length ? `<div class="mt-1 px-2.5 py-1.5 rounded-xl" style="background:var(--g-soft)"><strong>Gãy xương:</strong> ${esc(fxParts.join(' · '))}</div>` : ''}
-              ${p.retestDate && eff !== 'discharged' ? `<div class="font-semibold" style="color:${eff==='due'?'#b45309':'var(--g-muted)'}">Hẹn test lại: <span class="mono">${esc(p.retestDate)}</span>${dLeft!==null?(dLeft>0?` (còn ${dLeft} ngày)`:dLeft===0?' (hôm nay)':` (quá ${Math.abs(dLeft)} ngày)`):''}</div>` : ''}
+              ${p.retestDate && eff !== 'discharged' ? `<div class="font-semibold" style="color:${eff==='due'?'#fbbf24':'var(--g-muted)'}">Hẹn test lại: <span class="mono">${esc(p.retestDate)}</span>${dLeft!==null?(dLeft>0?` (còn ${dLeft} ngày)`:dLeft===0?' (hôm nay)':` (quá ${Math.abs(dLeft)} ngày)`):''}</div>` : ''}
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5">
@@ -3513,7 +3554,7 @@ function viewPatients() {
               ${eff !== 'discharged'
                 ? `<button type="button" onclick="setPtStatus('${p.id}','discharged')" class="h-8 px-3 rounded-xl phcn-btn-outline text-xs font-medium">Ra viện</button>`
                 : `<button type="button" onclick="setPtStatus('${p.id}','new')" class="h-8 px-3 rounded-xl phcn-btn-soft text-xs font-bold">Tái khám</button>`}
-              <button type="button" onclick="delPatient('${p.id}')" class="h-8 px-3 rounded-xl text-xs font-semibold ml-auto" style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;">Xóa</button>
+              <button type="button" onclick="delPatient('${p.id}')" class="h-8 px-3 rounded-xl text-xs font-semibold ml-auto phcn-danger-btn">Xóa</button>
             </div>
 
             ${recs.length ? `<div class="pt-2 border-t border-[var(--g-border)] space-y-1.5">
@@ -3573,7 +3614,7 @@ function viewConditions() {
     ${condTab==='tests' ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${tests.map(renderTestCard).join('')}</div>` : ''}
 
     ${condTab==='exams' ? `<div class="space-y-2.5">
-      ${!pt ? `<div class="p-3.5 rounded-2xl text-xs border" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">Chọn bệnh nhân từ mục <strong>Bệnh nhân → Nghiệm pháp</strong> để lưu kết quả Âm tính / Dương tính vào hồ sơ.</div>` : ''}
+      ${!pt ? `<div class="p-3.5 rounded-2xl text-xs border" style="background:rgba(245,158,11,0.12);border-color:rgba(251,191,36,0.34);color:#fcd34d;">Chọn bệnh nhân từ mục <strong>Bệnh nhân → Nghiệm pháp</strong> để lưu kết quả Âm tính / Dương tính vào hồ sơ.</div>` : ''}
       ${c.clinicalTests.map(ex => {
         const cur = ptChecks[ex.id] || '';
         return `<div class="phcn-card p-4 space-y-2">
@@ -3590,7 +3631,7 @@ function viewConditions() {
     </div>` : ''}
 
     ${condTab==='exercises' ? `<div class="space-y-2.5">
-      <div class="p-3.5 rounded-2xl text-xs border" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">Bài tập tham khảo chung theo bệnh lý; cần cá thể hóa theo chỉ định của bác sĩ/KTV và dừng nếu đau nhói, tê lan, chóng mặt hoặc khó thở tăng.</div>
+      <div class="p-3.5 rounded-2xl text-xs border" style="background:rgba(245,158,11,0.12);border-color:rgba(251,191,36,0.34);color:#fcd34d;">Bài tập tham khảo chung theo bệnh lý; cần cá thể hóa theo chỉ định của bác sĩ/KTV và dừng nếu đau nhói, tê lan, chóng mặt hoặc khó thở tăng.</div>
       ${c.exercises.map((e, i) => `<div class="phcn-card p-4 space-y-1.5">
         <div class="flex items-start justify-between gap-2">
           <div class="font-extrabold text-sm" style="color:var(--g-text)"><span class="mono mr-1.5" style="color:var(--g-primary)">${i+1}.</span>${esc(e.name)}</div>
@@ -3602,7 +3643,7 @@ function viewConditions() {
 
     ${condTab==='icf' ? `<div class="phcn-card p-4 sm:p-5 space-y-3.5 text-xs">
       <div class="font-extrabold text-sm sm:text-base" style="color:var(--g-text)">Tóm tắt Lượng giá theo Khung ICF (WHO)</div>
-      ${!pt ? `<div class="p-3 rounded-2xl border" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → 1. ICF</strong> để hệ thống tự lấy kết quả test và gợi ý điền.</div>` : (() => {
+      ${!pt ? `<div class="p-3 rounded-2xl border" style="background:rgba(245,158,11,0.12);border-color:rgba(251,191,36,0.34);color:#fcd34d;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → 1. ICF</strong> để hệ thống tự lấy kết quả test và gợi ý điền.</div>` : (() => {
         const ins = buildPatientIcfInsights(pt);
         const hasAny = ins.summaryRows.length > 0;
         return `
@@ -3645,7 +3686,7 @@ function viewConditions() {
 
     ${condTab==='goals' ? `<div class="phcn-card p-4 sm:p-5 space-y-3.5 text-xs">
       <div class="font-extrabold text-sm sm:text-base" style="color:var(--g-text)">Mục tiêu Phục hồi chức năng (PHCN)</div>
-      ${!pt ? `<div class="p-3 rounded-2xl border" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → 3. Mục tiêu</strong> để lưu mục tiêu riêng cho người bệnh.</div>` : `
+      ${!pt ? `<div class="p-3 rounded-2xl border" style="background:rgba(245,158,11,0.12);border-color:rgba(251,191,36,0.34);color:#fcd34d;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → 3. Mục tiêu</strong> để lưu mục tiêu riêng cho người bệnh.</div>` : `
         <div class="space-y-1.5">
           <label class="block font-bold" style="color:var(--g-text)">Mục tiêu ngắn hạn (1–2 tuần / đến lần test lại)
             <textarea rows="3" oninput="setGoal('${pt.id}','shortTerm',this.value)" placeholder="VD: Giảm đau khi vận động xuống ≤ 3/10, gập gối đạt ≥ 90°..." class="phcn-input w-full p-2.5 mt-1 font-normal">${esc(goals.shortTerm||'')}</textarea></label>
@@ -3667,7 +3708,7 @@ function viewConditions() {
     </div>` : ''}
 
     ${condTab==='logs' ? `<div class="space-y-3 text-xs">
-      ${!pt ? `<div class="phcn-card p-4 border" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → Nhật ký</strong> để ghi nhận từng ngày tập cho đến lần test lại.</div>` : (() => {
+      ${!pt ? `<div class="phcn-card p-4 border" style="background:rgba(245,158,11,0.12);border-color:rgba(251,191,36,0.34);color:#fcd34d;">Vui lòng chọn bệnh nhân từ mục <strong>Bệnh nhân → Nhật ký</strong> để ghi nhận từng ngày tập cho đến lần test lại.</div>` : (() => {
         if (!logDraft || logDraft.pid !== pt.id) {
           logDraft = { pid: pt.id, date: todayStr(), status: 'done', therapist: evaluator || '', content: '', painAfter: '', note: '' };
         }
@@ -3725,7 +3766,7 @@ function viewConditions() {
                 ${l.therapist ? `<span class="text-[11px] font-semibold" style="color:var(--g-primary)">${esc(l.therapist)}</span>` : ''}
                 ${l.painAfter!=='' && l.painAfter!==undefined ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:var(--g-bg);color:var(--g-text-2)">Đau ${esc(l.painAfter)}/10</span>` : ''}
               </div>
-              <button type="button" onclick="delDailyLog('${pt.id}','${l.id}')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg" style="background:#fef2f2;color:#b91c1c;">Xóa</button>
+              <button type="button" onclick="delDailyLog('${pt.id}','${l.id}')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg phcn-danger-btn">Xóa</button>
             </div>
             ${l.content ? `<div style="color:var(--g-text)">${esc(l.content)}</div>` : ''}
             ${l.note ? `<div class="text-[11px]" style="color:var(--g-muted)">Ghi chú: ${esc(l.note)}</div>` : ''}
@@ -3794,7 +3835,7 @@ function viewTest() {
   const nextTestsHtml = renderNextTestsCard(selectedPtId, t.id);
   const sumHtml = `<div class="space-y-3">
     <div class="phcn-card overflow-hidden">
-      <div class="p-4 space-y-2" style="background:linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);border-bottom:1px solid var(--g-border)">
+      <div class="p-4 space-y-2" style="background:linear-gradient(180deg, rgba(16,185,129,0.14) 0%, rgba(17,27,46,0.4) 100%);border-bottom:1px solid var(--g-border)">
         <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-muted)">
           <span>Kết quả lượng giá</span>
           <span class="mono px-2 py-0.5 rounded-full bg-white border border-[var(--g-border)]" style="color:var(--g-primary)">${res.ans}${res.total?'/'+res.total:''}</span>
@@ -3880,12 +3921,12 @@ function viewTest() {
     </div>`;
   } else if (t.kind === 'pain') {
     const painBtnStyle = (n, active) => {
-      if (!active) return 'background:#ffffff;color:var(--g-text);border:1.5px solid var(--g-border);';
-      if (n <= 3) return 'background:#15803d;color:#ffffff;border:1.5px solid #15803d;box-shadow:0 2px 6px rgba(21,128,61,0.28);';
-      if (n <= 6) return 'background:#d97706;color:#ffffff;border:1.5px solid #d97706;box-shadow:0 2px 6px rgba(217,119,6,0.28);';
-      return 'background:#dc2626;color:#ffffff;border:1.5px solid #dc2626;box-shadow:0 2px 6px rgba(220,38,38,0.28);';
+      if (!active) return 'background:rgba(13,22,40,0.88);color:#e2e8f0;border:1.5px solid rgba(148,163,184,0.22);';
+      if (n <= 3) return 'background:#10b981;color:#03201e;border:1.5px solid #34d399;box-shadow:0 0 14px rgba(16,185,129,0.45);';
+      if (n <= 6) return 'background:#f59e0b;color:#1c1917;border:1.5px solid #fbbf24;box-shadow:0 0 14px rgba(245,158,11,0.45);';
+      return 'background:#f43f5e;color:#ffffff;border:1.5px solid #fb7185;box-shadow:0 0 14px rgba(244,63,94,0.45);';
     };
-    const painTint = (n) => n <= 3 ? 'background:#ecfdf5;border-color:#a7f3d0;color:#14532d' : n <= 6 ? 'background:#fffbeb;border-color:#fde68a;color:#92400e' : 'background:#fef2f2;border-color:#fecaca;color:#991b1b';
+    const painTint = (n) => n <= 3 ? 'background:rgba(16,185,129,0.14);border-color:rgba(52,211,153,0.4);color:#34d399' : n <= 6 ? 'background:rgba(245,158,11,0.14);border-color:rgba(251,191,36,0.42);color:#fbbf24' : 'background:rgba(244,63,94,0.14);border-color:rgba(251,113,133,0.42);color:#fb7185';
     body = `<div class="space-y-3">
       <div class="phcn-card p-4 space-y-2.5 text-xs">
         <label class="block font-bold" style="color:var(--g-text)">Vị trí đau (tùy chọn)<input value="${esc(responses.loc||'')}" oninput="responses.loc=this.value" placeholder="Chọn gợi ý hoặc tự nhập..." class="phcn-input w-full tap px-3 mt-1 font-normal" /></label>
@@ -3945,13 +3986,13 @@ function viewTest() {
         if (isCollapsed) {
           return `<div class="phcn-card px-4 py-3 flex items-center justify-between gap-2.5" style="background:var(--g-soft);border-color:var(--g-border-strong)">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-white" style="background:var(--g-primary)">${ICONS.check}</span>
+              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,#10b981,#06b6d4);color:#03201e">${ICONS.check}</span>
               <div class="min-w-0">
                 <div class="text-xs font-bold truncate" style="color:var(--g-text)"><span class="mono mr-1" style="color:var(--g-primary)">${esc(key)}.</span>${esc(it[1])}</div>
                 <div class="text-xs font-semibold truncate mt-0.5" style="color:var(--g-primary)">${esc(chosenLabel)}</div>
               </div>
             </div>
-            <button type="button" onclick="expandedItems['${key}']=true; render();" class="px-3 py-1.5 rounded-lg bg-white border border-[var(--g-border)] text-xs font-bold shrink-0" style="color:var(--g-text-2)">Sửa</button>
+            <button type="button" onclick="expandedItems['${key}']=true; render();" class="px-3 py-1.5 rounded-lg phcn-btn-outline text-xs font-bold shrink-0">Sửa</button>
           </div>`;
         }
         return `<div class="phcn-card p-4 space-y-2.5">
@@ -3967,8 +4008,8 @@ function viewTest() {
             ${it[3].map(o => {
               const sel = cur !== undefined && cur !== '' && cur !== 'skip' && String(cur) === String(o[0]);
               return `<button type="button" onclick="responses['${key}']=${o[0]}; delete expandedItems['${key}']; render();" class="opt-card ${sel?'opt-card-sel':''} w-full text-left px-3.5 py-2.5 flex items-start gap-3 text-xs sm:text-sm">
-                <span class="mt-0.5 w-5 h-5 rounded-full shrink-0 flex items-center justify-center transition" style="${sel?'background:var(--g-primary);color:#ffffff;border:1.5px solid var(--g-primary);':'background:#ffffff;border:1.5px solid var(--g-border-strong);'}">${sel?ICONS.check:''}</span>
-                <span class="flex-1 leading-snug ${sel?'font-bold':'font-medium'}">${esc(o[1])}</span>
+                <span class="mt-0.5 w-5 h-5 rounded-full shrink-0 flex items-center justify-center transition" style="${sel?'background:linear-gradient(135deg,#10b981,#06b6d4);color:#03201e;border:1.5px solid #34d399;':'background:rgba(7,13,25,0.7);border:1.5px solid rgba(148,163,184,0.38);'}">${sel?ICONS.check:''}</span>
+                <span class="flex-1 leading-snug ${sel?'font-bold text-white':'font-medium'}">${esc(o[1])}</span>
               </button>`;
             }).join('')}
           </div>
@@ -4081,7 +4122,7 @@ function viewCompare() {
       </div>
       ${cq && matchedPts.length ? `<div class="flex flex-wrap gap-1.5">
         ${matchedPts.slice(0, 8).map(p => `<button type="button" onclick="selectedPtId='${p.id}'; compareSearch=''; render();" class="px-3 py-1 rounded-full text-xs font-bold ${p.id===pid?'phcn-chip-active':'phcn-btn-soft'}">${esc(p.name)}</button>`).join('')}
-      </div>` : (cq && !matchedPts.length ? `<div class="text-xs px-1" style="color:#b45309">Không tìm thấy bệnh nhân khớp “${esc(compareSearch)}”.</div>` : '')}
+      </div>` : (cq && !matchedPts.length ? `<div class="text-xs px-1" style="color:#fbbf24">Không tìm thấy bệnh nhân khớp “${esc(compareSearch)}”.</div>` : '')}
       <select onchange="selectedPtId=this.value; render();" class="phcn-input w-full tap px-3 text-sm font-semibold">
         ${pool.map(p=>`<option value="${p.id}" ${p.id===pid?'selected':''}>${esc(p.name)} (${esc(p.conditionText||getCondition(p.conditionId).short)})</option>`).join('')}
       </select>
@@ -4095,28 +4136,32 @@ function viewCompare() {
       const path=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
       const areaPath = pts.length > 1 ? `${path} L${pts[pts.length-1].x.toFixed(1)},${H-P} L${pts[0].x.toFixed(1)},${H-P} Z` : '';
       return `<div class="grid grid-cols-3 gap-2.5 text-center">
-        <div class="phcn-card p-3.5"><div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-muted)">Trước</div><div class="mono font-extrabold text-lg mt-1" style="color:var(--g-text)">${esc(first.res.display)}</div></div>
-        <div class="phcn-card p-3.5"><div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-muted)">Sau</div><div class="mono font-extrabold text-lg mt-1" style="color:var(--g-text)">${esc(last.res.display)}</div></div>
+        <div class="phcn-card p-3.5"><div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-muted)">Trước</div><div class="mono font-extrabold text-lg mt-1 text-white">${esc(first.res.display)}</div></div>
+        <div class="phcn-card p-3.5"><div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-muted)">Sau</div><div class="mono font-extrabold text-lg mt-1 text-white">${esc(last.res.display)}</div></div>
         <div class="phcn-card p-3.5" style="background:var(--g-soft);border-color:var(--g-border-strong)"><div class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--g-primary)">Thay đổi (Δ)</div><div class="mono font-extrabold text-lg mt-1" style="color:var(--g-primary)">${delta>0?'+':''}${delta}</div></div>
       </div>
       <div class="phcn-card p-4">
-        <div class="font-extrabold text-sm sm:text-base mb-2" style="color:var(--g-text)">${esc(tDef?.nameVi||tid)}</div>
+        <div class="font-extrabold text-sm sm:text-base mb-2 text-white">${esc(tDef?.nameVi||tid)}</div>
         <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
           <defs>
             <linearGradient id="phcnArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+              <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="phcnLine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
             </linearGradient>
           </defs>
-          <line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="#e2e8f0" stroke-width="1.5"/>
-          <line x1="${P}" y1="${P}" x2="${P}" y2="${H-P}" stroke="#e2e8f0" stroke-width="1.5"/>
-          <text x="${P-8}" y="${P+4}" text-anchor="end" fill="#64748b" font-size="12">${maxY}</text>
-          <text x="${P-8}" y="${H-P+4}" text-anchor="end" fill="#64748b" font-size="12">${minY}</text>
+          <line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="rgba(148,163,184,0.22)" stroke-width="1.5"/>
+          <line x1="${P}" y1="${P}" x2="${P}" y2="${H-P}" stroke="rgba(148,163,184,0.22)" stroke-width="1.5"/>
+          <text x="${P-8}" y="${P+4}" text-anchor="end" fill="#8ea3bf" font-size="12">${maxY}</text>
+          <text x="${P-8}" y="${H-P+4}" text-anchor="end" fill="#8ea3bf" font-size="12">${minY}</text>
           ${areaPath ? `<path d="${areaPath}" fill="url(#phcnArea)"/>` : ''}
-          <path d="${path}" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          ${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#4f46e5" stroke="#fff" stroke-width="2.5"/>
-            <text x="${p.x}" y="${p.y-11}" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">${p.s.res.score}</text>
-            <text x="${p.x}" y="${H-10}" text-anchor="middle" fill="#64748b" font-size="11">${new Date(p.s.at).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})}</text>`).join('')}
+          <path d="${path}" fill="none" stroke="url(#phcnLine)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          ${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#2dd4bf" stroke="#0b1324" stroke-width="2.5"/>
+            <text x="${p.x}" y="${p.y-11}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">${p.s.res.score}</text>
+            <text x="${p.x}" y="${H-10}" text-anchor="middle" fill="#8ea3bf" font-size="11">${new Date(p.s.at).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})}</text>`).join('')}
         </svg>
       </div>`;
     })()}

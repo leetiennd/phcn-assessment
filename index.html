@@ -88,12 +88,11 @@
           <span class="block text-[11px] truncate" style="color:var(--g-muted)">Lượng giá • Tập hằng ngày</span>
         </span>
       </button>
-      <div class="flex items-center gap-1 shrink-0">
-        <button id="plan-pill" onclick="openBizModal('pricing')" title="Gói dịch vụ & Cài đặt phòng khám" class="text-[11px] sm:text-xs px-2 py-1.5 rounded-full font-extrabold shrink-0 phcn-btn-primary shadow-sm active:scale-95 transition">💎 Pro</button>
-        <button id="font-pill" onclick="toggleLargeText()" title="Bật/tắt chữ lớn dễ đọc" class="text-xs px-2 py-1.5 rounded-full font-extrabold shrink-0 phcn-btn-outline shadow-sm active:scale-95 transition">A+</button>
-        <button onclick="openHelpModal()" title="Hướng dẫn sử dụng nhanh" class="text-xs px-2 py-1.5 rounded-full font-bold shrink-0 phcn-btn-outline shadow-sm active:scale-95 transition">❓</button>
-        <button id="sync-pill" onclick="openSyncModal()" class="text-[11px] sm:text-xs px-2 py-1.5 rounded-full font-bold shrink-0 phcn-btn-soft shadow-sm active:scale-95 transition">☁️ Đồng bộ</button>
-        <button id="due-pill" onclick="openDueModal()" class="hidden text-[11px] sm:text-xs px-2 py-1.5 rounded-full font-bold shrink-0 st-due shadow-sm active:scale-95 transition"></button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="font-pill" onclick="toggleLargeText()" title="Bật/tắt chữ lớn dễ đọc" class="text-xs px-2.5 py-1.5 rounded-full font-extrabold shrink-0 phcn-btn-outline shadow-sm active:scale-95 transition">A+</button>
+        <button onclick="openHelpModal()" title="Hướng dẫn sử dụng nhanh" class="text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 phcn-btn-outline shadow-sm active:scale-95 transition">❓</button>
+        <button id="sync-pill" onclick="openSyncModal()" class="text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 phcn-btn-soft shadow-sm active:scale-95 transition">☁️ Đồng bộ</button>
+        <button id="due-pill" onclick="openDueModal()" class="hidden text-xs px-2.5 py-1.5 rounded-full font-bold shrink-0 st-due shadow-sm active:scale-95 transition"></button>
       </div>
     </header>
 
@@ -117,28 +116,6 @@
     <button data-nav="compare" onclick="go('compare')" class="bnav-tab flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-bold gap-0.5"><span class="text-base leading-none">📈</span><span>So sánh</span></button>
   </nav>
 
-  <!-- Commercial Plans, VietQR, Clinic Branding & Owner Admin Modal -->
-  <div id="biz-modal" onclick="if(event.target===this) closeBizModal();" class="no-print fixed inset-0 z-50 hidden bg-black/50 p-3 flex items-end sm:items-center justify-center">
-    <div class="w-full max-w-xl bg-white border border-[var(--g-border)] rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
-      <div class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0" style="background:var(--g-soft);border-color:var(--g-border)">
-        <strong class="text-sm" style="color:var(--g-text)">💎 Gói Pro / Phòng khám &amp; Thương hiệu PDF</strong>
-        <button onclick="closeBizModal()" class="px-3 py-1.5 rounded-lg bg-white border border-[var(--g-border)] text-xs font-bold" style="color:var(--g-text)">Đóng</button>
-      </div>
-      <div id="biz-modal-body" class="p-4 overflow-y-auto space-y-3.5 text-xs"></div>
-    </div>
-  </div>
-
-  <!-- Monthly KTV Payroll & Activity Report Modal -->
-  <div id="monthly-modal" onclick="if(event.target===this) closeMonthlyModal();" class="no-print fixed inset-0 z-50 hidden bg-black/50 p-3 flex items-end sm:items-center justify-center">
-    <div class="w-full max-w-2xl bg-white border border-[var(--g-border)] rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
-      <div class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0" style="background:var(--g-soft);border-color:var(--g-border)">
-        <strong class="text-sm" style="color:var(--g-text)">📊 Báo cáo Tháng &amp; Chấm công KTV</strong>
-        <button onclick="closeMonthlyModal()" class="px-3 py-1.5 rounded-lg bg-white border border-[var(--g-border)] text-xs font-bold" style="color:var(--g-text)">Đóng</button>
-      </div>
-      <div id="monthly-modal-body" class="p-4 overflow-y-auto space-y-3.5 text-xs"></div>
-    </div>
-  </div>
-
   <!-- Quick Help Modal -->
   <div id="help-modal" onclick="if(event.target===this) closeHelpModal();" class="no-print fixed inset-0 z-50 hidden bg-black/50 p-3 flex items-end sm:items-center justify-center">
     <div class="w-full max-w-lg bg-white border border-[var(--g-border)] rounded-2xl overflow-hidden shadow-2xl max-h-[88vh] flex flex-col">
@@ -156,12 +133,12 @@
           <div>Trên thẻ bệnh nhân, bấm <strong>1. Khung ICF</strong>, <strong>2. Test phù hợp</strong> hoặc <strong>3. Mục tiêu</strong>. Chấm xong bấm <strong>Lưu kết quả</strong>, hệ thống tự tính điểm và gợi ý bài test tiếp theo ngay bên dưới.</div>
         </div>
         <div class="p-3 rounded-xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
-          <div class="font-extrabold text-sm" style="color:var(--g-primary)">3. Chấm tập theo ngày &amp; Chấm công KTV</div>
-          <div>Vào <strong>📅 Lịch tập</strong>: chọn tên KTV, chạm <strong>✓ Chấm đã tập</strong> cho từng bệnh nhân. Cuối tháng bấm <strong>📊 Báo cáo tháng</strong> để tổng hợp số ca từng KTV và xuất file <strong>Excel / PDF</strong>.</div>
+          <div class="font-extrabold text-sm" style="color:var(--g-primary)">3. Chấm tập theo ngày &amp; KTV</div>
+          <div>Vào <strong>📅 Lịch tập</strong> ở thanh dưới cùng: chọn tên KTV của bạn, rồi chỉ cần <strong>1 chạm</strong> vào <strong>✓ Chấm đã tập</strong> cho từng bệnh nhân. Bấm <strong>+ Thêm / Xóa KTV</strong> để quản lý danh sách KTV trong khoa.</div>
         </div>
         <div class="p-3 rounded-xl border space-y-1" style="background:var(--g-bg);border-color:var(--g-border)">
-          <div class="font-extrabold text-sm" style="color:var(--g-primary)">4. Logo phòng khám, Chữ lớn &amp; Đồng bộ</div>
-          <div>• Bấm <strong>💎 Pro</strong> để gắn Logo phòng khám lên phiếu PDF hoặc nâng cấp gói.<br/>• Bấm <strong>A+</strong> để phóng to chữ; bấm <strong>☁️ Đồng bộ</strong> để dùng chung nhiều máy.</div>
+          <div class="font-extrabold text-sm" style="color:var(--g-primary)">4. Chữ lớn &amp; Đồng bộ nhiều máy</div>
+          <div>• Bấm nút <strong>A+</strong> trên góc phải để phóng to chữ cho dễ đọc.<br/>• Bấm nút <strong>☁️ Đồng bộ</strong> để liên kết dữ liệu giữa điện thoại, máy tính bảng và các KTV khác.</div>
         </div>
         <div class="grid grid-cols-2 gap-2 pt-1">
           <button type="button" onclick="closeHelpModal(); openNewPatientForm();" class="tap rounded-xl phcn-btn-primary text-xs font-bold">+ Thêm bệnh nhân</button>
@@ -1272,7 +1249,6 @@ function normalizeStateShape(d) {
     customMmt: [],
     therapists: [],
     therapistAddedAt: {},
-    clinic: { name: '', subtitle: '', address: '', phone: '', signer: '', logo: '', _updatedAt: 0 },
     deleted: { patients: {}, records: {}, logs: {}, therapists: {} },
     evaluator: '',
   };
@@ -1287,7 +1263,6 @@ function normalizeStateShape(d) {
   merged.customMmt = Array.isArray(merged.customMmt) ? merged.customMmt : [];
   merged.therapists = Array.isArray(merged.therapists) ? merged.therapists : [];
   merged.therapistAddedAt = merged.therapistAddedAt && typeof merged.therapistAddedAt === 'object' ? merged.therapistAddedAt : {};
-  merged.clinic = merged.clinic && typeof merged.clinic === 'object' ? { ...base.clinic, ...merged.clinic } : { ...base.clinic };
   const del = merged.deleted && typeof merged.deleted === 'object' ? merged.deleted : {};
   merged.deleted = {
     patients: del.patients && typeof del.patients === 'object' ? del.patients : {},
@@ -1572,10 +1547,6 @@ function smartMergeState(localRaw, remoteRaw) {
   // Clean up orphaned maps only if explicitly deleted
   Object.keys(icf).forEach(pid => { if (!validPtIds.has(pid) && del.patients[pid]) delete icf[pid]; });
 
-  const clinic = Number(R.clinic?._updatedAt || 0) > Number(L.clinic?._updatedAt || 0)
-    ? { ...L.clinic, ...R.clinic }
-    : { ...R.clinic, ...L.clinic };
-
   return {
     patients,
     records,
@@ -1587,708 +1558,9 @@ function smartMergeState(localRaw, remoteRaw) {
     customMmt,
     therapists,
     therapistAddedAt,
-    clinic,
     deleted: del,
     evaluator: L.evaluator || R.evaluator || '',
   };
-}
-
-// ================= COMMERCIALIZATION: PLANS, VIETQR, LICENSE, CLINIC PDF & MONTHLY PAYROLL =================
-const PLAN_KEY = 'phcn_plan_v1';
-const MERCHANT_KEY = 'phcn_merchant_v1';
-const FREE_PATIENT_LIMIT = 10;
-const VN_BANKS = [
-  ['970422', 'MB Bank'],
-  ['970436', 'Vietcombank'],
-  ['970407', 'Techcombank'],
-  ['970418', 'BIDV'],
-  ['970415', 'VietinBank'],
-  ['970416', 'ACB'],
-  ['970432', 'VPBank'],
-  ['970423', 'TPBank'],
-  ['970405', 'Agribank'],
-  ['970403', 'Sacombank'],
-  ['970448', 'OCB'],
-  ['970441', 'VIB'],
-];
-const PLANS = {
-  free: { id: 'free', name: 'Miễn phí', badge: 'Free', monthly: 0, yearly: 0, features: ['Đầy đủ 15 thang đo PHCN', 'Khung ICF & Mục tiêu PHCN', 'Lưu cục bộ trên 1 máy', `Tối đa ${FREE_PATIENT_LIMIT} bệnh nhân`] },
-  pro: { id: 'pro', name: 'KTV Pro', badge: '💎 Pro', monthly: 99000, yearly: 950000, features: ['Không giới hạn bệnh nhân', 'Đồng bộ 2–3 thiết bị', 'Bỏ watermark trên phiếu PDF', 'Xuất Excel chấm công tháng', 'Gắn tên & SĐT KTV lên PDF'] },
-  clinic: { id: 'clinic', name: 'Phòng khám', badge: '🏢 Phòng khám', monthly: 399000, yearly: 3800000, features: ['Tất cả quyền lợi KTV Pro', 'Không giới hạn KTV & máy dùng chung', 'Gắn Logo + Tên phòng khám lên mọi PDF', 'Bảng chấm công & tạm tính thù lao toàn bộ KTV', 'Hỗ trợ cài đồng bộ ưu tiên qua Zalo'] },
-};
-let planState = loadPlanState();
-let merchantCfg = loadMerchantCfg();
-let bizTab = 'pricing';
-let bizBillingCycle = 'monthly';
-let bizSelectedTier = 'clinic';
-let bizOrderCode = '';
-let bizKeyInput = '';
-let ownerUnlocked = false;
-let ownerPinInput = '';
-let ownerGenTier = 'clinic';
-let ownerGenDays = 30;
-let ownerLastKey = '';
-let clinicDraft = null;
-let merchantDraft = null;
-let monthlyYm = todayStr().slice(0, 7);
-let monthlyDept = 'all';
-let monthlyRate = (() => { try { return localStorage.getItem('phcn_rate_v1') || ''; } catch { return ''; } })();
-
-function loadPlanState() {
-  const def = { tier: 'free', expiresAt: '', trialUsed: false, licenseKey: '' };
-  try { const raw = localStorage.getItem(PLAN_KEY); if (raw) return { ...def, ...JSON.parse(raw) }; } catch {}
-  return def;
-}
-function savePlanState() { try { localStorage.setItem(PLAN_KEY, JSON.stringify(planState)); } catch {} }
-function loadMerchantCfg() {
-  const def = { bankBin: '970422', bankName: 'MB Bank', accountNo: '', accountName: '', zaloPhone: '', ownerPin: '2026' };
-  try { const raw = localStorage.getItem(MERCHANT_KEY); if (raw) return { ...def, ...JSON.parse(raw) }; } catch {}
-  return def;
-}
-function saveMerchantCfg() { try { localStorage.setItem(MERCHANT_KEY, JSON.stringify(merchantCfg)); } catch {} }
-
-function getActivePlanInfo() {
-  const t = planState.tier || 'free';
-  if (t === 'free') return { tier: 'free', active: false, daysLeft: 0, label: 'Miễn phí' };
-  if (planState.expiresAt === 'LIFE') {
-    return { tier: t, active: true, daysLeft: 9999, label: t === 'clinic' ? 'Phòng khám (Vĩnh viễn)' : 'KTV Pro (Vĩnh viễn)' };
-  }
-  const dLeft = daysUntilStr(planState.expiresAt);
-  if (dLeft !== null && dLeft >= 0) {
-    return { tier: t, active: true, daysLeft: dLeft, label: `${t === 'clinic' ? 'Phòng khám' : 'KTV Pro'} (còn ${dLeft} ngày)` };
-  }
-  return { tier: 'free', active: false, daysLeft: 0, expired: true, label: 'Hết hạn → Miễn phí' };
-}
-function hasProAccess() {
-  const info = getActivePlanInfo();
-  return info.active && (info.tier === 'pro' || info.tier === 'clinic');
-}
-function hasClinicAccess() {
-  const info = getActivePlanInfo();
-  return info.active && info.tier === 'clinic';
-}
-function updatePlanPill() {
-  const el = document.getElementById('plan-pill');
-  if (!el) return;
-  const info = getActivePlanInfo();
-  if (info.tier === 'clinic' && info.active) {
-    el.textContent = '🏢 Clinic';
-    el.className = 'text-[11px] sm:text-xs px-2 py-1.5 rounded-full font-extrabold shrink-0 st-tested shadow-sm active:scale-95 transition';
-  } else if (info.tier === 'pro' && info.active) {
-    el.textContent = '💎 Pro';
-    el.className = 'text-[11px] sm:text-xs px-2 py-1.5 rounded-full font-extrabold shrink-0 st-tested shadow-sm active:scale-95 transition';
-  } else {
-    el.textContent = '💎 Pro';
-    el.className = 'text-[11px] sm:text-xs px-2 py-1.5 rounded-full font-extrabold shrink-0 phcn-btn-primary shadow-sm active:scale-95 transition';
-  }
-}
-function fmtVnd(n) {
-  return Number(n || 0).toLocaleString('vi-VN') + 'đ';
-}
-function licenseChecksum(tierCode, expToken) {
-  const raw = `TESTPHCN#2026#${tierCode}#${expToken}#VN`;
-  let h = 2166136261;
-  for (let i = 0; i < raw.length; i++) {
-    h ^= raw.charCodeAt(i);
-    h = Math.imul(h, 16777619) >>> 0;
-  }
-  let h2 = 0x811c9dc5;
-  for (let i = raw.length - 1; i >= 0; i--) {
-    h2 ^= raw.charCodeAt(i) + i;
-    h2 = Math.imul(h2, 16777619) >>> 0;
-  }
-  return ((h.toString(36) + h2.toString(36)).toUpperCase().replace(/[^A-Z0-9]/g, '') + 'ABCDEF').slice(0, 6);
-}
-function generateLicenseKey(tier, days) {
-  const tierCode = tier === 'clinic' ? 'CLINIC' : 'PRO';
-  const expToken = days === 'LIFE' ? 'LIFE' : addDaysStr(Number(days) || 30).replace(/-/g, '');
-  const sig = licenseChecksum(tierCode, expToken);
-  return `PHCN-${tierCode}-${expToken}-${sig}`;
-}
-function verifyLicenseKey(rawKey) {
-  const clean = String(rawKey || '').trim().toUpperCase().replace(/\s+/g, '');
-  const m = clean.match(/^PHCN-(PRO|CLINIC)-(LIFE|\d{8})-([A-Z0-9]{6})$/);
-  if (!m) return { ok: false, err: 'Định dạng mã không hợp lệ (VD: PHCN-CLINIC-20270128-XXXXXX).' };
-  const [, tierCode, expToken, sig] = m;
-  if (licenseChecksum(tierCode, expToken) !== sig) return { ok: false, err: 'Mã kích hoạt không chính xác.' };
-  if (expToken !== 'LIFE') {
-    const iso = `${expToken.slice(0,4)}-${expToken.slice(4,6)}-${expToken.slice(6,8)}`;
-    const dLeft = daysUntilStr(iso);
-    if (dLeft === null || dLeft < 0) return { ok: false, err: `Mã kích hoạt đã hết hạn (${iso}).` };
-    return { ok: true, tier: tierCode === 'CLINIC' ? 'clinic' : 'pro', expiresAt: iso, key: clean };
-  }
-  return { ok: true, tier: tierCode === 'CLINIC' ? 'clinic' : 'pro', expiresAt: 'LIFE', key: clean };
-}
-function activateLicenseKey(raw) {
-  const res = verifyLicenseKey(raw || bizKeyInput);
-  if (!res.ok) return toast(res.err);
-  planState = { ...planState, tier: res.tier, expiresAt: res.expiresAt, licenseKey: res.key };
-  savePlanState();
-  bizKeyInput = '';
-  updatePlanPill();
-  toast(`🎉 Đã kích hoạt gói ${res.tier === 'clinic' ? 'Phòng khám' : 'KTV Pro'} thành công!`);
-  renderBizModalBody();
-  render();
-}
-function activateTrial14() {
-  if (planState.trialUsed) return toast('Máy này đã dùng gói dùng thử 14 ngày trước đó.');
-  planState = { ...planState, tier: 'clinic', expiresAt: addDaysStr(14), trialUsed: true, licenseKey: 'TRIAL-14D' };
-  savePlanState();
-  updatePlanPill();
-  toast('🎁 Đã mở khóa dùng thử gói Phòng khám miễn phí 14 ngày!');
-  renderBizModalBody();
-  render();
-}
-function getOrderCode(tier, cycle) {
-  if (!bizOrderCode) {
-    const suf = Math.random().toString(36).slice(2, 6).toUpperCase();
-    bizOrderCode = `PHCN ${tier === 'clinic' ? 'PK' : 'PRO'}${cycle === 'yearly' ? '1N' : '1T'} ${suf}`;
-  }
-  return bizOrderCode;
-}
-function openBizModal(tab) {
-  bizTab = tab || 'pricing';
-  bizOrderCode = '';
-  clinicDraft = { ...(state.clinic || {}) };
-  merchantDraft = { ...merchantCfg };
-  renderBizModalBody();
-  document.getElementById('biz-modal')?.classList.remove('hidden');
-}
-function closeBizModal() {
-  document.getElementById('biz-modal')?.classList.add('hidden');
-}
-function handleClinicLogoUpload(inputEl) {
-  const file = inputEl?.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const img = new Image();
-    img.onload = () => {
-      const maxDim = 220;
-      let w = img.width, h = img.height;
-      if (w > maxDim || h > maxDim) {
-        if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
-        else { w = Math.round(w * maxDim / h); h = maxDim; }
-      }
-      const cv = document.createElement('canvas');
-      cv.width = w; cv.height = h;
-      const ctx2 = cv.getContext('2d');
-      ctx2.drawImage(img, 0, 0, w, h);
-      const dataUrl = cv.toDataURL('image/png');
-      if (!clinicDraft) clinicDraft = { ...(state.clinic || {}) };
-      clinicDraft.logo = dataUrl;
-      renderBizModalBody();
-      toast('Đã tải logo lên! Bấm "Lưu thương hiệu phòng khám" để áp dụng.');
-    };
-    img.src = String(reader.result || '');
-  };
-  reader.readAsDataURL(file);
-  inputEl.value = '';
-}
-function saveClinicBranding() {
-  if (!clinicDraft) return;
-  state.clinic = {
-    name: (clinicDraft.name || '').trim(),
-    subtitle: (clinicDraft.subtitle || '').trim(),
-    address: (clinicDraft.address || '').trim(),
-    phone: (clinicDraft.phone || '').trim(),
-    signer: (clinicDraft.signer || '').trim(),
-    logo: clinicDraft.logo || '',
-    _updatedAt: Date.now(),
-  };
-  saveState();
-  toast('Đã lưu thương hiệu phòng khám! Sẽ hiển thị trên mọi phiếu PDF.');
-  renderBizModalBody();
-  render();
-}
-function unlockOwnerPanel() {
-  const pin = (ownerPinInput || '').trim();
-  if (pin === (merchantCfg.ownerPin || '2026')) {
-    ownerUnlocked = true;
-    ownerPinInput = '';
-    merchantDraft = { ...merchantCfg };
-    renderBizModalBody();
-  } else {
-    toast('Sai mã PIN chủ web (mặc định là 2026).');
-  }
-}
-function saveMerchantSettings() {
-  if (!merchantDraft) return;
-  const bankRow = VN_BANKS.find(b => b[0] === merchantDraft.bankBin);
-  merchantCfg = {
-    bankBin: merchantDraft.bankBin || '970422',
-    bankName: bankRow ? bankRow[1] : (merchantDraft.bankName || 'MB Bank'),
-    accountNo: (merchantDraft.accountNo || '').trim().replace(/\s+/g, ''),
-    accountName: (merchantDraft.accountName || '').trim().toUpperCase(),
-    zaloPhone: (merchantDraft.zaloPhone || '').trim().replace(/[^0-9]/g, ''),
-    ownerPin: (merchantDraft.ownerPin || '2026').trim() || '2026',
-  };
-  saveMerchantCfg();
-  toast('Đã lưu cấu hình nhận tiền VietQR & Zalo hỗ trợ!');
-  renderBizModalBody();
-}
-function ownerGenerateCustomerKey() {
-  ownerLastKey = generateLicenseKey(ownerGenTier, ownerGenDays);
-  renderBizModalBody();
-}
-function copyOwnerLicenseReply() {
-  if (!ownerLastKey) return;
-  const tierName = ownerGenTier === 'clinic' ? 'Phòng khám (Clinic)' : 'KTV Pro';
-  const durName = ownerGenDays === 'LIFE' ? 'Vĩnh viễn' : `${ownerGenDays} ngày`;
-  const msg = `Cảm ơn anh/chị đã nâng cấp TEST PHCN gói ${tierName} (${durName})!\n\nMã kích hoạt của anh/chị: ${ownerLastKey}\n\nCách nhập: Mở web https://leetiennd.github.io/phcn-assessment/ → bấm nút "💎 Pro" trên góc phải → dán mã vào ô "Nhập mã kích hoạt" → bấm Kích hoạt là dùng ngay ạ.`;
-  copyTextSafe(msg, 'Đã sao chép tin nhắn kèm Mã kích hoạt! Dán gửi Zalo cho khách ngay.');
-}
-function activateOwnerLifetime() {
-  const k = generateLicenseKey('clinic', 'LIFE');
-  activateLicenseKey(k);
-}
-function buildMerchantShareUrl() {
-  const payload = encodeUtf8Base64(JSON.stringify({
-    b: merchantCfg.bankBin, n: merchantCfg.bankName, a: merchantCfg.accountNo, h: merchantCfg.accountName, z: merchantCfg.zaloPhone
-  }));
-  const base = location.href.split('#')[0].split('?')[0];
-  return `${base}#pay=${payload}`;
-}
-function checkUrlMerchantHash() {
-  const h = location.hash || '';
-  if (!h.startsWith('#pay=')) return;
-  try {
-    const parsed = JSON.parse(decodeUtf8Base64(h.slice(5)));
-    if (parsed && parsed.a) {
-      merchantCfg = {
-        ...merchantCfg,
-        bankBin: parsed.b || '970422',
-        bankName: parsed.n || 'MB Bank',
-        accountNo: String(parsed.a).trim(),
-        accountName: String(parsed.h || '').trim(),
-        zaloPhone: String(parsed.z || '').trim(),
-      };
-      saveMerchantCfg();
-      try { history.replaceState(null, '', location.pathname + location.search); } catch {}
-    }
-  } catch {}
-}
-
-function renderPdfClinicHeader(docTitle, docSub, rightMetaHtml) {
-  const c = state.clinic || {};
-  const branded = hasProAccess() && (c.name || c.logo);
-  if (branded) {
-    return `<div class="pb-3 flex items-start justify-between gap-3 flex-wrap" style="border-bottom:2px solid var(--g-primary)">
-      <div class="flex items-start gap-3 min-w-0">
-        ${c.logo ? `<img src="${c.logo}" alt="Logo" style="width:54px;height:54px;object-fit:contain;border-radius:8px;" />` : ''}
-        <div class="min-w-0">
-          <div class="text-sm font-extrabold uppercase" style="color:var(--g-primary)">${esc(c.name || 'TEST PHCN')}</div>
-          ${c.subtitle ? `<div class="text-[11px] font-semibold" style="color:var(--g-text-2)">${esc(c.subtitle)}</div>` : ''}
-          ${(c.address || c.phone) ? `<div class="text-[10px]" style="color:var(--g-muted)">${esc([c.address, c.phone ? 'ĐT: ' + c.phone : ''].filter(Boolean).join(' • '))}</div>` : ''}
-          <div class="text-base font-extrabold mt-1">${esc(docTitle)}</div>
-          ${docSub ? `<div class="text-xs font-semibold">${esc(docSub)}</div>` : ''}
-        </div>
-      </div>
-      <div class="text-xs text-right" style="color:var(--g-muted)">${rightMetaHtml}</div>
-    </div>`;
-  }
-  return `<div class="pb-3 flex justify-between gap-2 flex-wrap" style="border-bottom:2px solid var(--g-primary)">
-    <div>
-      <div class="text-xs font-bold" style="color:var(--g-primary)">TEST PHCN</div>
-      <div class="text-lg font-extrabold">${esc(docTitle)}</div>
-      ${docSub ? `<div class="text-xs font-semibold">${esc(docSub)}</div>` : ''}
-    </div>
-    <div class="text-xs text-right" style="color:var(--g-muted)">${rightMetaHtml}</div>
-  </div>`;
-}
-function renderPdfFooter() {
-  const c = state.clinic || {};
-  const pro = hasProAccess();
-  return `<div class="pt-3 mt-2 border-t border-[var(--g-border)] flex items-end justify-between gap-2 text-[10px]" style="color:var(--g-muted)">
-    <div>Tài liệu hỗ trợ ghi chép &amp; lượng giá PHCN — không thay thế chẩn đoán, chỉ định của bác sĩ.${!pro ? ' • Tạo bởi TEST PHCN (bản Miễn phí)' : ''}</div>
-    ${c.signer ? `<div class="text-right shrink-0"><strong>Phụ trách chuyên môn</strong><div class="mt-4 font-semibold" style="color:var(--g-text)">${esc(c.signer)}</div></div>` : ''}
-  </div>`;
-}
-
-function renderBizModalBody() {
-  const body = document.getElementById('biz-modal-body');
-  if (!body) return;
-  const info = getActivePlanInfo();
-  const selPlan = PLANS[bizSelectedTier] || PLANS.clinic;
-  const amount = bizBillingCycle === 'yearly' ? selPlan.yearly : selPlan.monthly;
-  const orderCode = getOrderCode(bizSelectedTier, bizBillingCycle);
-  const qrUrl = merchantCfg.accountNo
-    ? `https://img.vietqr.io/image/${encodeURIComponent(merchantCfg.bankBin)}-${encodeURIComponent(merchantCfg.accountNo)}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(orderCode)}&accountName=${encodeURIComponent(merchantCfg.accountName || '')}`
-    : '';
-  const c = clinicDraft || state.clinic || {};
-
-  body.innerHTML = `
-    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border" style="background:var(--g-bg);border-color:var(--g-border)">
-      <div>
-        <div class="text-[11px]" style="color:var(--g-muted)">Gói đang sử dụng</div>
-        <div class="font-extrabold text-sm" style="color:var(--g-primary)">${esc(info.label)}</div>
-      </div>
-      ${!info.active && !planState.trialUsed ? `<button type="button" onclick="activateTrial14()" class="px-3 py-1.5 rounded-xl phcn-btn-primary text-xs font-bold shrink-0">🎁 Dùng thử 14 ngày</button>` : ''}
-    </div>
-
-    <div class="grid grid-cols-3 gap-1.5">
-      <button type="button" onclick="bizTab='pricing'; renderBizModalBody();" class="py-2 px-2 rounded-xl text-xs font-bold ${bizTab==='pricing'?'phcn-chip-active':'phcn-chip'}">💎 Bảng giá</button>
-      <button type="button" onclick="bizTab='clinic'; clinicDraft={...(state.clinic||{})}; renderBizModalBody();" class="py-2 px-2 rounded-xl text-xs font-bold ${bizTab==='clinic'?'phcn-chip-active':'phcn-chip'}">🏥 Logo PDF</button>
-      <button type="button" onclick="bizTab='owner'; merchantDraft={...merchantCfg}; renderBizModalBody();" class="py-2 px-2 rounded-xl text-xs font-bold ${bizTab==='owner'?'phcn-chip-active':'phcn-chip'}">🔐 Chủ web</button>
-    </div>
-
-    ${bizTab === 'pricing' ? `<div class="space-y-3">
-      <div class="flex items-center justify-center gap-1.5">
-        <button type="button" onclick="bizBillingCycle='monthly'; bizOrderCode=''; renderBizModalBody();" class="px-3 py-1.5 rounded-full text-xs font-bold ${bizBillingCycle==='monthly'?'phcn-chip-active':'phcn-chip'}">Thanh toán theo Tháng</button>
-        <button type="button" onclick="bizBillingCycle='yearly'; bizOrderCode=''; renderBizModalBody();" class="px-3 py-1.5 rounded-full text-xs font-bold ${bizBillingCycle==='yearly'?'phcn-chip-active':'phcn-chip'}">Theo Năm (Tiết kiệm 20%)</button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        ${['pro', 'clinic'].map(tid => {
-          const pl = PLANS[tid];
-          const price = bizBillingCycle === 'yearly' ? pl.yearly : pl.monthly;
-          const active = bizSelectedTier === tid;
-          return `<button type="button" onclick="bizSelectedTier='${tid}'; bizOrderCode=''; renderBizModalBody();" class="p-3 rounded-xl border text-left space-y-1.5 transition" style="background:${active?'var(--g-soft)':'#ffffff'};border-color:${active?'var(--g-primary)':'var(--g-border)'};${active?'box-shadow:0 0 0 2px rgba(21,128,61,0.16);':''}">
-            <div class="flex items-center justify-between">
-              <span class="font-extrabold text-sm" style="color:var(--g-text)">${pl.badge} ${pl.name}</span>
-              ${tid==='clinic' ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full st-tested">Khuyên dùng</span>` : ''}
-            </div>
-            <div class="mono text-lg font-extrabold" style="color:var(--g-primary)">${fmtVnd(price)}<span class="text-[11px] font-normal" style="color:var(--g-muted)">/${bizBillingCycle==='yearly'?'năm':'tháng'}</span></div>
-            <ul class="space-y-0.5 text-[11px]" style="color:var(--g-text-2)">
-              ${pl.features.map(f => `<li>✓ ${esc(f)}</li>`).join('')}
-            </ul>
-          </button>`;
-        }).join('')}
-      </div>
-
-      <div class="p-3.5 rounded-xl border space-y-2.5" style="background:var(--g-bg);border-color:var(--g-border-strong)">
-        <div class="font-extrabold text-xs" style="color:var(--g-primary)">Thanh toán nhanh qua VietQR (${esc(selPlan.name)} – ${fmtVnd(amount)})</div>
-        ${qrUrl ? `
-          <div class="flex flex-col sm:flex-row items-center gap-3">
-            <img src="${qrUrl}" alt="VietQR" class="w-44 h-44 rounded-xl border bg-white p-1 shrink-0 object-contain" />
-            <div class="space-y-1.5 w-full">
-              <div><strong>Ngân hàng:</strong> ${esc(merchantCfg.bankName)}</div>
-              <div><strong>Số tài khoản:</strong> <span class="mono font-bold">${esc(merchantCfg.accountNo)}</span> <button type="button" onclick="copyTextSafe('${esc(merchantCfg.accountNo)}','Đã sao chép số tài khoản!')" class="underline ml-1 font-bold" style="color:var(--g-primary)">Copy</button></div>
-              ${merchantCfg.accountName ? `<div><strong>Chủ TK:</strong> ${esc(merchantCfg.accountName)}</div>` : ''}
-              <div><strong>Số tiền:</strong> <span class="mono font-extrabold" style="color:var(--g-primary)">${fmtVnd(amount)}</span></div>
-              <div><strong>Nội dung CK:</strong> <span class="mono font-bold">${esc(orderCode)}</span> <button type="button" onclick="copyTextSafe('${esc(orderCode)}','Đã sao chép nội dung chuyển khoản!')" class="underline ml-1 font-bold" style="color:var(--g-primary)">Copy</button></div>
-              ${merchantCfg.zaloPhone ? `<a href="https://zalo.me/${esc(merchantCfg.zaloPhone)}" target="_blank" rel="noopener" class="inline-block mt-1 px-3 py-2 rounded-xl phcn-btn-primary text-xs font-bold">💬 Gửi ảnh chuyển khoản qua Zalo (${esc(merchantCfg.zaloPhone)})</a>` : ''}
-            </div>
-          </div>
-        ` : `<div class="p-3 rounded-xl bg-white border border-[var(--g-border)] space-y-1.5">
-          <div class="font-bold" style="color:#92400e">Chủ web chưa điền Số tài khoản nhận tiền VietQR.</div>
-          <div style="color:var(--g-muted)">Vào tab <strong>🔐 Chủ web</strong> (mã PIN mặc định: <code>2026</code>) để nhập Số tài khoản ngân hàng &amp; SĐT Zalo của bạn, hệ thống sẽ tự tạo mã QR chuyển khoản chuẩn VietQR ngay tại đây!</div>
-          <button type="button" onclick="bizTab='owner'; renderBizModalBody();" class="px-3 py-1.5 rounded-lg phcn-btn-soft font-bold text-xs">Mở mục 🔐 Chủ web →</button>
-        </div>`}
-      </div>
-
-      <div class="p-3 rounded-xl border bg-white space-y-2" style="border-color:var(--g-border)">
-        <div class="font-bold">Đã có Mã kích hoạt (License Key)?</div>
-        <div class="flex gap-1.5">
-          <input value="${esc(bizKeyInput)}" oninput="bizKeyInput=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();activateLicenseKey();}" placeholder="VD: PHCN-CLINIC-20270128-XXXXXX" class="phcn-input flex-1 min-w-0 h-10 px-3 text-xs mono uppercase" />
-          <button type="button" onclick="activateLicenseKey()" class="px-3.5 h-10 rounded-xl phcn-btn-primary text-xs font-bold shrink-0">Kích hoạt</button>
-        </div>
-      </div>
-    </div>` : ''}
-
-    ${bizTab === 'clinic' ? `<div class="space-y-3">
-      <div class="p-2.5 rounded-xl border" style="background:var(--g-bg);border-color:var(--g-border)">
-        Gắn <strong>Logo, Tên phòng khám, Địa chỉ, Hotline</strong> lên đầu tất cả <strong>Phiếu lượng giá PDF</strong>, <strong>Lịch tập ngày PDF</strong> và <strong>Báo cáo tháng PDF</strong>.
-        ${!hasProAccess() ? `<div class="mt-1 font-bold" style="color:#b45309">💡 Tính năng này dành cho gói Pro/Phòng khám (bạn có thể bấm "🎁 Dùng thử 14 ngày" ở trên để dùng ngay).</div>` : ''}
-      </div>
-      <div class="flex items-center gap-3">
-        <div class="w-16 h-16 rounded-xl border flex items-center justify-center bg-white shrink-0 overflow-hidden" style="border-color:var(--g-border-strong)">
-          ${c.logo ? `<img src="${c.logo}" alt="Logo" class="w-full h-full object-contain p-1" />` : `<span class="text-[11px] text-center" style="color:var(--g-muted)">Chưa có<br/>Logo</span>`}
-        </div>
-        <div class="space-y-1.5 flex-1">
-          <div class="flex flex-wrap gap-1.5">
-            <label class="px-3 py-2 rounded-xl phcn-btn-soft text-xs font-bold cursor-pointer">
-              🖼️ Tải ảnh Logo lên
-              <input type="file" accept="image/*" onchange="handleClinicLogoUpload(this)" class="hidden" />
-            </label>
-            ${c.logo ? `<button type="button" onclick="clinicDraft.logo=''; renderBizModalBody();" class="px-2.5 py-2 rounded-xl phcn-btn-outline text-xs">Xóa logo</button>` : ''}
-          </div>
-          <div class="text-[11px]" style="color:var(--g-muted)">Tự động nén gọn để đồng bộ nhanh trên mọi điện thoại.</div>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <label class="block font-semibold sm:col-span-2">Tên Phòng khám / Khoa PHCN
-          <input value="${esc(c.name||'')}" oninput="clinicDraft.name=this.value" placeholder="VD: PHÒNG KHÁM PHCN & VLTL AN KHANG" class="phcn-input w-full h-10 px-3 mt-1 font-normal" /></label>
-        <label class="block font-semibold sm:col-span-2">Chuyên môn / Khẩu hiệu phụ
-          <input value="${esc(c.subtitle||'')}" oninput="clinicDraft.subtitle=this.value" placeholder="VD: Chuyên phục hồi chấn thương thể thao, cột sống & sau đột quỵ" class="phcn-input w-full h-10 px-3 mt-1 font-normal" /></label>
-        <label class="block font-semibold">Địa chỉ cơ sở
-          <input value="${esc(c.address||'')}" oninput="clinicDraft.address=this.value" placeholder="Số nhà, Đường, Quận/Huyện..." class="phcn-input w-full h-10 px-3 mt-1 font-normal" /></label>
-        <label class="block font-semibold">Hotline / Zalo
-          <input value="${esc(c.phone||'')}" oninput="clinicDraft.phone=this.value" placeholder="VD: 0912 345 678" class="phcn-input w-full h-10 px-3 mt-1 font-normal" /></label>
-        <label class="block font-semibold sm:col-span-2">Người phụ trách chuyên môn (chữ ký cuối phiếu PDF)
-          <input value="${esc(c.signer||'')}" oninput="clinicDraft.signer=this.value" placeholder="VD: BS. Nguyễn Văn A / KTV Trưởng Trần B" class="phcn-input w-full h-10 px-3 mt-1 font-normal" /></label>
-      </div>
-      <button type="button" onclick="saveClinicBranding()" class="w-full tap rounded-xl phcn-btn-primary text-xs font-bold">✓ Lưu thương hiệu phòng khám</button>
-    </div>` : ''}
-
-    ${bizTab === 'owner' ? `<div class="space-y-3">
-      ${!ownerUnlocked ? `<div class="p-4 rounded-xl border space-y-2.5 bg-white" style="border-color:var(--g-border-strong)">
-        <div class="font-extrabold text-sm">🔐 Khu vực Chủ sở hữu Web (Cài nhận tiền &amp; Tạo mã bán hàng)</div>
-        <div style="color:var(--g-muted)">Nhập mã PIN chủ web để cài số tài khoản VietQR và cấp mã kích hoạt cho khách hàng (mã PIN mặc định ban đầu: <code>2026</code>).</div>
-        <div class="flex gap-1.5">
-          <input type="password" value="${esc(ownerPinInput)}" oninput="ownerPinInput=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockOwnerPanel();}" placeholder="Nhập mã PIN (mặc định 2026)..." class="phcn-input flex-1 min-w-0 h-10 px-3 text-sm" />
-          <button type="button" onclick="unlockOwnerPanel()" class="px-4 h-10 rounded-xl phcn-btn-primary text-xs font-bold shrink-0">Mở khóa</button>
-        </div>
-      </div>` : `<div class="space-y-3">
-        <div class="p-3 rounded-xl border space-y-2" style="background:var(--g-soft);border-color:var(--g-border-strong)">
-          <div class="flex items-center justify-between gap-2">
-            <strong class="text-xs" style="color:var(--g-primary)">1. Cấp Mã kích hoạt (License Key) cho khách vừa chuyển khoản</strong>
-            <button type="button" onclick="activateOwnerLifetime()" class="px-2.5 py-1 rounded-lg bg-white border border-[var(--g-primary)] text-[11px] font-bold" style="color:var(--g-primary)">Mở khóa máy chủ web</button>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <label class="block font-semibold">Gói bán
-              <select onchange="ownerGenTier=this.value" class="phcn-input w-full h-10 px-2 mt-1 font-normal">
-                <option value="pro" ${ownerGenTier==='pro'?'selected':''}>KTV Pro (99k/th)</option>
-                <option value="clinic" ${ownerGenTier==='clinic'?'selected':''}>Phòng khám (399k/th)</option>
-              </select></label>
-            <label class="block font-semibold">Thời hạn
-              <select onchange="ownerGenDays=this.value==='LIFE'?'LIFE':Number(this.value)" class="phcn-input w-full h-10 px-2 mt-1 font-normal">
-                <option value="30" ${ownerGenDays===30?'selected':''}>30 ngày (1 tháng)</option>
-                <option value="90" ${ownerGenDays===90?'selected':''}>90 ngày (3 tháng)</option>
-                <option value="365" ${ownerGenDays===365?'selected':''}>365 ngày (1 năm)</option>
-                <option value="LIFE" ${ownerGenDays==='LIFE'?'selected':''}>Vĩnh viễn</option>
-              </select></label>
-          </div>
-          <button type="button" onclick="ownerGenerateCustomerKey()" class="w-full tap rounded-xl phcn-btn-primary text-xs font-bold">🔑 Tạo Mã kích hoạt cho khách</button>
-          ${ownerLastKey ? `<div class="p-2.5 rounded-xl bg-white border border-[var(--g-primary)] space-y-1.5">
-            <div class="mono text-sm font-extrabold text-center select-all" style="color:var(--g-primary)">${esc(ownerLastKey)}</div>
-            <button type="button" onclick="copyOwnerLicenseReply()" class="w-full py-2 rounded-lg phcn-btn-soft text-xs font-bold">📋 Sao chép tin nhắn Zalo + Mã kích hoạt gửi khách</button>
-          </div>` : ''}
-        </div>
-
-        <div class="p-3 rounded-xl border bg-white space-y-2" style="border-color:var(--g-border)">
-          <strong class="block text-xs">2. Cài đặt Tài khoản nhận tiền VietQR &amp; Zalo</strong>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <label class="block font-semibold">Ngân hàng
-              <select onchange="merchantDraft.bankBin=this.value" class="phcn-input w-full h-10 px-2 mt-1 font-normal">
-                ${VN_BANKS.map(([bin, name]) => `<option value="${bin}" ${(merchantDraft?.bankBin||'970422')===bin?'selected':''}>${name}</option>`).join('')}
-              </select></label>
-            <label class="block font-semibold">Số tài khoản *
-              <input value="${esc(merchantDraft?.accountNo||'')}" oninput="merchantDraft.accountNo=this.value" placeholder="VD: 0912345678" class="phcn-input w-full h-10 px-2.5 mt-1 font-normal mono" /></label>
-            <label class="block font-semibold">Tên chủ tài khoản (không dấu)
-              <input value="${esc(merchantDraft?.accountName||'')}" oninput="merchantDraft.accountName=this.value" placeholder="VD: NGUYEN VAN A" class="phcn-input w-full h-10 px-2.5 mt-1 font-normal uppercase" /></label>
-            <label class="block font-semibold">SĐT Zalo nhận bill &amp; hỗ trợ
-              <input value="${esc(merchantDraft?.zaloPhone||'')}" oninput="merchantDraft.zaloPhone=this.value" placeholder="VD: 0912345678" class="phcn-input w-full h-10 px-2.5 mt-1 font-normal" /></label>
-            <label class="block font-semibold sm:col-span-2">Đổi mã PIN chủ web
-              <input value="${esc(merchantDraft?.ownerPin||'2026')}" oninput="merchantDraft.ownerPin=this.value" class="phcn-input w-full h-10 px-2.5 mt-1 font-normal" /></label>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="saveMerchantSettings()" class="flex-1 tap rounded-xl phcn-btn-primary text-xs font-bold">Lưu thông tin nhận tiền</button>
-            ${merchantCfg.accountNo ? `<button type="button" onclick="copyTextSafe(buildMerchantShareUrl(),'Đã sao chép link bán hàng kèm sẵn QR ngân hàng của bạn!')" class="px-3 tap rounded-xl phcn-btn-soft text-xs font-bold">📋 Copy link bán hàng</button>` : ''}
-          </div>
-        </div>
-      </div>`}
-    </div>` : ''}
-  `;
-}
-
-// ================= MONTHLY KTV PAYROLL & EXCEL/PDF REPORT =================
-function computeMonthlyReport(ym, deptFilter) {
-  const prefix = (ym || todayStr().slice(0, 7)) + '-';
-  const ktvMap = new Map();
-  const ptRows = [];
-  let totalDone = 0, totalRest = 0, totalTests = 0;
-
-  const touchKtv = name => {
-    const k = (name || '').trim() || 'Chưa phân công KTV';
-    if (!ktvMap.has(k)) ktvMap.set(k, { name: k, done: 0, rest: 0, ptSet: new Set(), tests: 0 });
-    return ktvMap.get(k);
-  };
-
-  state.patients.forEach(p => {
-    if (deptFilter && deptFilter !== 'all' && (p.department || '') !== deptFilter) return;
-    const logs = (state.dailyLogs?.[p.id] || []).filter(l => String(l.date || '').startsWith(prefix));
-    const recs = state.records.filter(r => r.patientId === p.id && String(r.at || '').slice(0, 7) === (ym || todayStr().slice(0, 7)));
-    let pDone = 0, pRest = 0;
-    logs.forEach(l => {
-      const kt = touchKtv(l.therapist || p.assignedTherapist);
-      kt.ptSet.add(p.id);
-      if (l.status === 'rest') { pRest++; kt.rest++; totalRest++; }
-      else { pDone++; kt.done++; totalDone++; }
-    });
-    recs.forEach(r => {
-      totalTests++;
-      if (r.evaluator) {
-        const kt = touchKtv(r.evaluator);
-        kt.tests++;
-      }
-    });
-    if (pDone || pRest || recs.length || getEffectiveStatus(p) !== 'discharged') {
-      ptRows.push({
-        p,
-        condName: p.conditionText || getCondition(p.conditionId).name,
-        done: pDone,
-        rest: pRest,
-        tests: recs.length,
-      });
-    }
-  });
-
-  const ktvRows = Array.from(ktvMap.values())
-    .map(k => ({ name: k.name, done: k.done, rest: k.rest, patients: k.ptSet.size, tests: k.tests }))
-    .sort((a, b) => b.done - a.done || a.name.localeCompare(b.name, 'vi'));
-
-  ptRows.sort((a, b) => b.done - a.done || a.p.name.localeCompare(b.p.name, 'vi'));
-  return { ym, totalDone, totalRest, totalTests, ktvRows, ptRows };
-}
-function openMonthlyModal() {
-  if (!monthlyYm) monthlyYm = todayStr().slice(0, 7);
-  renderMonthlyModalBody();
-  document.getElementById('monthly-modal')?.classList.remove('hidden');
-}
-function closeMonthlyModal() {
-  document.getElementById('monthly-modal')?.classList.add('hidden');
-}
-function exportMonthlyExcel() {
-  const rep = computeMonthlyReport(monthlyYm, monthlyDept);
-  const rate = Number(monthlyRate || 0);
-  const escCsv = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const lines = [];
-  lines.push([`BÁO CÁO CHẤM CÔNG KTV & TẬP PHCN THÁNG ${rep.ym}`].map(escCsv).join(','));
-  if (state.clinic?.name) lines.push([`Cơ sở: ${state.clinic.name}`].map(escCsv).join(','));
-  lines.push('');
-  lines.push(['BẢNG 1: CHẤM CÔNG THEO KTV / NGƯỜI TẬP'].map(escCsv).join(','));
-  const ktvHead = ['STT', 'Tên KTV / Người tập', 'Số ca đã tập', 'Số ca nghỉ', 'Số BN phụ trách', 'Số phiếu test đã chấm'];
-  if (rate > 0) ktvHead.push('Đơn giá/ca (VNĐ)', 'Tạm tính (VNĐ)');
-  lines.push(ktvHead.map(escCsv).join(','));
-  rep.ktvRows.forEach((k, i) => {
-    const row = [i + 1, k.name, k.done, k.rest, k.patients, k.tests];
-    if (rate > 0) row.push(rate, k.done * rate);
-    lines.push(row.map(escCsv).join(','));
-  });
-  lines.push('');
-  lines.push(['BẢNG 2: TỔNG HỢP THEO BỆNH NHÂN'].map(escCsv).join(','));
-  lines.push(['STT', 'Bệnh nhân', 'Tuổi', 'Khoa', 'Bệnh lý', 'KTV phụ trách', 'Buổi đã tập', 'Buổi nghỉ', 'Số phiếu test'].map(escCsv).join(','));
-  rep.ptRows.forEach((r, i) => {
-    lines.push([i + 1, r.p.name, r.p.age || '', r.p.department || '', r.condName, r.p.assignedTherapist || '', r.done, r.rest, r.tests].map(escCsv).join(','));
-  });
-  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `cham-cong-phcn-${rep.ym}.csv`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  toast(`Đã tải file Excel chấm công tháng ${rep.ym} (.csv mở chuẩn trên Excel)!`);
-}
-function openMonthlyReportPdf() {
-  const rep = computeMonthlyReport(monthlyYm, monthlyDept);
-  const rate = Number(monthlyRate || 0);
-  closeMonthlyModal();
-  document.getElementById('report-body').innerHTML = `
-    ${renderPdfClinicHeader(
-      `BÁO CÁO CHẤM CÔNG KTV & TẬP PHCN THÁNG ${rep.ym}`,
-      monthlyDept !== 'all' ? `Khoa: ${monthlyDept}` : 'Tổng hợp toàn bộ các khoa',
-      `Ngày lập: ${new Date().toLocaleDateString('vi-VN')}`
-    )}
-    <div class="grid grid-cols-4 gap-2 text-center text-xs">
-      <div class="p-2 rounded-xl border" style="background:#dcfce7;border-color:#86efac;color:#15803d"><div>Tổng ca đã tập</div><div class="mono text-lg font-extrabold">${rep.totalDone}</div></div>
-      <div class="p-2 rounded-xl border" style="background:#fef3c7;border-color:#fcd34d;color:#b45309"><div>Ca nghỉ</div><div class="mono text-lg font-extrabold">${rep.totalRest}</div></div>
-      <div class="p-2 rounded-xl border" style="background:var(--g-bg);border-color:var(--g-border)"><div>Số KTV</div><div class="mono text-lg font-extrabold">${rep.ktvRows.length}</div></div>
-      <div class="p-2 rounded-xl border" style="background:#e0f2fe;border-color:#bae6fd;color:#0369a1"><div>Phiếu test</div><div class="mono text-lg font-extrabold">${rep.totalTests}</div></div>
-    </div>
-    <div class="space-y-1.5">
-      <strong class="text-xs">1. Bảng chấm công theo KTV / Người tập</strong>
-      <table class="w-full text-xs border-collapse">
-        <thead><tr style="border-bottom:2px solid var(--g-border);background:var(--g-soft)">
-          <th class="text-left p-1.5">STT</th><th class="text-left p-1.5">KTV / Người tập</th><th class="text-right p-1.5">Ca tập</th><th class="text-right p-1.5">Nghỉ</th><th class="text-right p-1.5">Số BN</th><th class="text-right p-1.5">Test</th>
-          ${rate > 0 ? `<th class="text-right p-1.5">Tạm tính</th>` : ''}
-        </tr></thead>
-        <tbody>
-          ${rep.ktvRows.map((k, i) => `<tr style="border-bottom:1px solid var(--g-border)">
-            <td class="p-1.5 mono">${i+1}</td><td class="p-1.5 font-bold">${esc(k.name)}</td><td class="p-1.5 text-right mono font-bold">${k.done}</td><td class="p-1.5 text-right mono">${k.rest}</td><td class="p-1.5 text-right mono">${k.patients}</td><td class="p-1.5 text-right mono">${k.tests}</td>
-            ${rate > 0 ? `<td class="p-1.5 text-right mono font-bold" style="color:var(--g-primary)">${fmtVnd(k.done * rate)}</td>` : ''}
-          </tr>`).join('') || `<tr><td colspan="${rate>0?7:6}" class="p-3 text-center" style="color:var(--g-muted)">Chưa có buổi tập trong tháng ${esc(rep.ym)}.</td></tr>`}
-        </tbody>
-      </table>
-    </div>
-    <div class="space-y-1.5">
-      <strong class="text-xs">2. Tổng hợp theo Bệnh nhân</strong>
-      <table class="w-full text-xs border-collapse">
-        <thead><tr style="border-bottom:2px solid var(--g-border);background:var(--g-soft)">
-          <th class="text-left p-1.5">STT</th><th class="text-left p-1.5">Bệnh nhân</th><th class="text-left p-1.5">Khoa &amp; Bệnh lý</th><th class="text-left p-1.5">KTV chính</th><th class="text-right p-1.5">Đã tập</th><th class="text-right p-1.5">Test</th>
-        </tr></thead>
-        <tbody>
-          ${rep.ptRows.map((r, i) => `<tr style="border-bottom:1px solid var(--g-border)">
-            <td class="p-1.5 mono">${i+1}</td><td class="p-1.5 font-bold">${esc(r.p.name)}${r.p.age?` (${r.p.age}t)`:''}</td><td class="p-1.5">${r.p.department?`<strong>${esc(r.p.department)}</strong> • `:''}${esc(r.condName)}</td><td class="p-1.5">${esc(r.p.assignedTherapist||'—')}</td><td class="p-1.5 text-right mono font-bold">${r.done}</td><td class="p-1.5 text-right mono">${r.tests}</td>
-          </tr>`).join('') || `<tr><td colspan="6" class="p-3 text-center" style="color:var(--g-muted)">Chưa có dữ liệu.</td></tr>`}
-        </tbody>
-      </table>
-    </div>
-    ${renderPdfFooter()}
-  `;
-  document.getElementById('report-modal').classList.remove('hidden');
-}
-function renderMonthlyModalBody() {
-  const body = document.getElementById('monthly-modal-body');
-  if (!body) return;
-  const rep = computeMonthlyReport(monthlyYm, monthlyDept);
-  const depts = getAllDepartments();
-  const rate = Number(monthlyRate || 0);
-  body.innerHTML = `
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-      <label class="block font-semibold">Chọn tháng
-        <input type="month" value="${esc(monthlyYm)}" onchange="monthlyYm=this.value||todayStr().slice(0,7); renderMonthlyModalBody();" class="phcn-input w-full h-10 px-2.5 mt-1 font-bold" /></label>
-      <label class="block font-semibold">Lọc theo khoa
-        <select onchange="monthlyDept=this.value; renderMonthlyModalBody();" class="phcn-input w-full h-10 px-2 mt-1 font-normal">
-          <option value="all" ${monthlyDept==='all'?'selected':''}>Tất cả khoa</option>
-          ${depts.map(d => `<option value="${esc(d)}" ${monthlyDept===d?'selected':''}>Khoa ${esc(d)}</option>`).join('')}
-        </select></label>
-      <label class="block font-semibold">Đơn giá / ca tập (VNĐ, tùy chọn)
-        <input type="number" min="0" step="10000" value="${esc(monthlyRate)}" oninput="monthlyRate=this.value; try{localStorage.setItem('phcn_rate_v1',monthlyRate);}catch{} renderMonthlyModalBody();" placeholder="VD: 80000" class="phcn-input w-full h-10 px-2.5 mt-1 font-normal" /></label>
-    </div>
-
-    <div class="grid grid-cols-4 gap-1.5 text-center">
-      <div class="p-2 rounded-xl border" style="background:#dcfce7;border-color:#86efac;color:#15803d"><div class="text-[11px] font-bold">Ca đã tập</div><div class="mono text-lg font-extrabold">${rep.totalDone}</div></div>
-      <div class="p-2 rounded-xl border" style="background:#fef3c7;border-color:#fcd34d;color:#b45309"><div class="text-[11px] font-bold">Ca nghỉ</div><div class="mono text-lg font-extrabold">${rep.totalRest}</div></div>
-      <div class="p-2 rounded-xl border" style="background:var(--g-bg);border-color:var(--g-border)"><div class="text-[11px] font-bold">Số KTV</div><div class="mono text-lg font-extrabold">${rep.ktvRows.length}</div></div>
-      <div class="p-2 rounded-xl border" style="background:#e0f2fe;border-color:#bae6fd;color:#0369a1"><div class="text-[11px] font-bold">Phiếu test</div><div class="mono text-lg font-extrabold">${rep.totalTests}</div></div>
-    </div>
-
-    <div class="grid grid-cols-2 gap-2">
-      <button type="button" onclick="exportMonthlyExcel()" class="tap rounded-xl phcn-btn-primary text-xs font-bold">📥 Xuất Excel (.csv)</button>
-      <button type="button" onclick="openMonthlyReportPdf()" class="tap rounded-xl phcn-btn-soft text-xs font-bold">🖨️ In / Lưu PDF</button>
-    </div>
-
-    <div class="space-y-1.5">
-      <div class="font-extrabold text-xs" style="color:var(--g-primary)">1. Chấm công theo KTV / Người tập (${rep.ktvRows.length})</div>
-      <div class="overflow-x-auto rounded-xl border border-[var(--g-border)]">
-        <table class="w-full text-xs border-collapse">
-          <thead><tr style="background:var(--g-soft);border-bottom:1px solid var(--g-border)">
-            <th class="text-left p-2">KTV</th><th class="text-right p-2">Ca tập</th><th class="text-right p-2">Nghỉ</th><th class="text-right p-2">BN</th><th class="text-right p-2">Test</th>
-            ${rate > 0 ? `<th class="text-right p-2">Tạm tính</th>` : ''}
-          </tr></thead>
-          <tbody>
-            ${rep.ktvRows.map(k => `<tr style="border-bottom:1px solid var(--g-bg)">
-              <td class="p-2 font-bold">${esc(k.name)}</td><td class="p-2 text-right mono font-extrabold" style="color:var(--g-primary)">${k.done}</td><td class="p-2 text-right mono">${k.rest}</td><td class="p-2 text-right mono">${k.patients}</td><td class="p-2 text-right mono">${k.tests}</td>
-              ${rate > 0 ? `<td class="p-2 text-right mono font-bold">${fmtVnd(k.done * rate)}</td>` : ''}
-            </tr>`).join('') || `<tr><td colspan="${rate>0?6:5}" class="p-4 text-center" style="color:var(--g-muted)">Chưa có buổi tập nào trong tháng ${esc(rep.ym)}.</td></tr>`}
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="space-y-1.5">
-      <div class="font-extrabold text-xs" style="color:var(--g-text)">2. Theo dõi theo Bệnh nhân (${rep.ptRows.length})</div>
-      <div class="overflow-x-auto rounded-xl border border-[var(--g-border)]">
-        <table class="w-full text-xs border-collapse">
-          <thead><tr style="background:var(--g-bg);border-bottom:1px solid var(--g-border)">
-            <th class="text-left p-2">Bệnh nhân</th><th class="text-left p-2">Khoa</th><th class="text-right p-2">Đã tập</th><th class="text-right p-2">Test</th>
-          </tr></thead>
-          <tbody>
-            ${rep.ptRows.map(r => `<tr style="border-bottom:1px solid var(--g-bg)">
-              <td class="p-2"><strong>${esc(r.p.name)}</strong><div class="text-[10px]" style="color:var(--g-muted)">${esc(r.p.assignedTherapist||'Chưa gán KTV')}</div></td>
-              <td class="p-2">${esc(r.p.department||'—')}</td>
-              <td class="p-2 text-right mono font-bold" style="color:var(--g-primary)">${r.done}</td>
-              <td class="p-2 text-right mono">${r.tests}</td>
-            </tr>`).join('') || `<tr><td colspan="4" class="p-4 text-center" style="color:var(--g-muted)">Chưa có bệnh nhân.</td></tr>`}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  `;
 }
 function payloadFingerprint(s) {
   const clean = normalizeStateShape(s);
@@ -2868,7 +2140,6 @@ function render() {
     b.style.color = active ? 'var(--g-primary)' : 'var(--g-muted)';
   });
   updateSyncPill();
-  updatePlanPill();
   const due = getDuePatients();
   const pill = document.getElementById('due-pill');
   if (due.length) { pill.textContent = `⏰ ${due.length} cần test lại`; pill.classList.remove('hidden'); }
@@ -3383,11 +2654,14 @@ function openDailyReport() {
     if (r.dayStatus === 'done') byKtv[k].done++;
   });
   document.getElementById('report-body').innerHTML = `
-    ${renderPdfClinicHeader(
-      'BẢNG THEO DÕI BỆNH NHÂN & NGƯỜI TẬP THEO NGÀY',
-      `${fmtViDate(dateStr)} (${dateStr})`,
-      `In lúc: ${new Date().toLocaleString('vi-VN')}${dailyDeptFilter!=='all'?`<br/>Khoa: ${esc(dailyDeptFilter)}`:''}${dailyTherapistFilter!=='all'?`<br/>Lọc KTV: ${esc(dailyTherapistFilter==='__none__'?'Chưa phân công':dailyTherapistFilter)}`:''}`
-    )}
+    <div class="pb-3 flex justify-between gap-2 flex-wrap" style="border-bottom:2px solid var(--g-primary)">
+      <div>
+        <div class="text-xs font-bold" style="color:var(--g-primary)">TEST PHCN</div>
+        <div class="text-lg font-extrabold">BẢNG THEO DÕI BỆNH NHÂN &amp; NGƯỜI TẬP THEO NGÀY</div>
+        <div class="text-xs font-semibold">${esc(fmtViDate(dateStr))} (${esc(dateStr)})</div>
+      </div>
+      <div class="text-xs" style="color:var(--g-muted)">In lúc: ${new Date().toLocaleString('vi-VN')}${dailyDeptFilter!=='all'?`<br/>Khoa: ${esc(dailyDeptFilter)}`:''}${dailyTherapistFilter!=='all'?`<br/>Lọc KTV: ${esc(dailyTherapistFilter==='__none__'?'Chưa phân công':dailyTherapistFilter)}`:''}</div>
+    </div>
     <div class="grid grid-cols-4 gap-2 text-center text-xs">
       <div class="p-2 rounded-xl border" style="background:var(--g-bg);border-color:var(--g-border)"><div>Tổng BN</div><div class="mono text-lg font-extrabold">${filtered.length}</div></div>
       <div class="p-2 rounded-xl border" style="background:#dcfce7;border-color:#86efac;color:#15803d"><div>Đã tập</div><div class="mono text-lg font-extrabold">${doneCnt}</div></div>
@@ -3420,7 +2694,6 @@ function openDailyReport() {
         </tr>`).join('') || `<tr><td colspan="6" class="p-4 text-center" style="color:var(--g-muted)">Chưa có bệnh nhân.</td></tr>`}
       </tbody>
     </table>
-    ${renderPdfFooter()}
   `;
   document.getElementById('report-modal').classList.remove('hidden');
 }
@@ -3473,8 +2746,8 @@ function viewDaily() {
         <div class="text-xs font-semibold" style="color:var(--g-primary)">${esc(fmtViDate(dateStr))}${dateStr === todayStr() ? ' • Hôm nay' : ''}</div>
       </div>
       <div class="flex flex-wrap gap-1.5">
-        <button type="button" onclick="openMonthlyModal()" class="px-3 py-2 rounded-xl phcn-btn-primary text-xs font-bold">📊 Báo cáo tháng</button>
-        <button type="button" onclick="openDailyReport()" class="px-3 py-2 rounded-xl phcn-btn-soft text-xs font-bold">🖨️ In ngày</button>
+        <button type="button" onclick="openDailyReport()" class="px-3 py-2 rounded-xl phcn-btn-soft text-xs font-bold">🖨️ In / PDF ngày</button>
+        <button type="button" onclick="openSyncModal()" class="px-3 py-2 rounded-xl phcn-btn-outline text-xs font-bold">${syncCfg.enabled ? '☁️ Đã liên kết' : '☁️ Liên kết máy'}</button>
       </div>
     </div>
 
@@ -4646,11 +3919,6 @@ function confirmAddDept() {
 function savePatient() {
   const name = (pfDraft?.name ?? document.getElementById('pf-name').value).trim();
   if (!name) return toast('Vui lòng nhập Họ tên.');
-  if (!editingPtId && !hasProAccess() && state.patients.length >= FREE_PATIENT_LIMIT) {
-    toast(`Bản Miễn phí giới hạn ${FREE_PATIENT_LIMIT} bệnh nhân. Bật dùng thử 14 ngày hoặc nâng cấp Pro!`);
-    openBizModal('pricing');
-    return;
-  }
   const deptSel = pfDraft?.department ?? document.getElementById('pf-dept')?.value ?? '';
   const department = deptSel === '__add__' ? '' : deptSel.trim();
   const assignedTherapist = (pfDraft?.assignedTherapist ?? document.getElementById('pf-therapist')?.value ?? '').trim();
@@ -4810,11 +4078,12 @@ function openPreviewReport(recObj) {
     ? [pt.fracture.site && `Vị trí: ${pt.fracture.site}`, pt.fracture.type && `Kiểu: ${pt.fracture.type}`, pt.fracture.callus && `Can: ${pt.fracture.callus}`, pt.fracture.time && `Thời gian: ${pt.fracture.time}`, pt.fracture.fixation && `KHX: ${pt.fracture.fixation}`].filter(Boolean).join(' • ')
     : '';
   document.getElementById('report-body').innerHTML = `
-    ${renderPdfClinicHeader(
-      'PHIẾU KẾT QUẢ LƯỢNG GIÁ PHCN',
-      `${rec.testName} (${rec.abbr})`,
-      `${new Date(rec.at).toLocaleString('vi-VN')}<br/>KTV: ${esc(rec.evaluator||'—')}`
-    )}
+    <div class="pb-3 flex justify-between gap-2 flex-wrap" style="border-bottom:2px solid var(--g-primary)">
+      <div><div class="text-xs font-bold" style="color:var(--g-primary)">TEST PHCN</div>
+      <div class="text-lg font-extrabold">PHIẾU KẾT QUẢ LƯỢNG GIÁ</div>
+      <div class="text-xs font-semibold">${esc(rec.testName)} (${esc(rec.abbr)})</div></div>
+      <div class="text-xs" style="color:var(--g-muted)">${new Date(rec.at).toLocaleString('vi-VN')}<br/>KTV: ${esc(rec.evaluator||'—')}</div>
+    </div>
     <div class="grid grid-cols-2 gap-1.5 text-xs p-3 rounded-xl" style="background:var(--g-bg);border:1px solid var(--g-border)">
       <div><strong>Họ tên:</strong> ${esc(pt?.name||'—')}</div>
       <div><strong>Tuổi:</strong> ${pt?.age?pt.age+' tuổi':'—'}</div>
@@ -4838,7 +4107,6 @@ function openPreviewReport(recObj) {
       ${goals.longTerm ? `<div><strong>Mục tiêu dài hạn:</strong> ${esc(goals.longTerm)}</div>` : ''}
     </div>` : ''}
     <div class="text-xs p-2.5 rounded-lg border" style="border-color:var(--g-border)"><strong>Ghi chú:</strong> ${esc(rec.notes||'Không có.')}</div>
-    ${renderPdfFooter()}
   `;
   document.getElementById('report-modal').classList.remove('hidden');
 }
@@ -4874,7 +4142,6 @@ function loadDemo() {
   saveState(); toast('Đã nạp 2 hồ sơ mẫu!'); render();
 }
 
-checkUrlMerchantHash();
 render();
 checkUrlSyncHash();
 if (syncCfg.enabled) {
